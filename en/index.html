@@ -1,201 +1,424 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Machete | Profitability software for Amazon FBA and FBM sellers</title>
-  <meta name="description" content="Machete, by LMM SOLUTIONS (France), shows Amazon FBA and FBM sellers in Europe their real net profit per product and per day.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#081d2c">
-  <link rel="canonical" href="https://lmm-solutions.com/en/">
-  <link rel="alternate" hreflang="en" href="https://lmm-solutions.com/en/">
-  <link rel="alternate" hreflang="fr" href="https://lmm-solutions.com/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081d2c'/%3E%3Cpath d='M14 44V20h8l10 13 10-13h8v24h-9V33l-9 11-9-11v11z' fill='%232dd4bf'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --navy:#081d2c; --navy-2:#0d2b3d; --ink:#102938; --muted:#5c6f7a;
-      --teal:#15803d; --teal-2:#22c55e; --mint:#f0fdf4; --cyan:#eefbf2;
-      --paper:#fff; --soft:#f5f8fa; --line:#dbe5e9; --amber:#f2a93b;
-      --shadow:0 24px 60px rgba(8,29,44,.11); --radius:22px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
-    button,a{font:inherit} a{color:inherit} button{cursor:pointer}
-    :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-    .container{width:min(1160px,calc(100% - 40px));margin:auto}
-    .skip{position:fixed;top:8px;left:8px;z-index:100;transform:translateY(-150%);background:white;padding:10px 14px;border-radius:8px}.skip:focus{transform:none}
-    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(219,229,233,.9)}
-    .nav{min-height:74px;display:flex;align-items:center;gap:24px}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.3rem;letter-spacing:-.03em}
-    .brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--navy);color:var(--teal-2);font-weight:950}
-    .nav-links{display:flex;align-items:center;gap:24px;margin-left:auto}.nav-links a{text-decoration:none;color:#314a58;font-size:.92rem;font-weight:700}.nav-links a:hover{color:var(--teal)}
-    .menu-button{display:none;margin-left:auto;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 11px;font-weight:800}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border:1px solid var(--navy);border-radius:12px;background:var(--navy);color:white;text-decoration:none;font-weight:850;transition:.2s transform,.2s background,.2s box-shadow}
-    .button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(8,29,44,.18)}
-    .button.secondary{background:white;color:var(--navy);border-color:var(--line)}.button.teal{background:var(--teal);border-color:var(--teal)}.button.small{min-height:40px;padding:8px 14px;border-radius:10px;font-size:.9rem}
-    .hero{position:relative;overflow:hidden;padding:82px 0 76px;background:radial-gradient(circle at 78% 8%,rgba(45,212,191,.16),transparent 26%),linear-gradient(180deg,#f8fbfc 0%,#fff 100%)}
-    .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:62px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#087c72;font-size:.78rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:var(--teal)}
-    h1,h2,h3{line-height:1.12;letter-spacing:-.04em;color:var(--navy)}h1{font-size:clamp(2.7rem,5.6vw,4.8rem);margin:16px 0 22px}h2{font-size:clamp(2rem,4vw,3.2rem);margin:12px 0 16px}h3{font-size:1.35rem;margin:0 0 10px;letter-spacing:-.02em}
-    .hero h1 span{color:var(--teal)}.lead{font-size:1.18rem;color:#425c69;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 20px}.microcopy{font-size:.86rem;color:var(--muted);margin:0}
-    .product-shot{position:relative;background:var(--navy);border-radius:28px;padding:16px;box-shadow:0 34px 80px rgba(8,29,44,.24)}.product-shot>img{display:block;width:100%;height:auto;object-fit:contain;object-position:top left;border-radius:17px;background:var(--soft)}
-    .app-window{overflow:hidden;border-radius:17px;background:#f8fafb}.window-bar{height:37px;display:flex;align-items:center;gap:6px;padding:0 14px;background:white;border-bottom:1px solid var(--line)}.dot{width:8px;height:8px;border-radius:50%;background:#cbd7dc}.window-title{margin-left:8px;color:#78909b;font-size:.68rem;font-weight:800}
-    .app-body{display:grid;grid-template-columns:112px 1fr;min-height:400px}.side{background:#102e40;padding:18px 11px}.side b{color:white;font-size:.8rem}.side span{display:block;height:9px;margin-top:18px;border-radius:6px;background:#385565}.side span:nth-child(3){width:70%}.side span:nth-child(4){width:82%}.dash{padding:22px}.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dash-head strong{font-size:1rem}.live-pill{padding:5px 9px;border-radius:99px;background:var(--mint);color:#087c72;font-size:.65rem;font-weight:900}
-    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:white;border:1px solid var(--line);border-radius:11px;padding:12px}.kpi small{display:block;color:#71858e;font-size:.62rem}.kpi b{display:block;margin-top:4px;font-size:1rem}.kpi.good b{color:#087c72}
-    .chart{height:128px;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(to top,transparent 24%,#e8eef1 25%,transparent 26%,transparent 49%,#e8eef1 50%,transparent 51%,transparent 74%,#e8eef1 75%,transparent 76%),linear-gradient(135deg,transparent 0 13%,rgba(15,159,145,.12) 13% 16%,transparent 16% 25%,rgba(15,159,145,.18) 25% 29%,transparent 29% 42%,rgba(15,159,145,.24) 42% 47%,transparent 47% 58%,rgba(15,159,145,.3) 58% 63%,transparent 63% 72%,rgba(15,159,145,.38) 72% 78%,transparent 78% 100%);position:relative}.chart:after{content:"Aperçu illustratif — données de démonstration";position:absolute;left:10px;bottom:7px;font-size:.58rem;color:#7f939c}
-    .table-lines{display:grid;gap:8px;margin-top:14px}.table-line{height:25px;border-radius:7px;background:linear-gradient(90deg,#e5edf0 0 28%,transparent 28% 36%,#d8e5e9 36% 54%,transparent 54% 60%,#bfeee6 60% 78%,transparent 78%)}
-    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;margin-top:28px;background:white}.trust-row div{padding:16px 18px;border-right:1px solid var(--line)}.trust-row div:last-child{border:0}.trust-row b{display:block;color:var(--navy);font-size:.92rem}.trust-row span{font-size:.76rem;color:var(--muted)}
-    section{padding:88px 0}.section-head{max-width:760px;margin:0 auto 42px;text-align:center}.section-head p{color:var(--muted);font-size:1.05rem}.soft{background:var(--soft)}.dark{background:var(--navy);color:white}.dark h2,.dark h3{color:white}.dark .eyebrow{color:var(--teal-2)}
-    .problem-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}.problem-copy p{font-size:1.08rem;color:var(--muted)}.cost-cloud{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cost{padding:18px;background:white;border:1px solid var(--line);border-radius:16px}.cost b{display:block;color:var(--navy)}.cost span{font-size:.88rem;color:var(--muted)}.cost.alert{grid-column:1/-1;background:#fff8eb;border-color:#f3d39b}.cost.alert b{color:#9b5b00}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{display:flex;flex-direction:column;padding:28px;background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 32px rgba(8,29,44,.05)}.feature-number{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:#087c72;font-weight:950;margin-bottom:22px}.feature p{color:var(--muted)}.feature ul{margin:4px 0 22px;padding-left:19px}.feature li{margin:7px 0}.feature a{margin-top:auto;color:#087c72;font-weight:850;text-decoration:none}.feature a:hover{text-decoration:underline}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:step}.step{position:relative;padding:26px 26px 24px 78px;border-top:1px solid #355061}.step:before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--teal);font-weight:950}.step p{color:#b9c9d1;margin:0}
-    .demo-grid{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:stretch}.demo-tabs{display:grid;gap:10px;align-content:start}.demo-tab{width:100%;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);font-weight:850}.demo-tab span{display:block;margin-top:3px;color:var(--muted);font-size:.82rem;font-weight:500}.demo-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:white}.demo-tab[aria-selected="true"] span{color:#bfd1da}
-    .demo-panel{min-height:390px;padding:26px;border-radius:22px;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}.demo-panel[hidden]{display:none}.demo-top{display:flex;justify-content:space-between;gap:20px;align-items:start}.demo-status{white-space:nowrap;padding:6px 10px;border-radius:99px;background:var(--mint);color:#087c72;font-size:.72rem;font-weight:900}.demo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.demo-card{padding:16px;border-radius:14px;background:var(--soft)}.demo-card small{display:block;color:var(--muted)}.demo-card strong{font-size:1.3rem}.demo-note{border-left:4px solid var(--teal);background:var(--mint);padding:15px 17px;border-radius:0 12px 12px 0}.demo-placeholder{display:grid;place-items:center;min-height:130px;border:2px dashed #bed0d7;border-radius:16px;text-align:center;color:var(--muted);padding:20px}.demo-placeholder b{display:block;color:var(--navy)}
-    .video-action{display:flex;justify-content:center;margin-top:28px}.video-action .button:before{content:"▶";font-size:.8rem}.screenshots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:52px}.screen{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:white;box-shadow:0 12px 30px rgba(8,29,44,.07)}.screen img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--soft)}.screen figcaption{padding:14px 16px;color:var(--muted);font-size:.86rem}.screen figcaption b{display:block;color:var(--navy);font-size:.96rem}
-    .media-modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(3,13,20,.94);padding:24px;align-items:center;justify-content:center}.media-modal.open{display:flex}.media-dialog{position:relative;width:min(1000px,100%)}.media-dialog video{display:block;width:100%;max-height:80vh;border-radius:15px;background:#000}.modal-close{position:absolute;right:0;top:-48px;width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff14;color:white;font-size:1.1rem}
-    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.benefit{padding:22px;border:1px solid var(--line);border-radius:16px}.benefit b{display:block;margin-bottom:6px;color:var(--navy)}.benefit p{margin:0;color:var(--muted);font-size:.92rem}
-    .pricing-note{text-align:center;color:var(--muted);font-size:.87rem;margin-top:-24px;margin-bottom:28px}.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.price{position:relative;display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:22px;background:white}.price.featured{border:2px solid var(--teal);box-shadow:var(--shadow)}.popular{position:absolute;top:-14px;right:18px;padding:6px 10px;border-radius:99px;background:var(--teal);color:white;font-size:.7rem;font-weight:900}.amount{margin:8px 0 18px;color:var(--navy);font-size:2.35rem;font-weight:950;letter-spacing:-.05em}.amount small{font-size:.8rem;color:var(--muted);letter-spacing:0}.price p{color:var(--muted)}.price ul{padding-left:19px;margin:8px 0 24px}.price li{margin:8px 0}.price .button{margin-top:auto}.price-disclaimer{margin-top:22px;text-align:center;color:var(--muted);font-size:.79rem}
-    .confidence{display:grid;grid-template-columns:1fr 1fr;gap:18px}.confidence article{padding:24px;border:1px solid #2b485a;border-radius:18px;background:#0d2b3d}.confidence p{margin:0;color:#b9c9d1}.confidence strong{display:block;margin-bottom:7px;color:white}
-    .faq{max-width:900px;margin:auto}.faq details{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;list-style:none;padding:21px 44px 21px 0;color:var(--navy);font-weight:850;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";position:absolute;right:8px;top:18px;font-size:1.5rem;color:var(--teal)}.faq details[open] summary:after{content:"−"}.faq details p{margin:-6px 0 22px;color:var(--muted);max-width:800px}
-    .diagnostic{background:var(--mint)}.diagnostic-box{max-width:780px;margin:auto;padding:38px;border:1px solid #bbf7d0;border-radius:var(--radius);background:white;text-align:center}.diagnostic-form{display:flex;gap:10px;max-width:560px;margin:24px auto 10px}.diagnostic-form input{min-width:0;flex:1;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit}.form-success{display:none;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--mint);color:#15803d;font-weight:750}.form-privacy{font-size:.76rem;color:var(--muted)}
-    .final{padding:76px 0;background:linear-gradient(120deg,var(--teal),#15803d);color:white;text-align:center}.final h2{color:white;margin-top:0}.final p{font-size:1.08rem;opacity:.92}.final .button{background:white;color:var(--navy);border-color:white;margin-top:14px}
-    footer{padding:52px 0 30px;background:#06151f;color:#c4d1d7}.footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:36px}.footer-title{color:white;font-weight:900;font-size:1.2rem}.footer-links{display:grid;align-content:start;gap:7px}.footer-links b{color:white;margin-bottom:5px}.footer-links a{color:#c4d1d7;text-decoration:none}.footer-links a:hover{color:white}.footer-bottom{margin-top:38px;padding-top:20px;border-top:1px solid #203542;font-size:.78rem;color:#8298a3}
-    .link-button{border:0;background:none;color:#c4d1d7;text-align:left;padding:0;cursor:pointer}.link-button:hover{color:white}.cookie-panel{display:none;position:fixed;z-index:120;left:18px;right:18px;bottom:18px;max-width:740px;margin:auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 22px 70px rgba(8,29,44,.28)}.cookie-panel.open{display:block}.cookie-panel p{margin:0 0 14px;color:var(--muted);font-size:.88rem}.cookie-panel strong{display:block;margin-bottom:5px;color:var(--navy)}.cookie-actions{display:flex;gap:9px;flex-wrap:wrap}.cookie-actions .button{min-height:40px;padding:8px 14px;font-size:.86rem}
-    @media(max-width:920px){.nav-links{display:none;position:absolute;top:74px;left:0;right:0;padding:18px 20px;background:white;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav-links.open{display:grid}.nav-links .button{width:100%}.menu-button{display:block}.hero-grid,.problem-grid,.demo-grid{grid-template-columns:1fr}.hero{padding-top:56px}.product-shot{max-width:650px}.features,.prices,.benefits{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.trust-row{grid-template-columns:1fr}.trust-row div{border-right:0;border-bottom:1px solid var(--line)}.confidence{grid-template-columns:1fr}}
-    @media(max-width:640px){.container{width:min(100% - 28px,1160px)}section{padding:66px 0}h1{font-size:2.65rem}.lead{font-size:1.05rem}.actions .button{width:100%}.features,.prices,.benefits,.cost-cloud,.demo-cards,.footer-grid,.screenshots{grid-template-columns:1fr}.cost.alert{grid-column:auto}.app-body{grid-template-columns:70px 1fr;min-height:325px}.dash{padding:13px}.kpis{grid-template-columns:1fr}.kpi:nth-child(2),.kpi:nth-child(3){display:none}.chart{height:108px}.side{padding:13px 8px}.product-shot{padding:9px;border-radius:20px}.product-shot>img{height:auto}.demo-top{display:block}.demo-status{display:inline-block;margin-top:6px}.footer-grid{gap:26px}.diagnostic-box{padding:28px 18px}.diagnostic-form{display:grid}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
-  
-    [hidden]{display:none!important}.capture-button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;background:white;cursor:zoom-in;overflow:hidden}.capture-button img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;object-position:top}.capture-dialog{width:min(96vw,1700px);max-height:94vh;padding:18px;border:0;border-radius:16px}.capture-dialog::backdrop{background:#081d2ce8}.capture-dialog img{display:block;width:100%;height:auto}.capture-dialog form{position:sticky;top:0;display:flex;justify-content:flex-end}.capture-dialog button{padding:10px 18px;background:var(--navy);color:white;border:0;border-radius:10px}.hero-grid>*{min-width:0}
-.video-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}.video-card{padding:20px;border:1px solid var(--line);border-radius:18px;background:white}.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#081d2c;border-radius:10px}.video-card p{font-size:.875rem}.video-error{color:#a42525}@media(max-width:640px){.video-gallery{grid-template-columns:1fr}}.video-gallery{grid-template-columns:1fr}.video-tabs{display:flex;gap:12px;margin:24px 0 16px}.video-tabs .demo-tab{flex:1}.video-summary{margin-top:16px}.video-summary summary{cursor:pointer;font-weight:700}@media(max-width:640px){.video-tabs{flex-direction:column}}
-    .hero-capabilities{font-size:.86rem;line-height:1.8;font-weight:700;color:#365665;margin:0 0 10px}
-    .calculation-note{margin-top:28px;padding:26px;border:1px solid var(--line);border-radius:18px;background:white}.calculation-note p{color:#425c69}.calculation-note summary{cursor:pointer;font-weight:750}
-    .reports-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.report-card{min-width:0;padding:28px;border:1px solid var(--line);border-radius:22px;background:white;display:flex;flex-direction:column;box-shadow:0 10px 32px #081d2c08}.report-copy p,.report-detail{color:var(--muted)}.report-label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#087c52;font-weight:800;margin-bottom:12px}.report-preview{position:relative;display:block;padding:18px 18px 46px;width:100%;background:var(--soft);border:1px solid var(--line);border-radius:14px;cursor:zoom-in;margin-top:auto;overflow:hidden}.report-preview img{display:block;width:100%;height:310px;object-fit:contain}.report-preview span{position:absolute;bottom:12px;left:12px;right:12px;font-size:.84rem;font-weight:750;color:var(--navy)}.report-caption{font-size:.78rem;color:var(--muted);margin:10px 0}.report-detail{font-size:.88rem;margin:0}.report-disclaimer{max-width:950px;margin:28px auto 0;text-align:center;color:var(--muted)}.vat-explanation{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;padding:28px;border-radius:18px;background:var(--mint)}.vat-explanation p{margin-bottom:0;color:#425c69}.local-explanation{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:374px;padding:28px;background:var(--mint);border:1px solid #bbf7d0;border-radius:14px;margin-top:auto;margin-bottom:18px}.local-mark{display:grid;place-items:center;width:76px;height:76px;background:#dcfce7;border:1px solid #86efac;border-radius:22px;font-weight:900;font-size:1.4rem;color:#166534}.local-explanation h4{font-size:1.3rem;line-height:1.4;margin:20px 0 10px}.local-explanation p{font-size:.87rem;color:#365665}.local-condition{border-top:1px solid #bbf7d0;padding-top:16px}.report-actions{justify-content:center;margin-bottom:0}.benefit h3{font-size:1.13rem;letter-spacing:-.015em}.report-dialog{max-width:960px}.report-dialog h2{font-size:1.25rem;margin:0 0 18px}.modal-open{overflow:hidden}.capture-dialog{overscroll-behavior:contain}.nav-links{gap:18px}.nav{gap:18px}.nav-links a{font-size:.86rem}.hero-grid,.demo-grid,.features,.prices{min-width:0}.demo-grid>*,.feature,.price{min-width:0}.demo-panel{overflow-wrap:anywhere}
-    @media(max-width:1100px) and (min-width:921px){.nav-links{gap:10px}.nav-links a{font-size:.78rem}.nav .brand img{width:125px}.nav .button.small{padding:8px 10px}}
-    @media(max-width:640px){.reports-grid,.vat-explanation{grid-template-columns:1fr}.report-card{padding:20px}.report-preview img{height:280px}.vat-explanation{padding:22px}.local-explanation{min-height:300px}.report-dialog{padding:12px}.report-dialog h2{font-size:1.1rem}.calculation-note{padding:20px}}
-.nav-links a.button,.nav-links a.button:hover{color:#fff}    .trial-note{font-size:.9rem;font-weight:700;color:#166534;margin:0 0 14px}
-    .hero-preview{aspect-ratio:16/10}
-    .hero-preview img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:top}
-    .plan-note{font-size:.83rem;color:var(--muted)}
-    .final .button.ghost{background:transparent;color:white;border-color:rgba(255,255,255,.75)}.final .actions{justify-content:center;margin:14px 0 0}.final .actions .button{margin-top:0}.demo-cta{justify-content:center;margin:32px 0 0}
-    /* OFFRE DE LANCEMENT — pour retirer l'offre : supprimer cette ligne et le bloc <div class="launch-banner"> en haut du <body>. */
-    .launch-banner{background:var(--navy);color:white;text-align:center;font-size:.9rem;font-weight:750;padding:10px 16px}.launch-banner a{color:var(--teal-2);text-decoration:none}.launch-banner a:hover{text-decoration:underline}.launch-banner span{white-space:nowrap}
-  
-    /* English page: no script, no analytics, no cookie. Short header kept visible on mobile. */
-    .en-nav{display:flex;align-items:center;gap:18px;margin-left:auto}
-    .en-nav a{text-decoration:none;color:#314a58;font-size:.92rem;font-weight:700}.en-nav a:hover{color:var(--teal)}
-    .en-nav a.button,.en-nav a.button:hover{color:white}
-    .en-hero{padding:72px 0 56px}
-    .en-hero .lead{max-width:760px}
-    .en-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .en-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:white}
-    .en-card ul{padding-left:19px;margin:8px 0 0}.en-card li{margin:7px 0}
-    .en-note{color:var(--muted);font-size:.9rem}
-    .en-launch{display:inline-block;margin:0 auto 26px;padding:8px 14px;border-radius:99px;background:var(--mint);color:#087c72;font-weight:800;font-size:.9rem}
-    .en-center{text-align:center}
-    .amount small{font-size:.95rem;font-weight:700;letter-spacing:0;color:var(--muted)}
-    @media(max-width:640px){.en-cols{grid-template-columns:1fr}.en-nav{gap:12px}.en-nav .button{display:none}.en-hero{padding:48px 0 40px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machete | The co-pilot for Amazon sellers: profit, planning, pricing and stock</title>
+<meta name="description" content="Machete helps Amazon sellers track their real profit, plan preparation and shipments, anticipate stock and get price recommendations. 14-day free trial, no credit card required, no commitment. The app is currently in French.">
+<link rel="canonical" href="https://lmm-solutions.com/en/">
+<link rel="alternate" hreflang="fr" href="https://lmm-solutions.com/">
+<link rel="alternate" hreflang="en" href="https://lmm-solutions.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://lmm-solutions.com/">
+<meta name="theme-color" content="#071D2D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Machete">
+<meta property="og:title" content="Machete, the co-pilot for Amazon sellers">
+<meta property="og:description" content="Real profit, planning, price recommendations and stock in a single interface. 14-day free trial, no credit card required.">
+<meta property="og:url" content="https://lmm-solutions.com/en/">
+<meta property="og:image" content="https://lmm-solutions.com/assets/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071D2D'/%3E%3Cpath d='M14 44V20h8l10 13 10-13h8v24h-9V33l-9 11-9-11v11z' fill='%2334D399'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/vitrine.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Machete","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fr","url":"https://lmm-solutions.com/en/","description":"Web application for Amazon sellers: real profit, planning, price recommendations, stock, advertising and VAT.","publisher":{"@type":"Organization","name":"LMM SOLUTIONS","email":"contact@lmm-solutions.com"},"offers":[{"@type":"Offer","name":"STARTER","price":"14.90","priceCurrency":"EUR","valueAddedTaxIncluded":false},{"@type":"Offer","name":"ILLIMITÉ","price":"29.90","priceCurrency":"EUR","valueAddedTaxIncluded":false}]}
+</script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/en/" aria-label="Machete, English home"><img src="../assets/logo.svg" alt="Machete" width="145" height="40" style="object-fit:contain"></a>
-      <nav class="en-nav" aria-label="Main navigation">
-        <a href="/" hreflang="fr" lang="fr">Français</a>
-        <a class="button small" href="https://app.lmm-solutions.com/login">Log in</a>
+<a class="saut" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+  <div class="conteneur">
+    <a class="logo" href="/en/" aria-label="Machete, home"><img src="/assets/logo.svg" alt="Machete" width="134" height="30"></a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation" data-ouvrir="Menu" data-fermer="Close">Menu</button>
+    <nav class="nav" id="navigation" aria-label="Main navigation">
+      <div class="menu">
+        <button type="button" aria-haspopup="true">Features</button>
+        <div class="sous-menu">
+          <a href="/en/#sales">Sales and profit</a>
+          <a href="/en/#planning">Smart Planning</a>
+          <a href="/en/#pricing-recommendations">Smart Pricing</a>
+          <a href="/en/#stock">Stock and replenishment</a>
+          <a href="/en/#advertising">Amazon Ads</a>
+          <a href="/en/#goals">Goals and simulations</a>
+          <a href="/en/#vat">VAT</a>
+          <a href="/en/#amazon-connection">Amazon connection <span class="badge badge-beta">Beta</span></a>
+        </div>
+      </div>
+      <a href="/en/pricing/">Pricing</a>
+      <a href="/en/#ai-assistant">AI assistant</a>
+      <div class="menu">
+        <button type="button" aria-haspopup="true">Resources</button>
+        <div class="sous-menu">
+          <a href="https://blog.lmm-solutions.com" hreflang="fr">Machete blog <span class="petit">(in French)</span></a>
+          <a href="/en/#faq">FAQ</a>
+          <a href="mailto:contact@lmm-solutions.com">Contact us</a>
+        </div>
+      </div>
+      <a href="/en/#story">About</a>
+    </nav>
+    <div class="langue" role="navigation" aria-label="Langue / Language"><a href="/" hreflang="fr" lang="fr" title="Français">FR</a><a aria-current="true" href="/en/" hreflang="en" lang="en" title="English">EN</a></div>
+    <div class="actions-entete">
+      <a class="lien-connexion" href="https://app.lmm-solutions.com/login">Log in</a>
+      <a class="btn btn-principal btn-petit" href="https://app.lmm-solutions.com/login">Try Machete</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="heros" aria-labelledby="main-title">
+  <div class="conteneur">
+    <div>
+      <span class="pastille"><i></i>The co-pilot for Amazon sellers</span>
+      <h1 id="main-title">You started your business to make a living. <span>Not to spend your days managing it.</span></h1>
+      <p class="chapo">Machete brings your sales, your real profit, your planning, your stock and price recommendations together in a single interface. You know what to do today, and why.</p>
+      <div class="ctas">
+        <a class="btn btn-principal" href="https://app.lmm-solutions.com/login">Try Machete: 14 days free</a>
+        <a class="btn btn-secondaire" href="/en/pricing/">See pricing</a>
+      </div>
+      <ul class="reassurance">
+        <li>14-day free trial, no credit card required</li>
+        <li>No commitment</li>
+      </ul>
+      <p class="note-langue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>The Machete app is currently available in French only.</p>
+    </div>
+
+    <figure style="margin:0">
+      <div class="maquette" aria-hidden="true">
+        <div class="maquette-barre"><i></i><i></i><i></i><span>app.lmm-solutions.com</span></div>
+        <div class="maquette-corps">
+          <div class="maquette-titre"><b>Dashboard</b><small>All marketplaces · this month</small></div>
+          <div class="kpis">
+            <div class="kpi"><small>Revenue excl. VAT</small><b>€8,420</b></div>
+            <div class="kpi"><small>Estimated profit</small><b>€1,735</b></div>
+            <div class="kpi"><small>Net margin</small><b>20.6%</b></div>
+          </div>
+          <div class="courbe">
+            <small style="color:#475569;font-size:11px">Profit over time</small>
+            <svg viewBox="0 0 300 80" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#059669" stop-opacity=".25"/><stop offset="1" stop-color="#059669" stop-opacity="0"/></linearGradient></defs><path d="M0 62 C30 58 45 50 70 52 S110 40 135 44 S175 30 200 33 S250 18 300 14 V80 H0Z" fill="url(#g)"/><path d="M0 62 C30 58 45 50 70 52 S110 40 135 44 S175 30 200 33 S250 18 300 14" fill="none" stroke="#059669" stroke-width="2.5"/></svg>
+          </div>
+          <div class="priorites">
+            <b>My priorities today</b>
+            <div class="priorite fait">Prepare 40 units · SKU-EXAMPLE-01<span>30 min</span></div>
+            <div class="priorite">Order restock · SKU-EXAMPLE-04<span>10 min</span></div>
+            <div class="priorite">Review recommended price · SKU-EXAMPLE-07<span>5 min</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="legende-maquette">Illustrative interface, fictitious data. The app itself is in French.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="benefices" aria-label="What Machete gives you">
+  <div class="conteneur">
+    <ul>
+      <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><b>Your real numbers</b><span>Profit after Amazon fees, returns, costs and advertising.</span></div></li>
+      <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Less time wasted</b><span>A clear plan of your priority actions.</span></div></li>
+      <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>More peace of mind</b><span>Stock, prices and VAT thresholds under control.</span></div></li>
+      <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></span><div><b>One interface</b><span>Your European marketplaces in one place.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">Features</span>
+      <h2 id="features-title">Everything you need to run and grow your Amazon business</h2>
+      <p class="intro">Machete is not just another dashboard. It turns your sales data into concrete decisions: what to prepare, what to order, which price to review, how much you actually keep.</p>
+    </div>
+
+    <div class="grille">
+      <article class="carte" id="sales">
+        <div class="tete"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></div>
+        <h3>Sales and profit</h3>
+        <p class="accroche">Do you really know how much you make?</p>
+        <p>Revenue, Amazon fees, returns, purchase cost, shipping and advertising: your real profit per product, per country and per month.</p>
+      </article>
+
+      <article class="carte" id="planning">
+        <div class="tete"><span class="ico bleu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg></span></div>
+        <h3>Smart Planning</h3>
+        <p class="accroche">Stop wondering what to do today.</p>
+        <p>Machete suggests a plan for your preparation, orders and shipments, based on your sales and your stock. You do the work, Machete organises it.</p>
+      </article>
+
+      <article class="carte" id="pricing-recommendations">
+        <div class="tete"><span class="ico violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span></div>
+        <h3>Smart Pricing</h3>
+        <p class="accroche">Price recommendations. You decide.</p>
+        <p>Based on your sales, costs and stock, Machete recommends prices per country, within the limits you set. Sell better, not necessarily more.</p>
+        <p class="note-carte">Machete never changes your prices: every change remains your decision.</p>
+      </article>
+
+      <article class="carte" id="stock">
+        <div class="tete"><span class="ico ambre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span></div>
+        <h3>Stock and replenishment</h3>
+        <p class="accroche">Anticipate instead of reacting.</p>
+        <p>Track your stock at Amazon and at home, spot stock-out risks and prepare your restocks at the right time.</p>
+      </article>
+
+      <article class="carte" id="advertising">
+        <div class="tete"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18a2 2 0 004 0v-4"/></svg></span></div>
+        <h3>Amazon Ads</h3>
+        <p class="accroche">Is your advertising paying off?</p>
+        <p>Spend, ACOS, ROAS and, above all, the effect of your campaigns on your profit, product by product.</p>
+      </article>
+
+      <article class="carte" id="goals">
+        <div class="tete"><span class="ico bleu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></div>
+        <h3>Goals and simulations</h3>
+        <p class="accroche">What you really keep.</p>
+        <p>Set a goal, simulate a new price or another French business structure (micro-entreprise, EURL, SASU…) and estimate your pay. Indicative estimates, to be checked with your accountant.</p>
+      </article>
+
+      <article class="carte" id="vat">
+        <div class="tete"><span class="ico violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span></div>
+        <h3>VAT</h3>
+        <p class="accroche">Keep an eye on your thresholds and deadlines.</p>
+        <p>French VAT exemption threshold, OSS distance-selling threshold and preparatory documents for France. Machete prepares the amounts; it never files a return on your behalf.</p>
+        <p class="note-carte"><span class="badge badge-bientot">Coming soon</span> VAT for other European countries.</p>
+      </article>
+
+      <article class="carte bientot">
+        <div class="tete"><span class="ico ambre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg></span><span class="badge badge-bientot">Coming soon</span></div>
+        <h3>AI co-pilot</h3>
+        <p class="accroche">What if you could talk to your business?</p>
+        <p>Ask questions about your numbers in plain language, from your AI assistant. <a href="#ai-assistant">Learn more</a></p>
+      </article>
+
+      <article class="carte bientot">
+        <div class="tete"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span class="badge badge-bientot">Coming soon</span></div>
+        <h3>Referral programme</h3>
+        <p class="accroche">Recommend Machete to another seller.</p>
+        <p>A referral programme is in preparation. Its terms will be published when it opens.</p>
+      </article>
+    </div>
+
+    <div class="connexion" id="amazon-connection">
+      <article class="carte">
+        <span class="ico bleu" style="flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:18px">Direct connection to Amazon <span class="badge badge-beta">Beta by invitation</span></h3>
+          <p>The direct connection to your seller account is open in beta, by invitation. Places are limited and accounts are opened one by one. You authorise it from Seller Central and can revoke it at any time.</p>
+        </div>
+      </article>
+      <article class="carte">
+        <span class="ico" style="flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:18px">Report upload <span class="badge badge-dispo">Available</span></h3>
+          <p>Without the direct connection, Machete works from the reports you download from Seller Central. The app tells you which ones to upload and where to find them.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sombre" id="ai-assistant" aria-labelledby="ai-title">
+  <div class="conteneur ia">
+    <div>
+      <span class="surtitre">AI assistant <span class="badge badge-bientot" style="margin-left:6px">Coming soon</span></span>
+      <h2 id="ai-title">Coming soon: ask your business questions from your AI assistant</h2>
+      <p class="intro" style="margin-bottom:24px">We are preparing a secure gateway that will let your AI assistant read your Machete numbers, with your permission, to answer your questions in plain language.</p>
+      <ul class="liste-coches">
+        <li>You choose to turn it on, and can turn it off at any time.</li>
+        <li>A gateway designed to limit the data shared.</li>
+        <li>Read access to your numbers: the assistant changes nothing on your Amazon account.</li>
+      </ul>
+      <p class="petit">Feature in preparation, not available today. Subscriptions to external AI assistants are separate from Machete, and the data you share with them is processed under their own terms.</p>
+    </div>
+    <div class="bulle" aria-hidden="true">
+      <p class="q">Which product made me the most this month?</p>
+      <p class="r">Example answer: “SKU-EXAMPLE-01, with €412 of estimated profit after Amazon fees and advertising.”</p>
+      <p class="q">And which one should I restock first?</p>
+      <p class="r" style="opacity:.8">…</p>
+      <small style="color:#94A3B8;font-size:12px">Illustrative exchange, fictitious data.</small>
+    </div>
+  </div>
+</section>
+
+<section class="section section-blanche" id="story" aria-labelledby="story-title">
+  <div class="conteneur histoire">
+    <div>
+      <span class="surtitre">Our story</span>
+      <blockquote id="story-title">We know your daily routine. <span>Because it is ours too.</span></blockquote>
+    </div>
+    <div>
+      <p>Hours spent in Seller Central. Excel files. Prices to change in every country. Stock to watch. Products to prepare. VAT returns to understand. Subscriptions that keep piling up.</p>
+      <p>We went through all of it. So we built Machete. For a year, we developed, tested and improved our software on our own Amazon business.</p>
+      <p>Our goal was not to build yet another dashboard, but a real co-pilot able to simplify our business. Today, we want to share it with you.</p>
+      <p class="signature">Built by an Amazon seller, for Amazon sellers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sombre" id="privacy" aria-labelledby="privacy-title">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">Privacy</span>
+      <h2 id="privacy-title">Your business. Your data. Your secrets.</h2>
+      <p class="intro">Your sales figures are trade secrets. We treat them as such.</p>
+    </div>
+    <div class="securite">
+      <article class="carte">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span>
+        <h3>Never sold</h3>
+        <p>Your data is used to provide the service to you. We do not sell it and do not use it for the benefit of other sellers.</p>
+      </article>
+      <article class="carte">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+        <h3>Access under your control</h3>
+        <p>The Amazon connection relies on the authorisation you grant from Seller Central, which you can revoke at any time.</p>
+      </article>
+      <article class="carte">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/></svg></span>
+        <h3>Transparency</h3>
+        <p>Processing, sub-processors and retention periods are described in our <a href="https://app.lmm-solutions.com/confidentialite" hreflang="fr" style="color:#6EE7B7">privacy policy</a> (in French).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">Pricing</span>
+      <h2 id="pricing-title">Two plans, the same features</h2>
+      <p class="intro">Only the number of active SKUs differs. Start with a 14-day free trial, no credit card required, no commitment.</p>
+    </div>
+    <div class="offres">
+      <article class="offre">
+        <h3>STARTER</h3>
+        <p class="pour">To get started with a smaller catalogue.</p>
+        <div class="prix"><b>€14.90</b><span>excl. VAT / month</span></div>
+        <p class="ttc">€17.88 incl. VAT / month</p>
+        <a class="btn btn-contour" href="https://app.lmm-solutions.com/login">Start free trial</a>
+        <ul class="liste-coches">
+          <li>All available features</li>
+          <li>Up to 20 active SKUs <span class="petit">(inactive or draft products do not count)</span></li>
+          <li>No commitment</li>
+        </ul>
+      </article>
+      <article class="offre mise-en-avant">
+        <span class="etiquette">NO SKU LIMIT</span>
+        <h3>ILLIMITÉ <span style="font-weight:500;letter-spacing:0">(Unlimited)</span></h3>
+        <p class="pour">For larger catalogues.</p>
+        <div class="prix"><b>€29.90</b><span>excl. VAT / month</span></div>
+        <p class="ttc">€35.88 incl. VAT / month</p>
+        <a class="btn btn-principal" href="https://app.lmm-solutions.com/login">Start free trial</a>
+        <ul class="liste-coches">
+          <li>All available features</li>
+          <li>Unlimited active SKUs</li>
+          <li>No commitment</li>
+        </ul>
+      </article>
+    </div>
+    <p class="mentions-prix">Plus 20% French VAT. <a href="/en/pricing/">See plan details and billing FAQ</a></p>
+  </div>
+</section>
+
+<section class="section section-blanche" id="faq" aria-labelledby="faq-title">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">FAQ</span>
+      <h2 id="faq-title">What to know before you start</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What is Machete?</summary>
+        <p>Machete is a web application for Amazon sellers. It calculates your real profit per product and per country, suggests a plan for preparation and restocking, makes price recommendations and tracks your VAT thresholds. It is published by LMM SOLUTIONS, a company based in France.</p>
+      </details>
+      <details>
+        <summary>Is the app available in English?</summary>
+        <p>Not yet. The Machete app is currently available in French only. This page describes it in English.</p>
+      </details>
+      <details>
+        <summary>How does the free trial work?</summary>
+        <p>Every new account gets a 14-day free trial, with no credit card required and no commitment. Without payment at the end of the trial, access is suspended. Full terms are in our <a href="https://app.lmm-solutions.com/cgv" hreflang="fr">CGV/CGU</a> (in French).</p>
+      </details>
+      <details>
+        <summary>Does Machete change my prices on Amazon?</summary>
+        <p>No. Smart Pricing makes price recommendations. Nothing is changed on your Amazon account: the decision is always yours.</p>
+      </details>
+      <details>
+        <summary>How does Machete get my Amazon data?</summary>
+        <p>By uploading the reports you download from Seller Central (the app guides you), or through the direct connection to Amazon, currently in beta by invitation with a limited number of places.</p>
+      </details>
+      <details>
+        <summary>Is Machete linked to Amazon?</summary>
+        <p>No. Machete is independent software published by LMM SOLUTIONS. It is not affiliated with, endorsed or sponsored by Amazon.</p>
+      </details>
+      <details>
+        <summary>Does Machete replace my accountant?</summary>
+        <p>No. Machete is a decision-support tool. Its tax figures and simulations are indicative and must be checked by a professional. Machete never files a return with the tax authorities.</p>
+      </details>
+      <details>
+        <summary>Can I stop whenever I want?</summary>
+        <p>Yes, subscriptions have no commitment. Cancellation terms are set out in our <a href="https://app.lmm-solutions.com/cgv" hreflang="fr">CGV/CGU</a> (in French).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="final-title">
+  <div class="conteneur">
+    <div class="final">
+      <h2 id="final-title">Less admin. More clarity. More freedom.</h2>
+      <p>Find out what your Amazon business really earns you, and what to do next. The app is currently in French.</p>
+      <div class="ctas">
+        <a class="btn btn-principal" href="https://app.lmm-solutions.com/login">Try Machete: 14 days free</a>
+        <a class="btn btn-secondaire" href="/en/pricing/">See pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="colonnes">
+      <div>
+        <img class="logo-pied" src="/assets/logo.svg" alt="Machete" width="125" height="28">
+        <p style="margin:0 0 10px">The co-pilot for Amazon sellers, published by LMM SOLUTIONS, France.</p>
+        <a href="mailto:contact@lmm-solutions.com">contact@lmm-solutions.com</a>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/en/#features">Features</a></li>
+          <li><a href="/en/pricing/">Pricing</a></li>
+          <li><a href="/en/#ai-assistant">AI assistant</a></li>
+          <li><a href="https://app.lmm-solutions.com/login">Log in</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Resources">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="https://blog.lmm-solutions.com" hreflang="fr">Blog (in French)</a></li>
+          <li><a href="/en/#faq">FAQ</a></li>
+          <li><a href="/en/#story">About</a></li>
+          <li><a href="/" hreflang="fr" lang="fr">Français</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal (in French)</h2>
+        <ul>
+          <li><a href="https://app.lmm-solutions.com/cgv" hreflang="fr">CGV / CGU <span class="petit">(terms)</span></a></li>
+          <li><a href="https://app.lmm-solutions.com/confidentialite" hreflang="fr">Confidentialité <span class="petit">(privacy)</span></a></li>
+          <li><a href="https://app.lmm-solutions.com/mentions-legales" hreflang="fr">Mentions légales <span class="petit">(legal notice)</span></a></li>
+        </ul>
       </nav>
     </div>
-  </header>
+    <div class="bas">
+      <span>© 2026 LMM SOLUTIONS. Machete is not affiliated with Amazon.</span>
+      <span>Machete’s estimates are indicative and do not constitute accounting, tax or legal advice.</span>
+    </div>
+  </div>
+</footer>
 
-  <main id="content">
-    <section class="hero en-hero">
-      <div class="container">
-        <span class="eyebrow">Machete by LMM SOLUTIONS</span>
-        <h1>Your <span>real</span> Amazon profit, per product and per day.</h1>
-        <p class="lead">Machete is a web application published by LMM SOLUTIONS, a company based in France, for Amazon FBA and FBM sellers in Europe. It shows the seller their real net profit per product and per day, after Amazon fees, advertising, product costs and VAT.</p>
-        <div class="actions">
-          <a class="button teal" href="https://app.lmm-solutions.com/demo">Try the free demo</a>
-          <a class="button secondary" href="https://app.lmm-solutions.com/login">Open the app</a>
-        </div>
-        <p class="microcopy">The app is in French. This page summarizes it in English.</p>
-      </div>
-    </section>
-
-    <section class="soft" id="how-it-works">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">How it works today</span><h2>Upload your Amazon reports, read your margin.</h2></div>
-        <div class="en-cols">
-          <article class="en-card">
-            <h3>1. Upload your reports</h3>
-            <p>Sellers download their reports from Amazon Seller Central (monthly transactions, tax report) and upload the files to Machete.</p>
-          </article>
-          <article class="en-card">
-            <h3>2. Read the results</h3>
-            <ul>
-              <li>Net margin per SKU, per marketplace and per month</li>
-              <li>VAT tracking</li>
-              <li>Monthly profitability reports</li>
-            </ul>
-          </article>
-        </div>
-        <p class="en-note en-center">The app is available at <a href="https://app.lmm-solutions.com">app.lmm-solutions.com</a>, with a free demo account.</p>
-      </div>
-    </section>
-
-    <section id="next">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Coming next</span><h2>Connecting the Amazon account directly.</h2>
-          <p class="lead">Next, sellers will be able to connect their Amazon account through Amazon's official Selling Partner API, instead of uploading files. This is not available yet.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="soft" id="privacy">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Data and privacy</span><h2>Each seller's data stays theirs.</h2></div>
-        <div class="en-cols">
-          <article class="en-card">
-            <ul>
-              <li>Each seller sees only their own data.</li>
-              <li>No buyer names, addresses, emails or phone numbers are stored.</li>
-              <li>Amazon data is never sold or shared.</li>
-            </ul>
-          </article>
-          <article class="en-card">
-            <ul>
-              <li>The seller can ask us to delete their account and all their data at any time.</li>
-              <li>Hosting in the EU (Frankfurt, Germany).</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Pricing</span><h2>Same plans as the French site.</h2></div>
-        <p class="en-center"><span class="en-launch">Launch offer: 2 months of Pro free for the first 50 sign-ups.</span></p>
-        <div class="prices">
-          <article class="price"><h3>Free</h3><p>To discover how Machete works.</p><div class="amount">0 €</div><ul><li>Test limited to one product</li><li>Overview of the main calculations</li><li>No commitment</li></ul><a class="button secondary" href="https://app.lmm-solutions.com/login#inscription">Try for free</a></article>
-          <article class="price"><h3>Starter</h3><p>To get started on Amazon France.</p><div class="amount">25 € <small>/ month, VAT incl.</small></div><ul><li>Up to 5 SKUs</li><li>Up to 5 product costs</li><li>France marketplace</li><li>Real margin and FBA fees</li><li>Monthly reports</li></ul><a class="button secondary" href="https://app.lmm-solutions.com/login#inscription">Choose Starter</a></article>
-          <article class="price"><span class="popular">Simulation and tax</span><h3>Pro</h3><p>To test your decisions and prepare your goals.</p><div class="amount">39 € <small>/ month, VAT incl.</small></div><ul><li>Unlimited SKUs and product costs</li><li>Profitability analyses and comparisons</li><li>Price simulation and volume assumptions</li><li>Comparison of business scenarios</li><li>Sales goals</li><li>Tax projections based on your settings</li></ul><a class="button" href="https://app.lmm-solutions.com/login#inscription">Choose Pro</a></article>
-        </div>
-        <p class="price-disclaimer">Prices in euros, VAT included. Check the limits and conditions of each plan in the app before subscribing.</p>
-      </div>
-    </section>
-
-    <section class="soft" id="contact">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Company and contact</span><h2>LMM SOLUTIONS, France</h2>
-          <p class="lead">Contact: <a href="mailto:contact@lmm-solutions.com">contact@lmm-solutions.com</a></p>
-          <p class="en-note">Legal notice and privacy policy (in French): <a href="../mentions-legales.html" hreflang="fr">Mentions légales</a> · <a href="../confidentialite.html" hreflang="fr">Confidentialité</a> · <a href="../cgv.html" hreflang="fr">Conditions générales</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer><div class="container"><div class="footer-grid"><div><div class="footer-title">Machete by LMM SOLUTIONS</div><p>Profitability software for Amazon FBA and FBM sellers in Europe.</p><a href="mailto:contact@lmm-solutions.com">contact@lmm-solutions.com</a></div><div class="footer-links"><b>Product</b><a href="#how-it-works">How it works</a><a href="#privacy">Data and privacy</a><a href="#pricing">Pricing</a><a href="https://app.lmm-solutions.com/demo">Free demo</a></div><div class="footer-links"><b>Information (in French)</b><a href="../mentions-legales.html" hreflang="fr">Mentions légales</a><a href="../cgv.html" hreflang="fr">Conditions générales</a><a href="../confidentialite.html" hreflang="fr">Confidentialité</a><a href="/" hreflang="fr" lang="fr">Version française</a></div></div><div class="footer-bottom">© 2026 LMM SOLUTIONS. Simulations are indicative and are not accounting, tax or legal advice.</div></div></footer>
+<script src="/assets/vitrine.js" defer></script>
 </body>
 </html>
