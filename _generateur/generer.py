@@ -1,0 +1,699 @@
+# -*- coding: utf-8 -*-
+"""Génère le site vitrine en 5 langues (accueil, tarifs, 9 pages de fonctions) et le sitemap.
+
+Usage (depuis le dossier site) : py -I _generateur/generer.py
+Les textes sont dans _generateur/textes_<langue>.py ; les captures WebP dans assets/captures/<fr|en|es>/
+(produites par _generateur/images.py). Ce dossier commence par « _ » : GitHub Pages ne le publie pas.
+Après une modification de texte : relancer ce script, puis la vérification automatique."""
+import importlib.util, json
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+SITE = ICI.parent
+DOMAINE = "https://lmm-solutions.com"
+INSCRIPTION = "https://app.lmm-solutions.com/login#inscription"
+CONNEXION = "https://app.lmm-solutions.com/login"
+DATE = "2026-12-13"
+LANGUES = ["fr", "en", "es", "de", "it"]
+CAPTURES = {"fr": "fr", "en": "en", "es": "es", "de": "en", "it": "en"}   # DE et IT : captures anglaises
+FONCTIONS = ["ventes", "planning", "stocks", "pricing", "objectifs", "publicite", "tva", "catalogue", "application"]
+ANCRES = {"ventes": "suivi", "planning": "planning", "stocks": "stocks", "pricing": "pricing", "objectifs": "objectifs",
+          "publicite": "publicite", "tva": "tva", "catalogue": "catalogue", "application": "application"}
+# Captures de chaque fonction : écran principal (ordinateur, téléphone) et écrans complémentaires.
+# L'onglet « Aujourd'hui » de l'application téléphone n'est jamais montré (pas encore ouvert aux clients).
+ECRANS = {
+    "ventes": ("tableau_de_bord", "tableau_de_bord",
+               [("suivi_ventes_aujourdhui", "ordinateur"), ("suivi_ventes_mois", "ordinateur"),
+                ("analyses", "ordinateur"), ("suivi_ventes_aujourdhui", "telephone")]),
+    "planning": ("smart_planning_aujourdhui", "smart_planning_aujourdhui",
+                 [("smart_planning_semaine", "ordinateur"), ("smart_planning_semaine", "telephone")]),
+    "stocks": ("stocks", "stocks", []),
+    "pricing": ("smart_pricing", "smart_pricing", []),
+    "objectifs": ("objectifs", "objectifs", [("performance", "ordinateur"), ("performance", "telephone")]),
+    "publicite": ("publicite", "publicite", []),
+    "tva": ("tva_europe", "tva_europe", []),
+    "catalogue": ("catalogue_noms_photos", "catalogue_noms_photos", [("catalogue_modifier", "ordinateur")]),
+    "application": (None, "app_ventes", [("app_stocks", "telephone")]),
+}
+DIMS = {"ordinateur": ((960, 1600), (1600, 1000)), "telephone": ((390, 780), (780, 1688))}
+
+ICONES = {
+    "ventes": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "planning": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/>',
+    "stocks": '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+    "pricing": '<path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    "objectifs": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    "publicite": '<path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18a2 2 0 004 0v-4"/>',
+    "tva": '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',
+    "catalogue": '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    "application": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    "ia": '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
+    "parrainage": '<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    "lien": '<path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/>',
+    "import": '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+    "bouclier": '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',
+    "cadenas": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+    "grille": '<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/>',
+    "courbe": '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+    "horloge": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "serenite": '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+    "ecran": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>',
+    "langue": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+}
+COULEURS = {"ventes": "", "planning": "bleu", "stocks": "ambre", "pricing": "violet", "objectifs": "bleu",
+            "publicite": "", "tva": "violet", "catalogue": "ambre", "application": "bleu"}
+BADGES = {"dispo": "badge-dispo", "nouveau": "badge-dispo", "bientot": "badge-bientot", "beta": "badge-beta",
+          "connexion": "badge-beta"}
+
+
+def ico(nom, taille=22):
+    return (f'<svg width="{taille}" height="{taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES[nom]}</svg>')
+
+
+def charger(code):
+    spec = importlib.util.spec_from_file_location(f"textes_{code}", ICI / f"textes_{code}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.T
+
+
+T = {c: charger(c) for c in LANGUES}
+
+
+def chemin(code, cle):
+    return T[code]["chemins"][cle]
+
+
+def image(code, nom, appareil, classe="", charge="lazy", sizes=None):
+    t = T[code]
+    dossier = CAPTURES[code]
+    (petite, grande), (l, h) = DIMS[appareil]
+    alt = t["alt"][nom] + (t["ui"]["alt_tel"] if appareil == "telephone" else "") + t["ui"]["alt_fictif"]
+    base = f"/assets/captures/{dossier}/{nom}_{appareil}"
+    sizes = sizes or ("(max-width: 960px) 92vw, 720px" if appareil == "ordinateur" else "(max-width: 640px) 46vw, 240px")
+    prio = ' fetchpriority="high"' if charge == "eager" else ""
+    return (f'<img class="{classe}" src="{base}-{grande}.webp" srcset="{base}-{petite}.webp {petite}w, '
+            f'{base}-{grande}.webp {grande}w" sizes="{sizes}" width="{l}" height="{h}" loading="{charge}" '
+            f'decoding="async"{prio} alt="{alt}">')
+
+
+def badges(code, statuts):
+    return " ".join(f'<span class="badge {BADGES[b]}">{texte}</span>' for b, texte in statuts)
+
+
+# ------------------------------------------------------------------------------------------------ gabarit
+def tete(code, cle, titre, description, og_titre=None, ld=None):
+    t = T[code]
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{DOMAINE}{chemin(c, cle)}">' for c in LANGUES)
+    ld_html = f'\n<script type="application/ld+json">\n{json.dumps(ld, ensure_ascii=False)}\n</script>' if ld else ""
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titre}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{DOMAINE}{chemin(code, cle)}">
+{alternates}
+<link rel="alternate" hreflang="x-default" href="{DOMAINE}{chemin('fr', cle)}">
+<meta name="theme-color" content="#071D2D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{t['og']}">
+<meta property="og:site_name" content="Machete">
+<meta property="og:title" content="{og_titre or titre}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{DOMAINE}{chemin(code, cle)}">
+<meta property="og:image" content="{DOMAINE}/assets/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071D2D'/%3E%3Cpath d='M14 44V20h8l10 13 10-13h8v24h-9V33l-9 11-9-11v11z' fill='%2334D399'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/vitrine.css">{ld_html}
+</head>
+<body>
+<a class="saut" href="#contenu">{t['ui']['saut']}</a>
+"""
+
+
+COURANT, ACTIF = ' aria-current="page"', ' aria-current="true"'
+
+
+def entete(code, cle):
+    t, u = T[code], T[code]["ui"]
+    accueil = chemin(code, "accueil")
+    sous = "\n".join(f'          <a href="{chemin(code, f)}"{COURANT if f == cle else ""}>'
+                     f'{t["fonctions"][f]["menu"]}</a>' for f in FONCTIONS)
+    langues = "".join(
+        f'<a{ACTIF if c == code else ""} href="{chemin(c, cle)}" hreflang="{c}" lang="{c}" '
+        f'title="{T[c]["nom"]}">{c.upper()}</a>' for c in LANGUES)
+    tarifs_courant = ' aria-current="page"' if cle == "tarifs" else ""
+    return f"""
+<header class="entete" id="entete">
+  <div class="conteneur">
+    <a class="logo" href="{accueil}" aria-label="{u['accueil_label']}"><img src="/assets/logo.svg" alt="Machete" width="134" height="30"></a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation" data-ouvrir="{u['menu']}" data-fermer="{u['fermer']}">{u['menu']}</button>
+    <nav class="nav" id="navigation" aria-label="{u['nav_label']}">
+      <div class="menu">
+        <button type="button" aria-haspopup="true">{u['nav_fonctions']}</button>
+        <div class="sous-menu">
+{sous}
+          <a href="{accueil}#connexion-amazon">{u['connexion_amazon']} <span class="badge badge-beta">{u['places_limitees']}</span></a>
+        </div>
+      </div>
+      <a href="{chemin(code, 'tarifs')}"{tarifs_courant}>{u['nav_tarifs']}</a>
+      <div class="menu">
+        <button type="button" aria-haspopup="true">{u['nav_ressources']}</button>
+        <div class="sous-menu">
+          <a href="https://blog.lmm-solutions.com" hreflang="fr">{u['blog']}</a>
+          <a href="{accueil}#faq">{u['faq']}</a>
+          <a href="mailto:contact@lmm-solutions.com">{u['ecrire']}</a>
+        </div>
+      </div>
+      <a class="optionnel" href="{accueil}#histoire">{u['apropos']}</a>
+    </nav>
+    <div class="langue" role="navigation" aria-label="{u['langue_label']}">{langues}</div>
+    <div class="actions-entete">
+      <a class="lien-connexion" href="{CONNEXION}">{u['connexion']}</a>
+      <a class="btn btn-principal btn-petit" href="{INSCRIPTION}">{u['essayer']}</a>
+    </div>
+  </div>
+</header>
+"""
+
+
+def pied(code):
+    t, u, p = T[code], T[code]["ui"], T[code]["ui"]["pied"]
+    accueil = chemin(code, "accueil")
+    fonctions = "\n".join(f'          <li><a href="{chemin(code, f)}">{t["fonctions"][f]["menu"]}</a></li>' for f in FONCTIONS)
+    langues = "\n".join(f'          <li><a href="{chemin(c, "accueil")}" hreflang="{c}" lang="{c}">{T[c]["nom"]}</a></li>'
+                        for c in LANGUES if c != code)
+    hl = '' if code == "fr" else ' hreflang="fr"'
+    return f"""
+<footer class="pied">
+  <div class="conteneur">
+    <div class="colonnes colonnes-5">
+      <div>
+        <img class="logo-pied" src="/assets/logo.svg" alt="Machete" width="125" height="28">
+        <p style="margin:0 0 10px">{p['slogan']}</p>
+        <a href="mailto:contact@lmm-solutions.com">contact@lmm-solutions.com</a>
+      </div>
+      <nav aria-label="{u['nav_fonctions']}">
+        <h2>{u['nav_fonctions']}</h2>
+        <ul>
+{fonctions}
+        </ul>
+      </nav>
+      <nav aria-label="{p['produit']}">
+        <h2>{p['produit']}</h2>
+        <ul>
+          <li><a href="{chemin(code, 'tarifs')}">{u['nav_tarifs']}</a></li>
+          <li><a href="{accueil}#assistant-ia">{p['ia']}</a></li>
+          <li><a href="https://blog.lmm-solutions.com" hreflang="fr">{u['blog']}</a></li>
+          <li><a href="{accueil}#faq">{u['faq']}</a></li>
+          <li><a href="{accueil}#histoire">{u['apropos']}</a></li>
+          <li><a href="{CONNEXION}">{u['connexion']}</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="{p['legal']}">
+        <h2>{p['legal']}</h2>
+        <ul>
+          <li><a href="https://app.lmm-solutions.com/cgv"{hl}>{p['cgv']}</a></li>
+          <li><a href="https://app.lmm-solutions.com/confidentialite"{hl}>{p['confid']}</a></li>
+          <li><a href="https://app.lmm-solutions.com/mentions-legales"{hl}>{p['mentions']}</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="{p['langues']}">
+        <h2>{p['langues']}</h2>
+        <ul>
+{langues}
+        </ul>
+      </nav>
+    </div>
+    <div class="bas">
+      <span>{p['copyright']}</span>
+      <span>{p['avert']}</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vitrine.js" defer></script>
+</body>
+</html>
+"""
+
+
+def note_langue(code, sombre=True):
+    n = T[code]["ui"].get("note_langue")
+    if not n:
+        return ""
+    return f'<p class="note-langue{"" if sombre else " note-langue-claire"}">{ico("langue", 16)}<span>{n}</span></p>'
+
+
+def legende_captures(code):
+    return f'<p class="legende-captures">{T[code]["ui"]["legende_captures"]}</p>'
+
+
+def lancement(code, classe="lancement"):
+    return f'<p class="{classe}">{T[code]["ui"]["lancement"]}</p>'
+
+
+def faq_html(questions):
+    return "\n".join(f"      <details>\n        <summary>{q}</summary>\n        <p>{r}</p>\n      </details>"
+                     for q, r in questions)
+
+
+def final(code, titre, texte, secondaire=None):
+    u = T[code]["ui"]
+    sec = secondaire or (chemin(code, "tarifs"), u["voir_tarifs"])
+    return f"""
+<section class="section" aria-labelledby="titre-final">
+  <div class="conteneur">
+    <div class="final">
+      <h2 id="titre-final">{titre}</h2>
+      <p>{texte}</p>
+      <div class="ctas">
+        <a class="btn btn-principal" href="{INSCRIPTION}">{u['essai_long']}</a>
+        <a class="btn btn-secondaire" href="{sec[0]}">{sec[1]}</a>
+      </div>
+      {note_langue(code)}
+    </div>
+  </div>
+</section>
+"""
+
+
+def offres(code, detaillees=False):
+    u, p = T[code]["ui"], T[code]["tarifs"]
+    def liste(items):
+        return "\n".join(f"          <li>{x}</li>" for x in items)
+    return f"""    <div class="offres">
+      <article class="offre">
+        <h3>STARTER</h3>
+        <p class="pour">{p['starter_pour']}</p>
+        <div class="prix"><b>{p['prix_starter']}</b><span>{p['ht_mois']}</span></div>
+        <p class="ttc">{p['ttc_starter']}</p>
+        <a class="btn btn-contour" href="{INSCRIPTION}">{u['essai_offre']}</a>
+        <ul class="liste-coches">
+{liste(p['starter_liste_detail'] if detaillees else p['starter_liste'])}
+        </ul>
+      </article>
+      <article class="offre mise-en-avant">
+        <span class="etiquette">{p['etiquette']}</span>
+        <h3>ILLIMITÉ{p['illimite_trad']}</h3>
+        <p class="pour">{p['illimite_pour']}</p>
+        <div class="prix"><b>{p['prix_illimite']}</b><span>{p['ht_mois']}</span></div>
+        <p class="ttc">{p['ttc_illimite']}</p>
+        <a class="btn btn-principal" href="{INSCRIPTION}">{u['essai_offre']}</a>
+        <ul class="liste-coches">
+{liste(p['illimite_liste_detail'] if detaillees else p['illimite_liste'])}
+        </ul>
+      </article>
+    </div>"""
+
+
+# ------------------------------------------------------------------------------------------------ accueil
+def page_accueil(code):
+    t, u, a = T[code], T[code]["ui"], T[code]["accueil"]
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Machete",
+          "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": DOMAINE + chemin(code, "accueil"),
+          "inLanguage": t["lang"], "description": a["ld_description"],
+          "publisher": {"@type": "Organization", "name": "LMM SOLUTIONS", "email": "contact@lmm-solutions.com"},
+          "offers": [{"@type": "Offer", "name": "STARTER", "price": "14.90", "priceCurrency": "EUR", "valueAddedTaxIncluded": False},
+                     {"@type": "Offer", "name": "ILLIMITÉ", "price": "29.90", "priceCurrency": "EUR", "valueAddedTaxIncluded": False}]}
+    h = tete(code, "accueil", a["titre"], a["description"], a["og_titre"], ld) + entete(code, "accueil")
+    benef = "\n".join(f'      <li><span class="ico">{ico(i)}</span><div><b>{b}</b><span>{s}</span></div></li>'
+                      for i, (b, s) in zip(["courbe", "horloge", "serenite", "ecran"], a["benefices"]))
+    rangees = []
+    for n, f in enumerate(FONCTIONS):
+        F = t["fonctions"][f]
+        ordi, tel, _ = ECRANS[f]
+        if ordi:
+            visuel = (f'<div class="duo">{image(code, ordi, "ordinateur", "ecran-ordi")}'
+                      f'{image(code, tel, "telephone", "ecran-tel", sizes="(max-width: 640px) 30vw, 170px")}</div>')
+        else:
+            visuel = (f'<div class="duo duo-tel">{image(code, tel, "telephone", "ecran-tel")}'
+                      f'{image(code, ECRANS[f][2][0][0], "telephone", "ecran-tel")}</div>')
+        statut = badges(code, F["statut_court"]) if F.get("statut_court") else ""
+        rangees.append(f"""    <article class="rangee{' inverse' if n % 2 else ''}" id="{ANCRES[f]}">
+      <div class="rangee-texte">
+        <div class="rangee-tete"><span class="ico {COULEURS[f]}">{ico(f)}</span>{statut}</div>
+        <h3>{F['nom']}</h3>
+        <p class="accroche">{F['accroche']}</p>
+        <p>{F['resume']}</p>
+        <a class="lien-fleche" href="{chemin(code, f)}">{F['lien']}</a>
+      </div>
+      {visuel}
+    </article>""")
+    bientot = "\n".join(f"""      <article class="carte bientot">
+        <div class="tete"><span class="ico ambre">{ico(i)}</span><span class="badge badge-bientot">{u['badges']['bientot']}</span></div>
+        <h3>{b['nom']}</h3>
+        <p class="accroche">{b['accroche']}</p>
+        <p>{b['texte']}</p>
+      </article>""" for i, b in zip(["ia", "parrainage"], a["bientot"]))
+    c1, c2 = a["connexion"]
+    secu = "\n".join(f"""      <article class="carte">
+        <span class="ico">{ico(i)}</span>
+        <h3>{b}</h3>
+        <p>{s}</p>
+      </article>""" for i, (b, s) in zip(["bouclier", "cadenas", "grille"], a["securite"]))
+    ia_liste = "\n".join(f"        <li>{x}</li>" for x in a["ia_liste"])
+    bulle = "\n".join(f'      <p class="{k}">{x}</p>' for k, x in a["ia_bulle"])
+    histoire = "\n".join(f"      <p>{x}</p>" for x in a["histoire"])
+    h += f"""
+<main id="contenu">
+
+<section class="heros" aria-labelledby="titre-principal">
+  <div class="conteneur">
+    <div>
+      <span class="pastille"><i></i>{a['pastille']}</span>
+      <h1 id="titre-principal">{a['h1']}</h1>
+      <p class="chapo">{a['chapo']}</p>
+      <div class="ctas">
+        <a class="btn btn-principal" href="{INSCRIPTION}">{u['essai_long']}</a>
+        <a class="btn btn-secondaire" href="{chemin(code, 'tarifs')}">{u['voir_tarifs']}</a>
+      </div>
+      <ul class="reassurance">
+        <li>{u['reassurance'][0]}</li>
+        <li>{u['reassurance'][1]}</li>
+      </ul>
+      {lancement(code)}
+      {note_langue(code)}
+    </div>
+    <figure class="heros-visuel">
+      <div class="duo duo-heros">{image(code, 'tableau_de_bord', 'ordinateur', 'ecran-ordi', 'eager', '(max-width: 960px) 92vw, 620px')}{image(code, 'tableau_de_bord', 'telephone', 'ecran-tel', 'eager', '(max-width: 640px) 30vw, 150px')}</div>
+      <figcaption class="legende-maquette">{u['legende_captures']}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="benefices" aria-label="{a['benefices_label']}">
+  <div class="conteneur">
+    <ul>
+{benef}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="fonctionnalites" aria-labelledby="titre-fonctionnalites">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{u['nav_fonctions']}</span>
+      <h2 id="titre-fonctionnalites">{a['h2_fonctions']}</h2>
+      <p class="intro">{a['intro_fonctions']}</p>
+    </div>
+    <div class="rangees">
+{chr(10).join(rangees)}
+    </div>
+    {legende_captures(code)}
+
+    <div class="grille grille-2 bientots">
+{bientot}
+    </div>
+
+    <div class="connexion" id="connexion-amazon">
+      <article class="carte">
+        <span class="ico bleu" style="flex-shrink:0">{ico('lien')}</span>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:18px">{c1['titre']} <span class="badge badge-beta">{c1['badge']}</span></h3>
+          <p>{c1['texte']}</p>
+        </div>
+      </article>
+      <article class="carte">
+        <span class="ico" style="flex-shrink:0">{ico('import')}</span>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:18px">{c2['titre']} <span class="badge badge-dispo">{c2['badge']}</span></h3>
+          <p>{c2['texte']}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sombre" id="assistant-ia" aria-labelledby="titre-ia">
+  <div class="conteneur ia">
+    <div>
+      <span class="surtitre">{a['ia_surtitre']} <span class="badge badge-bientot" style="margin-left:6px">{u['badges']['bientot']}</span></span>
+      <h2 id="titre-ia">{a['ia_titre']}</h2>
+      <p class="intro" style="margin-bottom:24px">{a['ia_intro']}</p>
+      <ul class="liste-coches">
+{ia_liste}
+      </ul>
+      <p class="petit">{a['ia_petit']}</p>
+    </div>
+    <div class="bulle" aria-hidden="true">
+{bulle}
+      <small style="color:#94A3B8;font-size:12px">{a['ia_legende']}</small>
+    </div>
+  </div>
+</section>
+
+<section class="section section-blanche" id="histoire" aria-labelledby="titre-histoire">
+  <div class="conteneur histoire">
+    <div>
+      <span class="surtitre">{a['histoire_surtitre']}</span>
+      <blockquote id="titre-histoire">{a['histoire_titre']}</blockquote>
+    </div>
+    <div>
+{histoire}
+      <p class="signature">{a['signature']}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sombre" id="securite" aria-labelledby="titre-securite">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{a['secu_surtitre']}</span>
+      <h2 id="titre-securite">{a['secu_titre']}</h2>
+      <p class="intro">{a['secu_intro']}</p>
+    </div>
+    <div class="securite">
+{secu}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tarifs" aria-labelledby="titre-tarifs">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{u['nav_tarifs']}</span>
+      <h2 id="titre-tarifs">{a['tarifs_titre']}</h2>
+      <p class="intro">{a['tarifs_intro']}</p>
+    </div>
+{offres(code)}
+    {lancement(code, 'lancement lancement-clair')}
+    <p class="mentions-prix">{a['tarifs_mention']}</p>
+  </div>
+</section>
+
+<section class="section section-blanche" id="faq" aria-labelledby="titre-faq">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{u['faq']}</span>
+      <h2 id="titre-faq">{a['faq_titre']}</h2>
+    </div>
+    <div class="faq">
+{faq_html(a['faq'])}
+    </div>
+  </div>
+</section>
+{final(code, a['final_titre'], a['final_texte'])}
+</main>
+"""
+    return h + pied(code)
+
+
+# ------------------------------------------------------------------------------------------------ fonction
+def page_fonction(code, f):
+    t, u, F, pf = T[code], T[code]["ui"], T[code]["fonctions"][f], T[code]["ui"]["page_fonction"]
+    ordi, tel, extras = ECRANS[f]
+    h = tete(code, f, F["titre"], F["description"]) + entete(code, f)
+    if ordi:
+        ecrans = f"""    <div class="ecrans">
+      <figure class="ecran-grand">{image(code, ordi, 'ordinateur', 'ecran-ordi', 'eager', '(max-width: 960px) 92vw, 840px')}<figcaption>{pf['ordi']}</figcaption></figure>
+      <figure class="ecran-tel-grand">{image(code, tel, 'telephone', 'ecran-tel', 'eager', '(max-width: 960px) 60vw, 280px')}<figcaption>{pf['tel']}</figcaption></figure>
+    </div>"""
+    else:
+        ecrans = f"""    <div class="ecrans ecrans-tel">
+      <figure class="ecran-tel-grand">{image(code, tel, 'telephone', 'ecran-tel', 'eager', '(max-width: 640px) 80vw, 300px')}<figcaption>{F['legendes'][tel + '_telephone']}</figcaption></figure>
+""" + "\n".join(f"""      <figure class="ecran-tel-grand">{image(code, n, 'telephone', 'ecran-tel', 'eager', '(max-width: 640px) 80vw, 300px')}<figcaption>{F['legendes'][n + '_telephone']}</figcaption></figure>"""
+                for n, _ in extras) + "\n    </div>"
+        extras = []
+    galerie = ""
+    if extras:
+        figs = "\n".join(
+            f'      <figure class="{"galerie-ordi" if ap == "ordinateur" else "galerie-tel"}">{image(code, n, ap, "ecran-ordi" if ap == "ordinateur" else "ecran-tel")}'
+            f'<figcaption>{F["legendes"][n + "_" + ap]}</figcaption></figure>' for n, ap in extras)
+        galerie = f"""
+<section class="section section-blanche" aria-labelledby="titre-galerie">
+  <div class="conteneur">
+    <h2 id="titre-galerie" class="centre">{pf['autres_ecrans']}</h2>
+    <div class="galerie">
+{figs}
+    </div>
+    {legende_captures(code)}
+  </div>
+</section>
+"""
+    fait = "\n".join(f"        <li>{x}</li>" for x in F["fait"])
+    gain = "\n".join(f"        <li>{x}</li>" for x in F["gain"])
+    autres = "\n".join(f'      <a class="puce-fonction" href="{chemin(code, g)}"><span class="ico {COULEURS[g]}">{ico(g, 18)}</span>{t["fonctions"][g]["menu"]}</a>'
+                       for g in FONCTIONS if g != f)
+    note = f'\n    <p class="note-fonction">{F["note"]}</p>' if F.get("note") else ""
+    h += f"""
+<main id="contenu">
+
+<section class="tete-page tete-fonction" aria-labelledby="titre-principal">
+  <div class="conteneur">
+    <span class="pastille"><i></i>{F['nom']}</span>
+    <h1 id="titre-principal">{F['h1']}</h1>
+    <p>{F['intro']}</p>
+    <div class="statuts">{badges(code, F['statut'])}</div>
+    <div class="ctas ctas-centre">
+      <a class="btn btn-principal" href="{INSCRIPTION}">{u['essai_long']}</a>
+      <a class="btn btn-secondaire" href="{chemin(code, 'tarifs')}">{u['voir_tarifs']}</a>
+    </div>
+    {note_langue(code)}
+  </div>
+</section>
+
+<section class="section section-ecrans" aria-label="{pf['ecrans_label']}">
+  <div class="conteneur">
+{ecrans}
+    {legende_captures(code) if not galerie else ''}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-fait">
+  <div class="conteneur deux-colonnes">
+    <div>
+      <h2 id="titre-fait">{pf['fait']}</h2>
+      <ul class="liste-coches">
+{fait}
+      </ul>
+    </div>
+    <div class="encadre-gain">
+      <h2>{pf['gain']}</h2>
+      <ul class="liste-coches">
+{gain}
+      </ul>
+    </div>
+  </div>{note}
+</section>
+{galerie}
+<section class="section{' section-blanche' if not galerie else ''}" aria-labelledby="titre-faq">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{u['faq']}</span>
+      <h2 id="titre-faq">{pf['faq'].format(nom=F['nom'])}</h2>
+    </div>
+    <div class="faq">
+{faq_html(F['faq'])}
+    </div>
+  </div>
+</section>
+{final(code, pf['final_titre'], pf['final_texte'])}
+<nav class="section section-autres" aria-labelledby="titre-autres">
+  <div class="conteneur">
+    <h2 id="titre-autres" class="centre">{pf['autres']}</h2>
+    <div class="puces-fonctions">
+{autres}
+    </div>
+  </div>
+</nav>
+
+</main>
+"""
+    return h + pied(code)
+
+
+# ------------------------------------------------------------------------------------------------ tarifs
+def page_tarifs(code):
+    t, u, p = T[code], T[code]["ui"], T[code]["tarifs"]
+    h = tete(code, "tarifs", p["titre"], p["description"]) + entete(code, "tarifs")
+    inclus = "\n".join(f'        <li><a href="{chemin(code, k)}">{x}</a></li>' if k else f"        <li>{x}</li>"
+                       for k, x in p["inclus"])
+    h += f"""
+<main id="contenu">
+
+<section class="tete-page" aria-labelledby="titre-principal">
+  <div class="conteneur">
+    <span class="pastille"><i></i>{u['reassurance'][0]}</span>
+    <h1 id="titre-principal">{p['h1']}</h1>
+    <p>{p['intro']}</p>
+    {lancement(code)}
+    {note_langue(code)}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-formules">
+  <div class="conteneur">
+    <h2 id="titre-formules" class="masque-visuel">{p['formules']}</h2>
+{offres(code, True)}
+
+    <p class="hors-france">{ico('langue', 18)}<span>{p['hors_france']}</span></p>
+
+    <div class="commun">
+      <h3>{p['inclus_titre']}</h3>
+      <ul class="liste-coches">
+{inclus}
+      </ul>
+      <div class="bientot-liste">
+        <span><span class="badge badge-beta">{p['connexion_badge']}</span> {p['connexion_texte']}</span>
+      </div>
+      <div class="bientot-liste" style="border-top:0;padding-top:0;margin-top:10px">
+        <span class="badge badge-bientot">{u['badges']['bientot']}</span>
+        {' <span aria-hidden="true">·</span> '.join(f'<span>{x}</span>' for x in p['bientot'])}
+      </div>
+    </div>
+
+    <p class="mentions-prix">{p['mentions']}</p>
+  </div>
+</section>
+
+<section class="section section-blanche" id="faq" aria-labelledby="titre-faq">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{p['faq_surtitre']}</span>
+      <h2 id="titre-faq">{p['faq_titre']}</h2>
+    </div>
+    <div class="faq">
+{faq_html(p['faq'])}
+    </div>
+  </div>
+</section>
+{final(code, p['final_titre'], p['final_texte'], (chemin(code, 'accueil') + '#fonctionnalites', p['decouvrir']))}
+</main>
+"""
+    return h + pied(code)
+
+
+# ------------------------------------------------------------------------------------------------ sortie
+def ecrire(chemin_url, contenu):
+    f = SITE / chemin_url.strip("/") / "index.html" if chemin_url != "/" else SITE / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(contenu, encoding="utf-8", newline="\n")
+
+
+def main():
+    urls = []
+    for code in LANGUES:
+        ecrire(chemin(code, "accueil"), page_accueil(code))
+        ecrire(chemin(code, "tarifs"), page_tarifs(code))
+        for f in FONCTIONS:
+            ecrire(chemin(code, f), page_fonction(code, f))
+    cles = ["accueil", "tarifs"] + FONCTIONS
+    lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for cle in cles:
+        for code in LANGUES:
+            alt = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{DOMAINE}{chemin(c, cle)}"/>' for c in LANGUES)
+            alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{DOMAINE}{chemin("fr", cle)}"/>'
+            lignes.append(f"<url><loc>{DOMAINE}{chemin(code, cle)}</loc><lastmod>{DATE}</lastmod>{alt}</url>")
+            urls.append(chemin(code, cle))
+    lignes.append("</urlset>")
+    (SITE / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8", newline="\n")
+    print(len(urls), "pages générées")
+
+
+if __name__ == "__main__":
+    main()

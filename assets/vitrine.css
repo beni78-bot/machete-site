@@ -264,3 +264,90 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .tete-page .lancement{font-size:14.5px;color:#FDE68A;margin:18px auto 0;max-width:560px}
 .lancement-clair{margin:28px auto 0;max-width:880px;text-align:center;color:var(--ambre);background:var(--ambre-fond);border-color:#FCD34D}
 .lancement-clair b{color:#92400E}
+
+/* ======================================================================
+   Vitrine v2 (2026-12-13) : vraies captures de l'application, pages par fonction, 5 langues
+   ====================================================================== */
+.ecran-ordi{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bord);box-shadow:0 24px 60px -24px rgba(7,29,45,.45);background:#fff}
+.ecran-tel{display:block;width:100%;height:auto;border-radius:22px;border:5px solid #0F172A;box-shadow:0 20px 40px -16px rgba(7,29,45,.55);background:#fff}
+.duo{position:relative;padding:0 6% 9% 0}
+.duo .ecran-tel{position:absolute;right:0;bottom:0;width:24%;min-width:92px}
+.duo-heros .ecran-ordi{box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);border:0}
+.duo-tel{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0;max-width:440px;margin-inline:auto}
+.duo-tel .ecran-tel{position:static;width:100%}
+.heros-visuel{margin:0}
+.legende-captures{text-align:center;font-size:13px;color:#64748B;margin:28px 0 0}
+.section-sombre .legende-captures{color:#94A3B8}
+
+/* Accueil : une rangée par fonction, texte et capture côte à côte */
+.rangees{display:grid;gap:88px;margin-top:8px}
+.rangee{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.rangee.inverse .rangee-texte{order:2}
+.rangee-texte h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;margin:14px 0 6px;line-height:1.2}
+.rangee-texte .accroche{font-weight:700;font-size:18px;margin:0 0 10px;color:var(--texte)}
+.rangee-texte p{color:var(--gris);margin:0 0 16px}
+.rangee-tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rangee-tete .ico,.puce-fonction .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#ECFDF5;color:var(--emeraude);flex-shrink:0}
+.ico.bleu{background:#EFF6FF;color:var(--bleu)}
+.ico.violet{background:#F5F3FF;color:#7C3AED}
+.ico.ambre{background:#FFFBEB;color:var(--ambre)}
+.lien-fleche{font-weight:700;text-decoration:none;color:var(--emeraude);display:inline-flex;align-items:center;gap:6px}
+.lien-fleche::after{content:"→";transition:transform .15s}
+.lien-fleche:hover::after{transform:translateX(3px)}
+.grille-2{grid-template-columns:1fr 1fr}
+.bientots{margin-top:88px}
+
+/* Pages de fonction */
+.tete-fonction{padding-bottom:110px}
+.statuts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0}
+.ctas-centre{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.section-ecrans{padding-top:0;margin-top:-80px}
+.tete-page+.section-ecrans{margin-top:-80px}
+.ecrans{display:grid;grid-template-columns:1fr 250px;gap:28px;align-items:end}
+.ecrans figure{margin:0}
+.ecrans figcaption,.galerie figcaption{font-size:14px;color:var(--gris);margin-top:10px;text-align:center}
+.ecrans-tel{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:40px}
+.deux-colonnes{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.deux-colonnes h2{font-size:clamp(24px,2.6vw,30px)}
+.encadre-gain{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:28px 30px}
+.encadre-gain .liste-coches{margin:0}
+.note-fonction{max-width:880px;margin:36px auto 0;text-align:center;color:var(--gris);font-size:15px}
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 32px;align-items:start;margin-top:32px}
+.galerie figure{margin:0}
+.galerie-tel{max-width:280px;justify-self:center}
+.section-autres{padding:24px 0 88px}
+.section-autres h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:24px}
+.puces-fonctions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.puce-fonction{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bord);border-radius:14px;padding:8px 16px 8px 8px;text-decoration:none;color:var(--texte);font-weight:600;font-size:15px}
+.puce-fonction:hover{border-color:#94A3B8;box-shadow:var(--ombre)}
+.puce-fonction .ico{width:34px;height:34px;border-radius:10px}
+
+/* Tarifs : entreprises établies hors de France */
+.hors-france{max-width:880px;margin:28px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:12px;padding:12px 18px;font-size:15px}
+.hors-france svg{flex-shrink:0;color:var(--bleu)}
+
+/* Mention de langue : version claire et pied de page à 5 colonnes */
+.final .note-langue{margin-top:22px}
+.pied .colonnes-5{grid-template-columns:1.3fr 1.1fr .9fr .9fr .8fr}
+
+@media (max-width:960px){
+  .rangee,.deux-colonnes{grid-template-columns:1fr;gap:28px}
+  .rangee.inverse .rangee-texte{order:0}
+  .rangees{gap:64px}
+  .ecrans{grid-template-columns:1fr 200px}
+  .pied .colonnes-5{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .grille-2,.galerie{grid-template-columns:1fr}
+  .ecrans{grid-template-columns:1fr;justify-items:center}
+  .ecrans .ecran-tel-grand{max-width:250px}
+  .ecrans-tel{grid-template-columns:1fr 1fr;gap:16px}
+  .duo{padding:0 4% 12% 0}
+  .duo .ecran-tel{width:28%;min-width:0;border-width:3px;border-radius:14px}
+  .section-ecrans{margin-top:-64px}
+  .tete-fonction{padding-bottom:92px}
+  .encadre-gain{padding:22px}
+  .pied .colonnes-5{grid-template-columns:1fr}
+}
+.commun li a{color:inherit;text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
+.commun li a:hover{text-decoration-color:var(--emeraude)}

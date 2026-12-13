@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario y reposición | Machete: anticipa las roturas de stock</title>
+<meta name="description" content="Stock en Amazon y en tu almacén, ventas por día, cobertura en días y fecha prevista de rotura de cada producto: sabe qué reponer primero.">
+<link rel="canonical" href="https://lmm-solutions.com/es/funciones/inventario/">
+<link rel="alternate" hreflang="fr" href="https://lmm-solutions.com/fonctionnalites/stocks/">
+<link rel="alternate" hreflang="en" href="https://lmm-solutions.com/en/features/stock/">
+<link rel="alternate" hreflang="es" href="https://lmm-solutions.com/es/funciones/inventario/">
+<link rel="alternate" hreflang="de" href="https://lmm-solutions.com/de/funktionen/bestand/">
+<link rel="alternate" hreflang="it" href="https://lmm-solutions.com/it/funzionalita/magazzino/">
+<link rel="alternate" hreflang="x-default" href="https://lmm-solutions.com/fonctionnalites/stocks/">
+<meta name="theme-color" content="#071D2D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Machete">
+<meta property="og:title" content="Inventario y reposición | Machete: anticipa las roturas de stock">
+<meta property="og:description" content="Stock en Amazon y en tu almacén, ventas por día, cobertura en días y fecha prevista de rotura de cada producto: sabe qué reponer primero.">
+<meta property="og:url" content="https://lmm-solutions.com/es/funciones/inventario/">
+<meta property="og:image" content="https://lmm-solutions.com/assets/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071D2D'/%3E%3Cpath d='M14 44V20h8l10 13 10-13h8v24h-9V33l-9 11-9-11v11z' fill='%2334D399'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/vitrine.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Ir al contenido</a>
+
+<header class="entete" id="entete">
+  <div class="conteneur">
+    <a class="logo" href="/es/" aria-label="Machete, inicio"><img src="/assets/logo.svg" alt="Machete" width="134" height="30"></a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation" data-ouvrir="Menú" data-fermer="Cerrar">Menú</button>
+    <nav class="nav" id="navigation" aria-label="Navegación principal">
+      <div class="menu">
+        <button type="button" aria-haspopup="true">Funciones</button>
+        <div class="sous-menu">
+          <a href="/es/funciones/ventas-y-beneficios/">Ventas y beneficios</a>
+          <a href="/es/funciones/smart-planning/">Smart Planning</a>
+          <a href="/es/funciones/inventario/" aria-current="page">Inventario</a>
+          <a href="/es/funciones/smart-pricing/">Smart Pricing</a>
+          <a href="/es/funciones/objetivos-y-simulaciones/">Objetivos y simulaciones</a>
+          <a href="/es/funciones/amazon-ads/">Amazon Ads</a>
+          <a href="/es/funciones/iva/">IVA</a>
+          <a href="/es/funciones/catalogo/">Catálogo (nombre y foto)</a>
+          <a href="/es/funciones/aplicacion-movil/">Aplicación móvil</a>
+          <a href="/es/#connexion-amazon">Conexión con Amazon <span class="badge badge-beta">Plazas limitadas</span></a>
+        </div>
+      </div>
+      <a href="/es/precios/">Precios</a>
+      <div class="menu">
+        <button type="button" aria-haspopup="true">Recursos</button>
+        <div class="sous-menu">
+          <a href="https://blog.lmm-solutions.com" hreflang="fr">Blog de Machete (en francés)</a>
+          <a href="/es/#faq">Preguntas frecuentes</a>
+          <a href="mailto:contact@lmm-solutions.com">Escríbenos</a>
+        </div>
+      </div>
+      <a class="optionnel" href="/es/#histoire">Quiénes somos</a>
+    </nav>
+    <div class="langue" role="navigation" aria-label="Idioma"><a href="/fonctionnalites/stocks/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/en/features/stock/" hreflang="en" lang="en" title="English">EN</a><a aria-current="true" href="/es/funciones/inventario/" hreflang="es" lang="es" title="Español">ES</a><a href="/de/funktionen/bestand/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/it/funzionalita/magazzino/" hreflang="it" lang="it" title="Italiano">IT</a></div>
+    <div class="actions-entete">
+      <a class="lien-connexion" href="https://app.lmm-solutions.com/login">Iniciar sesión</a>
+      <a class="btn btn-principal btn-petit" href="https://app.lmm-solutions.com/login#inscription">Probar Machete</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="tete-page tete-fonction" aria-labelledby="titre-principal">
+  <div class="conteneur">
+    <span class="pastille"><i></i>Inventario y reposición</span>
+    <h1 id="titre-principal">Inventario: ve venir las roturas de stock</h1>
+    <p>Machete reúne tu stock en Amazon y tu stock propio, calcula cuántos días te quedan y señala los productos que hay que reponer primero.</p>
+    <div class="statuts"><span class="badge badge-dispo">Disponible</span></div>
+    <div class="ctas ctas-centre">
+      <a class="btn btn-principal" href="https://app.lmm-solutions.com/login#inscription">Prueba Machete: 14 días gratis</a>
+      <a class="btn btn-secondaire" href="/es/precios/">Ver los precios</a>
+    </div>
+    <p class="note-langue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>La aplicación Machete está disponible por ahora en francés. Las versiones en inglés y en español llegarán pronto.</span></p>
+  </div>
+</section>
+
+<section class="section section-ecrans" aria-label="Pantallas de la aplicación">
+  <div class="conteneur">
+    <div class="ecrans">
+      <figure class="ecran-grand"><img class="ecran-ordi" src="/assets/captures/es/stocks_ordinateur-1600.webp" srcset="/assets/captures/es/stocks_ordinateur-960.webp 960w, /assets/captures/es/stocks_ordinateur-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 840px" width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high" alt="Tabla de inventario: stock en Amazon, stock propio, ventas por día, cobertura y fecha prevista de rotura (datos ficticios)"><figcaption>En el ordenador</figcaption></figure>
+      <figure class="ecran-tel-grand"><img class="ecran-tel" src="/assets/captures/es/stocks_telephone-780.webp" srcset="/assets/captures/es/stocks_telephone-390.webp 390w, /assets/captures/es/stocks_telephone-780.webp 780w" sizes="(max-width: 960px) 60vw, 280px" width="780" height="1688" loading="eager" decoding="async" fetchpriority="high" alt="Tabla de inventario: stock en Amazon, stock propio, ventas por día, cobertura y fecha prevista de rotura, en el móvil (datos ficticios)"><figcaption>En el móvil</figcaption></figure>
+    </div>
+    <p class="legende-captures">Capturas de la versión en español de la aplicación Machete (próximamente), con datos ficticios.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-fait">
+  <div class="conteneur deux-colonnes">
+    <div>
+      <h2 id="titre-fait">Qué hace Machete</h2>
+      <ul class="liste-coches">
+        <li>Para cada producto: stock disponible en Amazon, en camino, en recepción, reservado y no vendible.</li>
+        <li>Tu stock propio, que introduces directamente en la tabla.</li>
+        <li>Las ventas por día, la cobertura en días y la fecha prevista de rotura.</li>
+        <li>Filtros para ver de golpe los productos agotados, a punto de agotarse o sin problemas.</li>
+        <li>Un único stock para todas tus tiendas europeas.</li>
+      </ul>
+    </div>
+    <div class="encadre-gain">
+      <h2>Qué ganas tú</h2>
+      <ul class="liste-coches">
+        <li>Sabes qué productos reponer primero.</li>
+        <li>Limitas las ventas perdidas por una rotura de stock.</li>
+        <li>Ves también los productos cubiertos para mucho tiempo.</li>
+        <li>Tu inventario alimenta directamente Smart Planning.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-blanche" aria-labelledby="titre-faq">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">Preguntas frecuentes</span>
+      <h2 id="titre-faq">Preguntas sobre Inventario y reposición</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿De dónde sale el stock de Amazon?</summary>
+        <p>Con la conexión directa con Amazon, Machete lo lee automáticamente. Sin ella, puedes importar tu stock.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se calculan las ventas por día?</summary>
+        <p>Machete combina tus ventas de 7, 14, 30 y 90 días, dando más peso a las más recientes. No se cuentan los días en los que el producto estaba agotado.</p>
+      </details>
+      <details>
+        <summary>¿Qué significa «rotura próxima»?</summary>
+        <p>Un producto cuyo stock cubre menos días de los necesarios para que un nuevo envío llegue a Amazon (transporte y recepción), con margen de seguridad incluido.</p>
+      </details>
+      <details>
+        <summary>¿Se tiene en cuenta mi stock propio?</summary>
+        <p>Sí. Lo introduces en la tabla y se usa para planificar tus preparaciones y tus envíos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-final">
+  <div class="conteneur">
+    <div class="final">
+      <h2 id="titre-final">Pruébalo con tu propio negocio</h2>
+      <p>14 días de prueba gratuita, sin tarjeta bancaria y sin compromiso de permanencia. Todas las funciones están incluidas en los dos planes.</p>
+      <div class="ctas">
+        <a class="btn btn-principal" href="https://app.lmm-solutions.com/login#inscription">Prueba Machete: 14 días gratis</a>
+        <a class="btn btn-secondaire" href="/es/precios/">Ver los precios</a>
+      </div>
+      <p class="note-langue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>La aplicación Machete está disponible por ahora en francés. Las versiones en inglés y en español llegarán pronto.</span></p>
+    </div>
+  </div>
+</section>
+
+<nav class="section section-autres" aria-labelledby="titre-autres">
+  <div class="conteneur">
+    <h2 id="titre-autres" class="centre">Las demás funciones de Machete</h2>
+    <div class="puces-fonctions">
+      <a class="puce-fonction" href="/es/funciones/ventas-y-beneficios/"><span class="ico "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Ventas y beneficios</a>
+      <a class="puce-fonction" href="/es/funciones/smart-planning/"><span class="ico bleu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg></span>Smart Planning</a>
+      <a class="puce-fonction" href="/es/funciones/smart-pricing/"><span class="ico violet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Smart Pricing</a>
+      <a class="puce-fonction" href="/es/funciones/objetivos-y-simulaciones/"><span class="ico bleu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Objetivos y simulaciones</a>
+      <a class="puce-fonction" href="/es/funciones/amazon-ads/"><span class="ico "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18a2 2 0 004 0v-4"/></svg></span>Amazon Ads</a>
+      <a class="puce-fonction" href="/es/funciones/iva/"><span class="ico violet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span>IVA</a>
+      <a class="puce-fonction" href="/es/funciones/catalogo/"><span class="ico ambre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Catálogo (nombre y foto)</a>
+      <a class="puce-fonction" href="/es/funciones/aplicacion-movil/"><span class="ico bleu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>Aplicación móvil</a>
+    </div>
+  </div>
+</nav>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="colonnes colonnes-5">
+      <div>
+        <img class="logo-pied" src="/assets/logo.svg" alt="Machete" width="125" height="28">
+        <p style="margin:0 0 10px">El copiloto de los vendedores de Amazon, publicado por LMM SOLUTIONS.</p>
+        <a href="mailto:contact@lmm-solutions.com">contact@lmm-solutions.com</a>
+      </div>
+      <nav aria-label="Funciones">
+        <h2>Funciones</h2>
+        <ul>
+          <li><a href="/es/funciones/ventas-y-beneficios/">Ventas y beneficios</a></li>
+          <li><a href="/es/funciones/smart-planning/">Smart Planning</a></li>
+          <li><a href="/es/funciones/inventario/">Inventario</a></li>
+          <li><a href="/es/funciones/smart-pricing/">Smart Pricing</a></li>
+          <li><a href="/es/funciones/objetivos-y-simulaciones/">Objetivos y simulaciones</a></li>
+          <li><a href="/es/funciones/amazon-ads/">Amazon Ads</a></li>
+          <li><a href="/es/funciones/iva/">IVA</a></li>
+          <li><a href="/es/funciones/catalogo/">Catálogo (nombre y foto)</a></li>
+          <li><a href="/es/funciones/aplicacion-movil/">Aplicación móvil</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Producto">
+        <h2>Producto</h2>
+        <ul>
+          <li><a href="/es/precios/">Precios</a></li>
+          <li><a href="/es/#assistant-ia">Asistente de IA</a></li>
+          <li><a href="https://blog.lmm-solutions.com" hreflang="fr">Blog de Machete (en francés)</a></li>
+          <li><a href="/es/#faq">Preguntas frecuentes</a></li>
+          <li><a href="/es/#histoire">Quiénes somos</a></li>
+          <li><a href="https://app.lmm-solutions.com/login">Iniciar sesión</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal (en francés)">
+        <h2>Legal (en francés)</h2>
+        <ul>
+          <li><a href="https://app.lmm-solutions.com/cgv" hreflang="fr">Condiciones de venta y de uso <span class="petit">(en francés, v1.6)</span></a></li>
+          <li><a href="https://app.lmm-solutions.com/confidentialite" hreflang="fr">Política de privacidad <span class="petit">(en francés, v1.6)</span></a></li>
+          <li><a href="https://app.lmm-solutions.com/mentions-legales" hreflang="fr">Aviso legal <span class="petit">(en francés)</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Idiomas">
+        <h2>Idiomas</h2>
+        <ul>
+          <li><a href="/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="bas">
+      <span>© 2026 LMM SOLUTIONS. Machete no está afiliado a Amazon.</span>
+      <span>Las estimaciones de Machete son orientativas y no constituyen asesoramiento contable, fiscal ni jurídico.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/vitrine.js" defer></script>
+</body>
+</html>

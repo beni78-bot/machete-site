@@ -1,0 +1,65 @@
+# Textes à faire relire (vitrine v2, 13/12/2026)
+
+Tous les textes du site sont dans un fichier par langue. Après correction, relancer depuis le dossier `site` :
+`py -I _generateur/generer.py` puis `py -I _generateur/verifier.py`.
+
+| Langue | Fichier à relire | Pages concernées | Relecteur |
+|---|---|---|---|
+| Anglais | `_generateur/textes_en.py` | 11 pages sous `/en/` | personne de langue maternelle anglaise |
+| Espagnol | `_generateur/textes_es.py` | 11 pages sous `/es/` | personne de langue maternelle espagnole |
+| Allemand | `_generateur/textes_de.py` | 11 pages sous `/de/` | personne de langue maternelle allemande |
+| Italien | `_generateur/textes_it.py` | 11 pages sous `/it/` | personne de langue maternelle italienne |
+| Français | `_generateur/textes_fr.py` | 11 pages (texte source) | relecture de fond (exactitude des affirmations) |
+
+Les relecteurs n'ont pas besoin de toucher au code : ils peuvent relire les pages générées
+(ou les captures du dossier `captures_vitrine_v2`) et noter leurs corrections.
+
+## Ce que chaque fichier contient (dans l'ordre)
+1. `ui` : menus, boutons, pied de page, encadré LANCEMENT, mention de langue, légendes.
+2. `alt` : textes alternatifs des captures (lus par les lecteurs d'écran et les moteurs de recherche).
+3. `fonctions` : les 9 pages de fonction (titre, description pour Google, texte, « ce que fait Machete »,
+   « ce que vous y gagnez », questions fréquentes, légendes).
+4. `accueil` puis `tarifs`.
+
+## Choix à valider par chaque relecteur
+- **Tutoiement / vouvoiement** : anglais neutre (« you ») ; espagnol en **tú** ; allemand en **Sie** ;
+  italien en **tu**. À confirmer selon l'usage des outils pour vendeurs dans chaque pays.
+- **Noms des offres** : STARTER et ILLIMITÉ sont gardés tels quels (nom commercial), avec une traduction
+  entre parenthèses pour ILLIMITÉ (« unlimited », « ilimitado », « unbegrenzt », « illimitato »).
+- **Mention de langue de l'application** (sur chaque page étrangère) : « l'application est aujourd'hui en
+  français ; l'anglais et l'espagnol arrivent bientôt ». Rien n'est promis pour l'allemand et l'italien :
+  vérifier que la traduction ne le laisse pas entendre.
+- **Textes juridiques** : libellés « (in French) », « (en francés) », « (auf Französisch) », « (in francese) ».
+  En allemand, « Impressum » et « AGB » sont utilisés pour les mentions légales et les CGV : à confirmer.
+- **Termes fiscaux** : TVA = VAT / IVA / Umsatzsteuer (MwSt. pour les prix) / IVA ; « franchise en base »
+  et OSS ; « HT / TTC » = excl. VAT / sin IVA / zzgl. MwSt. / IVA esclusa.
+- **Formes juridiques françaises** (micro-entreprise, EURL, SASU) : laissées en français, volontairement.
+- **Libellés de l'application cités dans les FAQ** : la traduction est suivie du libellé français actuel
+  entre parenthèses (« Paramètres › Mes téléphones », « Recalculer le planning »), puisque l'application est en
+  français. Vérifier que ces libellés correspondent à la future version anglaise / espagnole quand elle sortira.
+- **Exemple de dialogue avec l'assistant IA** : montant fictif « 412 € » et SKU d'exemple, présentés comme
+  « échange illustratif, données fictives ».
+
+## Affirmations à vérifier sur le fond (toutes langues, à partir du français)
+Ces phrases décrivent le fonctionnement de l'application ; elles ont été écrites d'après le code au 13/12/2026.
+- Smart Pricing : « recommandations seulement, aucun prix changé chez Amazon » ; l'analyse se lance à la main ;
+  le prix minimum dépend du prix d'achat, des frais Amazon, de la TVA et des réglages.
+- Smart Pricing, ventes du jour et application téléphone : nécessitent la connexion directe à Amazon
+  (ouverture progressive, places limitées, demande depuis l'écran d'accueil de la première connexion).
+- Application téléphone : connexion directe + double authentification ; appairage par
+  Paramètres › Mes téléphones ; l'onglet « Aujourd'hui » est présenté comme « Bientôt » (non ouvert aux clients).
+- Smart Planning : « Machete ne crée pas vos envois dans Seller Central ».
+- Stocks : ventes par jour pondérées sur 7, 14, 30 et 90 jours, jours de rupture exclus ;
+  « rupture proche » = moins de jours que transport + réception + marge de sécurité.
+- Catalogue : nom court jusqu'à 80 caractères ; photo JPEG, PNG ou WebP ; modification sur ordinateur seulement ;
+  rien n'est envoyé à Amazon.
+- TVA et Europe : bêta, sur demande ; Machete ne dépose aucune déclaration.
+- Publicité : les indicateurs du rapport Amazon Ads sont tous marketplaces confondus.
+- Tarifs : encadré « Entreprise établie hors de France ? Écrivez-nous avant de vous abonner », en attendant l'avis
+  du comptable sur l'autoliquidation (voir `docs/question_comptable_tva_autoliquidation_ue.md` dans SpecialDay-SaaS).
+
+## Captures
+- Site français : captures `fr` ; anglais, allemand et italien : captures `en` ; espagnol : captures `es`.
+- Les captures anglaises et espagnoles montrent la version de l'application qui n'est pas encore en ligne :
+  une légende l'indique sous chaque groupe de captures (« … version (coming soon), with fictional data »).
+- Les noms de produits fictifs restent en français dans toutes les langues (mêmes données fictives).

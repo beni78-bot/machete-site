@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""Vérification automatique du site vitrine (5 langues). Usage (depuis le dossier site) : py -I _generateur/verifier.py
+Contrôle : expressions interdites, liens vers une démo, mentions obligatoires, hreflang réciproques, canonical,
+sitemap, images (présentes, texte alternatif, chargement différé), liens internes et ancres, liens externes (HTTP)."""
+import html, importlib.util, re, sys, urllib.error, urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+SITE = ICI.parent
+spec = importlib.util.spec_from_file_location("generer", ICI / "generer.py")
+G = importlib.util.module_from_spec(spec); spec.loader.exec_module(G)
+DOMAINE = G.DOMAINE
+CLES = ["accueil", "tarifs"] + G.FONCTIONS
+
+INTERDITS_COMMUNS = [r"d[ée]mo\b", r"\bdemo", r"lifetime", r"leader", r"★", r"testimonial", r"n°\s?1\b",
+                     r"\+\s?\d+\s?(vendeurs|sellers|clientes|customers|clients|Verkäufer|venditori)", r"aujourd.hui_telephone|app_aujourdhui"]
+INTERDITS = {
+    "fr": [r"à vie", r"mises? à jour inclus", r"garanti", r"\bmeilleur", r"témoignage", r"avis client", r"numéro 1",
+           r"bêta sur invitation", r"2 mois offerts", r"des centaines|des milliers", r"automatiquement (vos|les) prix"],
+    "en": [r"updates? included", r"guarantee", r"\bbest\b", r"customer review", r"2 months free", r"hundreds of|thousands of",
+           r"automatically (change|update)s? (your )?prices"],
+    "es": [r"de por vida", r"garantiz", r"\bel mejor\b|\bla mejor\b", r"testimonio", r"reseña", r"opiniones de clientes",
+           r"cientos de|miles de", r"2 meses gratis"],
+    "de": [r"lebenslang", r"garantiert", r"\bder beste\b|\bdie beste\b|\bdas beste\b", r"Kundenbewertung", r"Erfahrungsbericht",
+           r"Hunderte|Tausende", r"2 Monate gratis"],
+    "it": [r"a vita", r"garanti", r"\bil migliore\b|\bla migliore\b", r"testimonianz", r"recension", r"centinaia di|migliaia di",
+           r"2 mesi gratis"],
+}
+OBLIG_TOUTES = [r"login#inscription"]
+OBLIG_PRIX = [r"14,90|€14\.90", r"29,90|€29\.90", r"17,88|€17\.88", r"35,88|€35\.88", r"LANCEMENT",
+              r"50 premiers|first 50|50 primeros|ersten 50|primi 50",
+              r"sans carte bancaire|no credit card|sin tarjeta|ohne Kreditkarte|senza carta",
+              r"[Ss]ans engagement|[Nn]o commitment|[Ss]in compromiso|[Oo]hne Vertragsbindung|[Ss]enza vincoli"]
+OBLIG_TARIFS = [r"mailto:contact@lmm-solutions\.com",
+                r"hors de France|outside France|fuera de Francia|außerhalb Frankreichs|fuori dalla Francia"]
+OBLIG_ETRANGER = {"en": r"currently available in French", "es": r"disponible por ahora en francés",
+                  "de": r"derzeit auf Französisch verfügbar", "it": r"attualmente disponibile in francese"}
+EN_FRANCAIS = {"en": "(in French", "es": "(en francés", "de": "(auf Französisch", "it": "(in francese"}
+
+class Collecte(HTMLParser):
+    def __init__(s):
+        super().__init__(); s.liens, s.ids, s.texte, s.imgs, s.alternates, s.canon, s.lang = [], set(), [], [], {}, None, None
+        s._script = False
+    def handle_starttag(s, tag, a):
+        a = dict(a)
+        if tag == "html": s.lang = a.get("lang")
+        if "id" in a: s.ids.add(a["id"])
+        if tag == "link" and a.get("rel") == "alternate": s.alternates[a.get("hreflang")] = a.get("href")
+        if tag == "link" and a.get("rel") == "canonical": s.canon = a.get("href")
+        if tag == "img": s.imgs.append(a)
+        if tag == "script": s._script = True
+        for k in ("href", "src"):
+            if a.get(k): s.liens.append(a[k])
+        if a.get("srcset"):
+            s.liens += [x.strip().split(" ")[0] for x in a["srcset"].split(",")]
+    def handle_endtag(s, tag):
+        if tag == "script": s._script = False
+    def handle_data(s, d):
+        if not s._script: s.texte.append(d)
+
+erreurs = []
+pages = {}
+for code in G.LANGUES:
+    for cle in CLES:
+        url = G.chemin(code, cle)
+        f = SITE / url.strip("/") / "index.html" if url != "/" else SITE / "index.html"
+        if not f.exists():
+            erreurs.append(f"page absente : {url}"); continue
+        brut = f.read_text(encoding="utf-8")
+        c = Collecte(); c.feed(brut)
+        pages[url] = (code, cle, c, brut)
+
+for url, (code, cle, c, brut) in pages.items():
+    visible = html.unescape(" ".join(c.texte))
+    alts = " ".join(i.get("alt", "") for i in c.imgs)
+    tout = visible + " " + alts + " " + html.unescape(brut)
+    for m in INTERDITS_COMMUNS + INTERDITS[code]:
+        for x in re.finditer(m, tout, re.I):
+            erreurs.append(f"{url} : expression interdite « {x.group(0)} » …{tout[max(0, x.start()-40):x.end()+30]!r}")
+    for l in c.liens:
+        if re.search(r"demo", l, re.I): erreurs.append(f"{url} : lien vers une démo {l}")
+    oblig = OBLIG_TOUTES + (OBLIG_PRIX if cle in ("accueil", "tarifs") else []) + (OBLIG_TARIFS if cle == "tarifs" else [])
+    if code != "fr": oblig.append(OBLIG_ETRANGER[code])
+    for m in oblig:
+        if not re.search(m, tout): erreurs.append(f"{url} : mention obligatoire absente : {m}")
+    if code != "fr":
+        pied = brut[brut.find('<footer'):]
+        if pied.count(EN_FRANCAIS[code]) < 3: erreurs.append(f"{url} : textes juridiques sans la mention {EN_FRANCAIS[code]}")
+        for juridique in ("/cgv", "/confidentialite", "/mentions-legales"):
+            if f'https://app.lmm-solutions.com{juridique}"' not in brut: erreurs.append(f"{url} : lien juridique absent {juridique}")
+    # langue, canonical, hreflang
+    if c.lang != G.T[code]["lang"]: erreurs.append(f"{url} : lang={c.lang}")
+    if c.canon != DOMAINE + url: erreurs.append(f"{url} : canonical {c.canon}")
+    attendus = {l: DOMAINE + G.chemin(l, cle) for l in G.LANGUES}
+    attendus["x-default"] = DOMAINE + G.chemin("fr", cle)
+    if c.alternates != attendus: erreurs.append(f"{url} : hreflang incorrects {c.alternates}")
+    for l, h in c.alternates.items():
+        cible = h[len(DOMAINE):]
+        if cible not in pages: erreurs.append(f"{url} : hreflang {l} vers une page absente {cible}")
+        elif DOMAINE + url not in pages[cible][2].alternates.values(): erreurs.append(f"{url} : hreflang non réciproque avec {cible}")
+    # sélecteur de langue : chaque langue pointe vers la même page
+    for l in G.LANGUES:
+        if f'href="{G.chemin(l, cle)}" hreflang="{l}"' not in brut: erreurs.append(f"{url} : sélecteur de langue sans {l}")
+    # images
+    for i in c.imgs:
+        if not i.get("alt"): erreurs.append(f"{url} : image sans texte alternatif {i.get('src')}")
+        if "/captures/" in i.get("src", ""):
+            if i.get("loading") not in ("lazy", "eager"): erreurs.append(f"{url} : image sans loading {i.get('src')}")
+            if not i.get("width") or not i.get("height"): erreurs.append(f"{url} : image sans dimensions {i.get('src')}")
+            dossier = i["src"].split("/")[3]
+            if dossier != G.CAPTURES[code]: erreurs.append(f"{url} : capture d'une autre langue {i['src']}")
+    differees = sum(i.get("loading") == "lazy" for i in c.imgs)
+    if cle == "accueil" and differees < 10: erreurs.append(f"{url} : trop peu d'images en chargement différé ({differees})")
+
+# liens internes et ancres
+externes = set()
+for url, (code, cle, c, brut) in pages.items():
+    for l in c.liens:
+        if l.startswith(("mailto:", "data:")): continue
+        if l.startswith(DOMAINE): l = l[len(DOMAINE):]
+        elif l.startswith("http"): externes.add(l.split("#")[0]); continue
+        chemin, _, ancre = l.partition("#")
+        cible = chemin or url
+        if cible in pages:
+            if ancre and ancre not in pages[cible][2].ids: erreurs.append(f"{url} : ancre manquante {l}")
+        else:
+            p = SITE / cible.lstrip("/")
+            if p.is_dir(): p = p / "index.html"
+            if not p.exists(): erreurs.append(f"{url} : fichier introuvable {l}")
+
+# sitemap
+sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+if sorted(locs) != sorted(DOMAINE + u for u in pages): erreurs.append(f"sitemap : {len(locs)} adresses pour {len(pages)} pages")
+if sm.count('hreflang="x-default"') != len(pages): erreurs.append("sitemap : alternates x-default incomplets")
+
+# aucune capture « Aujourd'hui » du téléphone publiée
+for f in (SITE / "assets" / "captures").rglob("*"):
+    if "app_aujourdhui" in f.name: erreurs.append(f"capture interdite présente : {f}")
+
+# liens externes
+for e in sorted(externes):
+    req = urllib.request.Request(e, headers={"User-Agent": "Mozilla/5.0 (verification de liens)"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            print(r.status, e); code_http = r.status
+        if code_http >= 400: erreurs.append(f"lien externe {code_http} : {e}")
+    except urllib.error.HTTPError as x:
+        erreurs.append(f"lien externe {x.code} : {e}"); print(x.code, e)
+    except Exception as x:
+        erreurs.append(f"lien externe en échec : {e} ({x})"); print("ÉCHEC", e, x)
+
+print(f"\n{len(pages)} pages, {len(locs)} adresses dans le sitemap, {len(externes)} liens externes.")
+print("\n".join("✗ " + x for x in erreurs) if erreurs else "✓ Aucune erreur.")
+sys.exit(1 if erreurs else 0)
