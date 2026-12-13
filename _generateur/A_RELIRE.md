@@ -22,7 +22,7 @@ Les relecteurs n'ont pas besoin de toucher au code : ils peuvent relire les page
 4. `accueil` puis `tarifs`.
 
 ## Choix à valider par chaque relecteur
-- **Tutoiement / vouvoiement** : anglais neutre (« you ») ; espagnol en **tú** ; allemand en **Sie** ;
+- **Tutoiement / vouvoiement** : anglais neutre (« you ») ; espagnol en **usted** (comme l'application espagnole, validé le 13/12) ; allemand en **Sie** ;
   italien en **tu**. À confirmer selon l'usage des outils pour vendeurs dans chaque pays.
 - **Noms des offres** : STARTER et ILLIMITÉ sont gardés tels quels (nom commercial), avec une traduction
   entre parenthèses pour ILLIMITÉ (« unlimited », « ilimitado », « unbegrenzt », « illimitato »).
