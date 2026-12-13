@@ -11,10 +11,19 @@ SITE = ICI.parent
 spec = importlib.util.spec_from_file_location("generer", ICI / "generer.py")
 G = importlib.util.module_from_spec(spec); spec.loader.exec_module(G)
 DOMAINE = G.DOMAINE
-CLES = ["accueil", "tarifs"] + G.FONCTIONS
+CLES = G.CLES
 
 INTERDITS_COMMUNS = [r"d[ée]mo\b", r"\bdemo", r"lifetime", r"leader", r"★", r"testimonial", r"n°\s?1\b",
                      r"\+\s?\d+\s?(vendeurs|sellers|clientes|customers|clients|Verkäufer|venditori)", r"aujourd.hui_telephone|app_aujourdhui"]
+# Protection des données : aucune promesse absolue, aucun chiffrement ni certification non confirmés.
+INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie puede", r"niemand kann", r"nessuno può",
+                     r"chiffrement|chiffré", r"encrypt", r"cifrad|encriptad", r"verschlüssel", r"crittograf|cifratur",
+                     r"certifi|zertifi|ISO ?27001|SOC ?2|HDS", r"100 ?% ?(sécuris|secure|segur|sicher|sicur)",
+                     r"inviolable|unhackable|infalible|unknackbar|inattaccabil", r"passerelle sécurisée|secure gateway|pasarela segura|sichere Schnittstelle|collegamento sicuro",
+                     r"risque zéro|zero risk|riesgo cero|null Risiko|rischio zero"]
+OBLIG_DONNEES = [r"Francfort|Frankfurt|Fráncfort|Francoforte", r"30", r"https://app\.lmm-solutions\.com/confidentialite",
+                 r"v1\.6"]
+OBLIG_AUTRES_PLACES = [r"Cdiscount", r"Fnac"]
 INTERDITS = {
     "fr": [r"à vie", r"mises? à jour inclus", r"garanti", r"\bmeilleur", r"témoignage", r"avis client", r"numéro 1",
            r"bêta sur invitation", r"2 mois offerts", r"des centaines|des milliers", r"automatiquement (vos|les) prix"],
@@ -75,12 +84,14 @@ for url, (code, cle, c, brut) in pages.items():
     visible = html.unescape(" ".join(c.texte))
     alts = " ".join(i.get("alt", "") for i in c.imgs)
     tout = visible + " " + alts + " " + html.unescape(brut)
-    for m in INTERDITS_COMMUNS + INTERDITS[code]:
+    for m in INTERDITS_COMMUNS + INTERDITS[code] + INTERDITS_DONNEES:
         for x in re.finditer(m, tout, re.I):
             erreurs.append(f"{url} : expression interdite « {x.group(0)} » …{tout[max(0, x.start()-40):x.end()+30]!r}")
     for l in c.liens:
         if re.search(r"demo", l, re.I): erreurs.append(f"{url} : lien vers une démo {l}")
-    oblig = OBLIG_TOUTES + (OBLIG_PRIX if cle in ("accueil", "tarifs") else []) + (OBLIG_TARIFS if cle == "tarifs" else [])
+    oblig = OBLIG_TOUTES + (OBLIG_PRIX if cle in ("accueil", "tarifs") else []) + (OBLIG_TARIFS + OBLIG_AUTRES_PLACES if cle == "tarifs" else [])
+    oblig += OBLIG_DONNEES if cle in ("accueil", "donnees") else []
+    oblig += [re.escape('href="' + G.chemin(code, "connexion") + '"'), re.escape('href="' + G.chemin(code, "donnees") + '"')]
     if code != "fr": oblig.append(OBLIG_ETRANGER[code])
     for m in oblig:
         if not re.search(m, tout): erreurs.append(f"{url} : mention obligatoire absente : {m}")

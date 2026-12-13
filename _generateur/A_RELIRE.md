@@ -63,3 +63,17 @@ Ces phrases décrivent le fonctionnement de l'application ; elles ont été écr
 - Les captures anglaises et espagnoles montrent la version de l'application qui n'est pas encore en ligne :
   une légende l'indique sous chaque groupe de captures (« … version (coming soon), with fictional data »).
 - Les noms de produits fictifs restent en français dans toutes les langues (mêmes données fictives).
+
+## Ajouts vitrine v3 (à relire en priorité)
+Dans chaque `textes_<langue>.py`, la section « vitrine v3 » à la fin du fichier, plus `ia_intro` et `ia_liste` (accueil).
+- **Page « Connexion directe à Amazon »** et bloc de l'accueil : « plus de rapports à télécharger », ventes / stocks / frais
+  mis à jour automatiquement, autorisation depuis Seller Central retirable à tout moment, ouverture progressive (places
+  limitées), demande depuis l'écran d'accueil de l'application.
+- **Page « Vos données, protégées »** et bloc de l'accueil : n'y écrire QUE les six affirmations vérifiées (hébergement à
+  Francfort ; chiffres jamais vendus / partagés / utilisés pour d'autres vendeurs ; seul le pays des acheteurs ; connexion
+  sans mot de passe par lien e-mail + double authentification ; assistant IA (bientôt) en filtre, lecture seule, 30 jours
+  au plus, coupable à tout moment ; prestataires et durées dans la Politique de confidentialité v1.6).
+  Vérifier qu'aucune traduction n'ajoute une promesse absolue (« personne ne peut… »), un chiffrement ou une certification :
+  la vérification automatique les refuse dans les 5 langues.
+- **Encadré et question « autres places de marché »** (Cdiscount, Fnac) : en allemand et en italien, les noms de places de
+  marché françaises ont été gardés tels quels ; à adapter éventuellement.

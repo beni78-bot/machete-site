@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Génère le site vitrine en 5 langues (accueil, tarifs, 9 pages de fonctions) et le sitemap.
+"""Génère le site vitrine en 5 langues (accueil, tarifs, 9 pages de fonctions, connexion directe à Amazon,
+protection des données) et le sitemap.
 
 Usage (depuis le dossier site) : py -I _generateur/generer.py
 Les textes sont dans _generateur/textes_<langue>.py ; les captures WebP dans assets/captures/<fr|en|es>/
@@ -17,6 +18,9 @@ DATE = "2026-12-13"
 LANGUES = ["fr", "en", "es", "de", "it"]
 CAPTURES = {"fr": "fr", "en": "en", "es": "es", "de": "en", "it": "en"}   # DE et IT : captures anglaises
 FONCTIONS = ["ventes", "planning", "stocks", "pricing", "objectifs", "publicite", "tva", "catalogue", "application"]
+# Pages hors de la liste des fonctions de l'accueil : connexion directe (gabarit de fonction) et protection des données.
+AUTRES_PAGES = ["connexion", "donnees"]
+CLES = ["accueil", "tarifs"] + FONCTIONS + AUTRES_PAGES
 ANCRES = {"ventes": "suivi", "planning": "planning", "stocks": "stocks", "pricing": "pricing", "objectifs": "objectifs",
           "publicite": "publicite", "tva": "tva", "catalogue": "catalogue", "application": "application"}
 # Captures de chaque fonction : écran principal (ordinateur, téléphone) et écrans complémentaires.
@@ -34,6 +38,7 @@ ECRANS = {
     "tva": ("tva_europe", "tva_europe", []),
     "catalogue": ("catalogue_noms_photos", "catalogue_noms_photos", [("catalogue_modifier", "ordinateur")]),
     "application": (None, "app_ventes", [("app_stocks", "telephone")]),
+    "connexion": ("suivi_ventes_aujourdhui", "suivi_ventes_aujourdhui", [("stocks", "ordinateur"), ("smart_pricing", "ordinateur")]),
 }
 DIMS = {"ordinateur": ((960, 1600), (1600, 1000)), "telephone": ((390, 780), (780, 1688))}
 
@@ -59,9 +64,14 @@ ICONES = {
     "serenite": '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
     "ecran": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>',
     "langue": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+    "connexion": '<path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/>',
+    "europe": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "acheteur": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+    "email": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 }
 COULEURS = {"ventes": "", "planning": "bleu", "stocks": "ambre", "pricing": "violet", "objectifs": "bleu",
-            "publicite": "", "tva": "violet", "catalogue": "ambre", "application": "bleu"}
+            "publicite": "", "tva": "violet", "catalogue": "ambre", "application": "bleu",
+            "connexion": "bleu"}
 BADGES = {"dispo": "badge-dispo", "nouveau": "badge-dispo", "bientot": "badge-bientot", "beta": "badge-beta",
           "connexion": "badge-beta"}
 
@@ -156,7 +166,7 @@ def entete(code, cle):
         <button type="button" aria-haspopup="true">{u['nav_fonctions']}</button>
         <div class="sous-menu">
 {sous}
-          <a href="{accueil}#connexion-amazon">{u['connexion_amazon']} <span class="badge badge-beta">{u['places_limitees']}</span></a>
+          <a href="{chemin(code, 'connexion')}"{COURANT if cle == 'connexion' else ''}>{t['fonctions']['connexion']['menu']} <span class="badge badge-beta">{u['places_limitees']}</span></a>
         </div>
       </div>
       <a href="{chemin(code, 'tarifs')}"{tarifs_courant}>{u['nav_tarifs']}</a>
@@ -164,6 +174,7 @@ def entete(code, cle):
         <button type="button" aria-haspopup="true">{u['nav_ressources']}</button>
         <div class="sous-menu">
           <a href="https://blog.lmm-solutions.com" hreflang="fr">{u['blog']}</a>
+          <a href="{chemin(code, 'donnees')}"{COURANT if cle == 'donnees' else ''}>{u['donnees_menu']}</a>
           <a href="{accueil}#faq">{u['faq']}</a>
           <a href="mailto:contact@lmm-solutions.com">{u['ecrire']}</a>
         </div>
@@ -183,7 +194,7 @@ def entete(code, cle):
 def pied(code):
     t, u, p = T[code], T[code]["ui"], T[code]["ui"]["pied"]
     accueil = chemin(code, "accueil")
-    fonctions = "\n".join(f'          <li><a href="{chemin(code, f)}">{t["fonctions"][f]["menu"]}</a></li>' for f in FONCTIONS)
+    fonctions = "\n".join(f'          <li><a href="{chemin(code, f)}">{t["fonctions"][f]["menu"]}</a></li>' for f in FONCTIONS + ["connexion"])
     langues = "\n".join(f'          <li><a href="{chemin(c, "accueil")}" hreflang="{c}" lang="{c}">{T[c]["nom"]}</a></li>'
                         for c in LANGUES if c != code)
     hl = '' if code == "fr" else ' hreflang="fr"'
@@ -206,6 +217,7 @@ def pied(code):
         <h2>{p['produit']}</h2>
         <ul>
           <li><a href="{chemin(code, 'tarifs')}">{u['nav_tarifs']}</a></li>
+          <li><a href="{chemin(code, 'donnees')}">{u['donnees_menu']}</a></li>
           <li><a href="{accueil}#assistant-ia">{p['ia']}</a></li>
           <li><a href="https://blog.lmm-solutions.com" hreflang="fr">{u['blog']}</a></li>
           <li><a href="{accueil}#faq">{u['faq']}</a></li>
@@ -349,12 +361,9 @@ def page_accueil(code):
         <p class="accroche">{b['accroche']}</p>
         <p>{b['texte']}</p>
       </article>""" for i, b in zip(["ia", "parrainage"], a["bientot"]))
-    c1, c2 = a["connexion"]
-    secu = "\n".join(f"""      <article class="carte">
-        <span class="ico">{ico(i)}</span>
-        <h3>{b}</h3>
-        <p>{s}</p>
-      </article>""" for i, (b, s) in zip(["bouclier", "cadenas", "grille"], a["securite"]))
+    c2, cb, Fc = a["import_rapports"], a["connexion_bloc"], t["fonctions"]["connexion"]
+    secu = cartes_donnees(code)
+    points_connexion = "\n".join(f"          <li>{x}</li>" for x in cb["points"])
     ia_liste = "\n".join(f"        <li>{x}</li>" for x in a["ia_liste"])
     bulle = "\n".join(f'      <p class="{k}">{x}</p>' for k, x in a["ia_bulle"])
     histoire = "\n".join(f"      <p>{x}</p>" for x in a["histoire"])
@@ -393,6 +402,33 @@ def page_accueil(code):
   </div>
 </section>
 
+<section class="section section-blanche bloc-connexion" id="connexion-amazon" aria-labelledby="titre-connexion">
+  <div class="conteneur">
+    <article class="rangee">
+      <div class="rangee-texte">
+        <div class="rangee-tete"><span class="ico bleu">{ico('connexion')}</span><span class="badge badge-beta">{u['places_limitees']}</span></div>
+        <span class="surtitre">{Fc['nom']}</span>
+        <h2 id="titre-connexion">{cb['titre']}</h2>
+        <p>{cb['texte']}</p>
+        <ul class="liste-coches">
+{points_connexion}
+        </ul>
+        <a class="lien-fleche" href="{chemin(code, 'connexion')}">{Fc['lien']}</a>
+      </div>
+      <div class="duo">{image(code, 'suivi_ventes_aujourdhui', 'ordinateur', 'ecran-ordi')}{image(code, 'suivi_ventes_aujourdhui', 'telephone', 'ecran-tel', sizes='(max-width: 640px) 30vw, 170px')}</div>
+    </article>
+    <div class="connexion connexion-seule">
+      <article class="carte">
+        <span class="ico" style="flex-shrink:0">{ico('import')}</span>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:18px">{c2['titre']} <span class="badge badge-dispo">{c2['badge']}</span></h3>
+          <p>{c2['texte']}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="fonctionnalites" aria-labelledby="titre-fonctionnalites">
   <div class="conteneur">
     <div class="centre">
@@ -409,22 +445,6 @@ def page_accueil(code):
 {bientot}
     </div>
 
-    <div class="connexion" id="connexion-amazon">
-      <article class="carte">
-        <span class="ico bleu" style="flex-shrink:0">{ico('lien')}</span>
-        <div>
-          <h3 style="margin:0 0 6px;font-size:18px">{c1['titre']} <span class="badge badge-beta">{c1['badge']}</span></h3>
-          <p>{c1['texte']}</p>
-        </div>
-      </article>
-      <article class="carte">
-        <span class="ico" style="flex-shrink:0">{ico('import')}</span>
-        <div>
-          <h3 style="margin:0 0 6px;font-size:18px">{c2['titre']} <span class="badge badge-dispo">{c2['badge']}</span></h3>
-          <p>{c2['texte']}</p>
-        </div>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -469,6 +489,7 @@ def page_accueil(code):
     <div class="securite">
 {secu}
     </div>
+    <p class="centre lien-donnees"><a class="lien-fleche" href="{chemin(code, 'donnees')}">{u['donnees_lien']}</a></p>
   </div>
 </section>
 
@@ -537,7 +558,7 @@ def page_fonction(code, f):
     fait = "\n".join(f"        <li>{x}</li>" for x in F["fait"])
     gain = "\n".join(f"        <li>{x}</li>" for x in F["gain"])
     autres = "\n".join(f'      <a class="puce-fonction" href="{chemin(code, g)}"><span class="ico {COULEURS[g]}">{ico(g, 18)}</span>{t["fonctions"][g]["menu"]}</a>'
-                       for g in FONCTIONS if g != f)
+                       for g in FONCTIONS + ["connexion"] if g != f)
     note = f'\n    <p class="note-fonction">{F["note"]}</p>' if F.get("note") else ""
     h += f"""
 <main id="contenu">
@@ -631,6 +652,7 @@ def page_tarifs(code):
 {offres(code, True)}
 
     <p class="hors-france">{ico('langue', 18)}<span>{p['hors_france']}</span></p>
+    <p class="hors-france">{ico('grille', 18)}<span>{p['autres_places']}</span></p>
 
     <div class="commun">
       <h3>{p['inclus_titre']}</h3>
@@ -638,7 +660,7 @@ def page_tarifs(code):
 {inclus}
       </ul>
       <div class="bientot-liste">
-        <span><span class="badge badge-beta">{p['connexion_badge']}</span> {p['connexion_texte']}</span>
+        <span><span class="badge badge-beta">{p['connexion_badge']}</span> {p['connexion_texte']} <a href="{chemin(code, 'connexion')}">{t['fonctions']['connexion']['lien']}</a></span>
       </div>
       <div class="bientot-liste" style="border-top:0;padding-top:0;margin-top:10px">
         <span class="badge badge-bientot">{u['badges']['bientot']}</span>
@@ -667,6 +689,56 @@ def page_tarifs(code):
     return h + pied(code)
 
 
+# ------------------------------------------------------------------------------------------------ données
+def cartes_donnees(code):
+    """Les affirmations vérifiées sur la protection des données (mêmes textes sur l'accueil et sur la page)."""
+    u = T[code]["ui"]
+    return "\n".join(f"""      <article class="carte">
+        <span class="ico">{ico(i)}</span>
+        <h3>{b}{' <span class="badge badge-bientot">' + u['badges']['bientot'] + '</span>' if statut == 'bientot' else ''}</h3>
+        <p>{s}</p>
+      </article>""" for i, b, s, statut in T[code]["donnees"]["points"])
+
+
+def page_donnees(code):
+    u, d = T[code]["ui"], T[code]["donnees"]
+    h = tete(code, "donnees", d["titre"], d["description"]) + entete(code, "donnees")
+    h += f"""
+<main id="contenu">
+
+<section class="tete-page" aria-labelledby="titre-principal">
+  <div class="conteneur">
+    <span class="pastille"><i></i>{d['pastille']}</span>
+    <h1 id="titre-principal">{d['h1']}</h1>
+    <p>{d['intro']}</p>
+    {note_langue(code)}
+  </div>
+</section>
+
+<section class="section section-sombre" aria-label="{d['h1']}">
+  <div class="conteneur">
+    <div class="securite">
+{cartes_donnees(code)}
+    </div>
+  </div>
+</section>
+
+<section class="section section-blanche" id="faq" aria-labelledby="titre-faq">
+  <div class="conteneur">
+    <div class="centre">
+      <h2 id="titre-faq">{u['faq']}</h2>
+    </div>
+    <div class="faq">
+{faq_html(d['faq'])}
+    </div>
+  </div>
+</section>
+{final(code, d['final_titre'], d['final_texte'])}
+</main>
+"""
+    return h + pied(code)
+
+
 # ------------------------------------------------------------------------------------------------ sortie
 def ecrire(chemin_url, contenu):
     f = SITE / chemin_url.strip("/") / "index.html" if chemin_url != "/" else SITE / "index.html"
@@ -679,9 +751,10 @@ def main():
     for code in LANGUES:
         ecrire(chemin(code, "accueil"), page_accueil(code))
         ecrire(chemin(code, "tarifs"), page_tarifs(code))
-        for f in FONCTIONS:
+        for f in FONCTIONS + ["connexion"]:
             ecrire(chemin(code, f), page_fonction(code, f))
-    cles = ["accueil", "tarifs"] + FONCTIONS
+        ecrire(chemin(code, "donnees"), page_donnees(code))
+    cles = CLES
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for cle in cles:

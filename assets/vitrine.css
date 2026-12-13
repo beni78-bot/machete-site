@@ -351,3 +351,13 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 }
 .commun li a{color:inherit;text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
 .commun li a:hover{text-decoration-color:var(--emeraude)}
+
+/* Vitrine v3 : bloc connexion directe, cartes données */
+.bloc-connexion .rangee{margin:0}
+.bloc-connexion .rangee-texte h2{margin:6px 0 12px}
+.bloc-connexion .liste-coches{margin:16px 0 20px}
+.connexion-seule{grid-template-columns:1fr}
+.securite .carte a{color:#6EE7B7}
+.securite .carte h3 .badge{margin-left:6px;vertical-align:middle}
+.lien-donnees{margin:28px 0 0}
+.section-sombre .lien-donnees .lien-fleche{color:#6EE7B7}

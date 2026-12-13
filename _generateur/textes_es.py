@@ -288,16 +288,14 @@ T = dict(
                       texte="Haga preguntas sobre sus cifras en lenguaje natural, desde su asistente de IA. <a href=\"#assistant-ia\">Más información</a>"),
                  dict(nom="Programa de recomendación", accroche="Recomiende Machete a otro vendedor.",
                       texte="Estamos preparando un programa de recomendación. Sus condiciones se publicarán cuando se abra.")],
-        connexion=[dict(titre="Conexión directa con Amazon", badge="Apertura progresiva",
-                        texte="Cuando inicie sesión por primera vez, la pantalla de bienvenida de la aplicación le permite solicitar la conexión directa con su cuenta de vendedor. Se abre de forma progresiva: las plazas son limitadas y las cuentas se abren una a una. Usted la autoriza desde Seller Central y puede retirarla en cualquier momento. Es necesaria para el seguimiento de las ventas del día, Smart Pricing y la aplicación móvil."),
-                   dict(titre="Importación de sus informes", badge="Disponible",
-                        texte="Sin conexión directa, Machete funciona con los informes que descarga en Seller Central. La aplicación le indica cuáles importar y dónde encontrarlos.")],
+        import_rapports=dict(titre="Importación de sus informes", badge="Disponible",
+                        texte="Sin conexión directa, Machete funciona con los informes que descarga en Seller Central. La aplicación le indica cuáles importar y dónde encontrarlos."),
         ia_surtitre="Asistente de IA",
         ia_titre="Próximamente: consulte su negocio desde su asistente de IA",
-        ia_intro="Estamos preparando una pasarela segura que permitirá a su asistente de IA consultar sus cifras de Machete, con su autorización, para responder a sus preguntas en lenguaje natural.",
-        ia_liste=["Usted decide activarla y puede desactivarla en cualquier momento.",
-                  "Una pasarela diseñada para limitar los datos transmitidos.",
-                  "Consulta de sus cifras: el asistente no modifica nada en su cuenta de Amazon."],
+        ia_intro="Estamos preparando una conexión que permitirá a su asistente de IA consultar sus cifras de Machete, con su autorización, para responder a sus preguntas en lenguaje natural.",
+        ia_liste=["Machete hace de filtro: el asistente nunca recibirá sus informes en bruto ni los datos de sus compradores.",
+                  "Solo las cifras útiles, en modo de solo lectura.",
+                  "Conexión con su código de autenticación en dos pasos, durante 30 días como máximo, y que puede cortarse en cualquier momento."],
         ia_petit="Función en preparación, no disponible hoy. Las suscripciones a asistentes de IA externos son independientes de Machete, y los datos que usted les transmite se tratan según sus propias condiciones.",
         ia_bulle=[("q", "¿Qué producto me ha aportado más este mes?"),
                   ("r", "Ejemplo de respuesta: «SKU-EJEMPLO-01, con 412&nbsp;€ de beneficio estimado después de comisiones de Amazon y publicidad»."),
@@ -311,9 +309,6 @@ T = dict(
         signature="Creado por un vendedor de Amazon, para los vendedores de Amazon.",
         secu_surtitre="Privacidad", secu_titre="Su empresa. Sus datos. Sus secretos.",
         secu_intro="Sus cifras de ventas son secretos comerciales. Las tratamos como tales.",
-        securite=[("Ninguna reventa", "Sus datos sirven para prestarle el servicio. No los revendemos ni los usamos en beneficio de otros vendedores."),
-                  ("Acceso bajo su control", "La conexión con Amazon se basa en la autorización que usted concede desde Seller Central y que puede retirar en cualquier momento."),
-                  ("Transparencia", "Los tratamientos, subencargados y plazos de conservación se detallan en nuestra <a href=\"https://app.lmm-solutions.com/confidentialite\" hreflang=\"fr\" style=\"color:#6EE7B7\">política de privacidad</a> (en francés).")],
         tarifs_titre="Dos planes, las mismas funciones",
         tarifs_intro="Solo cambia el número de SKU activos. Empiece con 14 días de prueba gratuita, sin tarjeta bancaria y sin compromiso de permanencia.",
         tarifs_mention="Más IVA francés del 20&nbsp;%. <a href=\"/es/precios/\">Ver el detalle de los planes y las preguntas sobre facturación</a>",
@@ -375,3 +370,65 @@ T = dict(
         decouvrir="Descubrir las funciones",
     ),
 )
+
+
+# ------------------------------------------------------------------ vitrine v3
+# Conexión directa con Amazon, protección de datos (solo afirmaciones verificadas), otros marketplaces.
+POLITIQUE = "<a href=\"https://app.lmm-solutions.com/confidentialite\" hreflang=\"fr\">Política de privacidad</a> (en francés, v1.6)"
+CONTACT = "<a href=\"mailto:contact@lmm-solutions.com\">contact@lmm-solutions.com</a>"
+T["chemins"].update(connexion="/es/funciones/conexion-amazon/", donnees="/es/sus-datos/")
+T["ui"].update(donnees_menu="Sus datos, protegidos", donnees_lien="Todo sobre la protección de sus datos")
+T["fonctions"]["connexion"] = dict(
+    nom="Conexión directa con Amazon", menu="Conexión directa con Amazon", lien="Descubrir la conexión directa",
+    accroche="Se acabaron los informes que descargar.",
+    resume="Sus ventas, su stock y sus comisiones de Amazon se actualizan automáticamente en Machete. Usted da la autorización desde Seller Central y puede retirarla en cualquier momento.",
+    titre="Conexión directa con Amazon | Machete: sus cifras al día, sin informes que descargar",
+    description="Con la conexión directa con Amazon, sus ventas, su stock y sus comisiones se actualizan automáticamente en Machete. Autorización desde Seller Central, revocable en cualquier momento. Apertura progresiva, plazas limitadas.",
+    h1="Conexión directa con Amazon: se acabaron los informes que descargar",
+    intro="Con la conexión directa, sus ventas, su stock y sus comisiones de Amazon se actualizan automáticamente en Machete. Ya no tiene que descargar informes de Seller Central.",
+    statut=[("connexion", "Apertura progresiva, plazas limitadas")],
+    fait=["Actualiza automáticamente sus ventas, su stock y sus comisiones de Amazon en Machete.",
+          "Le evita descargar e importar informes de Seller Central.",
+          "Funciona con la autorización que usted da desde Seller Central, y que puede retirar en cualquier momento.",
+          "Da acceso al seguimiento de las ventas del día, a Smart Pricing y a la aplicación móvil."],
+    gain=["Ya no dedica tiempo a descargar e importar informes.",
+          "Sus cifras se actualizan sin que tenga que intervenir.",
+          "Usted mantiene el control: la autorización se retira en cualquier momento desde Seller Central."],
+    note="<span class=\"badge badge-beta\">Plazas limitadas</span> La conexión directa se abre de forma progresiva: las cuentas se abren una a una. Solicítela desde la pantalla de bienvenida de la aplicación.",
+    faq=[("¿Cómo solicito la conexión directa?", "Desde la pantalla de bienvenida de la aplicación. La apertura es progresiva y las plazas son limitadas: las cuentas se abren una a una."),
+         ("¿Puedo retirar la autorización?", "Sí, en cualquier momento, desde Seller Central."),
+         ("¿Y mientras se abre mi cuenta?", "Machete funciona con los informes que descarga en Seller Central; la aplicación le indica cuáles importar y dónde encontrarlos."),
+         ("¿Machete cambia mis precios en Amazon?", "No. Smart Pricing hace recomendaciones: no se cambia ningún precio en Amazon desde Machete.")],
+    legendes=dict(stocks_ordinateur="El stock en Amazon, actualizado automáticamente con la conexión directa.",
+                  smart_pricing_ordinateur="Smart Pricing, que funciona con la conexión directa."),
+)
+T["donnees"] = dict(
+    titre="Sus datos, protegidos | Machete",
+    description="Datos alojados en Europa (Fráncfort), cifras de ventas nunca vendidas ni compartidas, de los compradores solo se conserva el país, acceso sin contraseña y autenticación en dos pasos.",
+    pastille="Privacidad", h1="Sus datos, protegidos",
+    intro="Sus cifras de ventas son secretos comerciales. Así es como Machete las trata, en concreto.",
+    points=[("europe", "Alojados en Europa", "Sus datos están alojados en Europa, en Fráncfort (Alemania).", None),
+            ("cadenas", "Nunca vendidas, nunca compartidas", "Sus cifras de ventas son secretos comerciales: nunca se venden, nunca se comparten y nunca se usan para otros vendedores.", None),
+            ("acheteur", "El país del comprador, nada más", "De los compradores solo se conserva el país: ni nombre ni dirección.", None),
+            ("email", "Acceso sin contraseña", "Inicia sesión con un enlace recibido por correo electrónico, con la autenticación en dos pasos.", None),
+            ("ia", "Asistente de IA: Machete hace de filtro", "El asistente nunca recibirá sus informes en bruto ni los datos de sus compradores, solo las cifras útiles, en modo de solo lectura. La conexión se hará con su código de autenticación en dos pasos, durará 30 días como máximo y podrá cortarse en cualquier momento.", "bientot"),
+            ("grille", "Todo está detallado", "Los proveedores técnicos y los plazos de conservación se detallan en nuestra " + POLITIQUE + ".", None)],
+    faq=[("¿Dónde están alojados mis datos?", "En Europa, en Fráncfort (Alemania)."),
+         ("¿Qué conservan de mis compradores?", "Solo el país. No se conservan ni el nombre ni la dirección."),
+         ("¿Qué recibirá el asistente de IA?", "Solo las cifras útiles, en modo de solo lectura: nunca sus informes en bruto ni los datos de sus compradores. El asistente de IA todavía no está disponible."),
+         ("¿Dónde encuentro los proveedores técnicos y los plazos de conservación?", "En nuestra " + POLITIQUE + ".")],
+    final_titre="Pruebe Machete con sus propias cifras",
+    final_texte="14 días de prueba gratuita, sin tarjeta bancaria y sin compromiso de permanencia.",
+)
+T["accueil"]["connexion_bloc"] = dict(
+    titre="Se acabaron los informes que descargar",
+    texte="Con la conexión directa, sus ventas, su stock y sus comisiones de Amazon se actualizan automáticamente en Machete.",
+    points=["Ventas, stock y comisiones actualizados automáticamente.",
+            "Autorización dada desde Seller Central, revocable en cualquier momento.",
+            "Apertura progresiva: plazas limitadas, cuentas abiertas una a una.",
+            "Solicitud desde la pantalla de bienvenida de la aplicación."])
+AUTRES = ("También vendo en Cdiscount, Fnac u otro marketplace: ¿funciona Machete?",
+          "Machete está diseñado para Amazon. Escríbanos: " + CONTACT + ".")
+T["tarifs"]["autres_places"] = "<b>¿Vende también en Cdiscount, Fnac u otro marketplace?</b> Machete está diseñado para Amazon. Escríbanos: " + CONTACT
+T["tarifs"]["faq"].insert(5, AUTRES)
+T["accueil"]["faq"].insert(7, AUTRES)
