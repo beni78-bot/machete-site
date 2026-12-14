@@ -426,8 +426,8 @@ T["accueil"]["connexion_bloc"] = dict(
             "Autorisation donnée depuis Seller Central, retirable à tout moment.",
             "Ouverture progressive : places limitées, comptes ouverts un par un.",
             "Demande depuis l’écran d’accueil de l’application."])
-AUTRES = ("Je vends aussi sur Cdiscount, Fnac ou une autre place de marché : Machete fonctionne-t-il&nbsp;?",
+AUTRES = ("Je vends aussi sur Cdiscount, Fnac, ManoMano ou une autre place de marché : Machete fonctionne-t-il&nbsp;?",
           "Machete est conçu pour Amazon. Écrivez-nous : " + CONTACT + ".")
-T["tarifs"]["autres_places"] = "<b>Vous vendez aussi sur Cdiscount, Fnac ou une autre place de marché&nbsp;?</b> Machete est conçu pour Amazon. Écrivez-nous : " + CONTACT
+T["tarifs"]["autres_places"] = "<b>Vous vendez aussi sur Cdiscount, Fnac, ManoMano ou une autre place de marché&nbsp;?</b> Machete est conçu pour Amazon. Écrivez-nous : " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)

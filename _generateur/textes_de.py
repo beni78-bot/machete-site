@@ -428,8 +428,8 @@ T["accueil"]["connexion_bloc"] = dict(
             "Autorisierung in Seller Central erteilt, jederzeit widerrufbar.",
             "Schrittweise Öffnung: begrenzte Plätze, Konten werden einzeln freigeschaltet.",
             "Anfrage über den Begrüßungsbildschirm der App."])
-AUTRES = ("Ich verkaufe auch auf Cdiscount, Fnac oder einem anderen Marktplatz: Funktioniert Machete dafür?",
+AUTRES = ("Ich verkaufe auch auf Kaufland, Otto, eBay oder einem anderen Marktplatz: Funktioniert Machete dafür?",
           "Machete ist für Amazon konzipiert. Schreiben Sie uns: " + CONTACT + ".")
-T["tarifs"]["autres_places"] = "<b>Sie verkaufen auch auf Cdiscount, Fnac oder einem anderen Marktplatz?</b> Machete ist für Amazon konzipiert. Schreiben Sie uns: " + CONTACT
+T["tarifs"]["autres_places"] = "<b>Sie verkaufen auch auf Kaufland, Otto, eBay oder einem anderen Marktplatz?</b> Machete ist für Amazon konzipiert. Schreiben Sie uns: " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)

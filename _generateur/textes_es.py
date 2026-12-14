@@ -427,8 +427,8 @@ T["accueil"]["connexion_bloc"] = dict(
             "Autorización dada desde Seller Central, revocable en cualquier momento.",
             "Apertura progresiva: plazas limitadas, cuentas abiertas una a una.",
             "Solicitud desde la pantalla de bienvenida de la aplicación."])
-AUTRES = ("También vendo en Cdiscount, Fnac u otro marketplace: ¿funciona Machete?",
+AUTRES = ("También vendo en PcComponentes, El Corte Inglés, Carrefour u otro marketplace: ¿funciona Machete?",
           "Machete está diseñado para Amazon. Escríbanos: " + CONTACT + ".")
-T["tarifs"]["autres_places"] = "<b>¿Vende también en Cdiscount, Fnac u otro marketplace?</b> Machete está diseñado para Amazon. Escríbanos: " + CONTACT
+T["tarifs"]["autres_places"] = "<b>¿Vende también en PcComponentes, El Corte Inglés, Carrefour u otro marketplace?</b> Machete está diseñado para Amazon. Escríbanos: " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)

@@ -75,5 +75,9 @@ Dans chaque `textes_<langue>.py`, la section « vitrine v3 » à la fin du fichi
   au plus, coupable à tout moment ; prestataires et durées dans la Politique de confidentialité v1.6).
   Vérifier qu'aucune traduction n'ajoute une promesse absolue (« personne ne peut… »), un chiffrement ou une certification :
   la vérification automatique les refuse dans les 5 langues.
-- **Encadré et question « autres places de marché »** (Cdiscount, Fnac) : en allemand et en italien, les noms de places de
-  marché françaises ont été gardés tels quels ; à adapter éventuellement.
+- **Encadré et question « autres places de marché »** : noms choisis par langue (validé le 14/12) — FR Cdiscount, Fnac,
+  ManoMano ; EN eBay, Cdiscount, Kaufland ; ES PcComponentes, El Corte Inglés, Carrefour ; DE Kaufland, Otto, eBay ;
+  IT eBay, ManoMano, ePRICE. La vérification automatique exige ces noms sur la page tarifs de chaque langue.
+- **⚠ BLOQUANT avant mise en ligne — double authentification** : attendre la confirmation du responsable pour écrire
+  « double authentification » ou « double authentification disponible » (page « Vos données », bloc de l'accueil, FAQ,
+  dans les 5 langues).

@@ -428,8 +428,8 @@ T["accueil"]["connexion_bloc"] = dict(
             "Autorizzazione data da Seller Central, revocabile in qualsiasi momento.",
             "Apertura graduale: posti limitati, account attivati uno alla volta.",
             "Richiesta dalla schermata di benvenuto dell’app."])
-AUTRES = ("Vendo anche su Cdiscount, Fnac o un altro marketplace: Machete funziona?",
+AUTRES = ("Vendo anche su eBay, ManoMano, ePRICE o un altro marketplace: Machete funziona?",
           "Machete è pensato per Amazon. Scrivici: " + CONTACT + ".")
-T["tarifs"]["autres_places"] = "<b>Vendi anche su Cdiscount, Fnac o un altro marketplace?</b> Machete è pensato per Amazon. Scrivici: " + CONTACT
+T["tarifs"]["autres_places"] = "<b>Vendi anche su eBay, ManoMano, ePRICE o un altro marketplace?</b> Machete è pensato per Amazon. Scrivici: " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)

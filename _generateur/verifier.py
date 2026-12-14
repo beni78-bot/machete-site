@@ -23,7 +23,9 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      r"risque zéro|zero risk|riesgo cero|null Risiko|rischio zero"]
 OBLIG_DONNEES = [r"Francfort|Frankfurt|Fráncfort|Francoforte", r"30", r"https://app\.lmm-solutions\.com/confidentialite",
                  r"v1\.6"]
-OBLIG_AUTRES_PLACES = [r"Cdiscount", r"Fnac"]
+OBLIG_AUTRES_PLACES = {"fr": [r"Cdiscount", r"Fnac", r"ManoMano"], "en": [r"eBay", r"Cdiscount", r"Kaufland"],
+                       "es": [r"PcComponentes", r"El Corte Inglés", r"Carrefour"], "de": [r"Kaufland", r"Otto", r"eBay"],
+                       "it": [r"eBay", r"ManoMano", r"ePRICE"]}
 INTERDITS = {
     "fr": [r"à vie", r"mises? à jour inclus", r"garanti", r"\bmeilleur", r"témoignage", r"avis client", r"numéro 1",
            r"bêta sur invitation", r"2 mois offerts", r"des centaines|des milliers", r"automatiquement (vos|les) prix"],
@@ -89,7 +91,7 @@ for url, (code, cle, c, brut) in pages.items():
             erreurs.append(f"{url} : expression interdite « {x.group(0)} » …{tout[max(0, x.start()-40):x.end()+30]!r}")
     for l in c.liens:
         if re.search(r"demo", l, re.I): erreurs.append(f"{url} : lien vers une démo {l}")
-    oblig = OBLIG_TOUTES + (OBLIG_PRIX if cle in ("accueil", "tarifs") else []) + (OBLIG_TARIFS + OBLIG_AUTRES_PLACES if cle == "tarifs" else [])
+    oblig = OBLIG_TOUTES + (OBLIG_PRIX if cle in ("accueil", "tarifs") else []) + (OBLIG_TARIFS + OBLIG_AUTRES_PLACES[code] if cle == "tarifs" else [])
     oblig += OBLIG_DONNEES if cle in ("accueil", "donnees") else []
     oblig += [re.escape('href="' + G.chemin(code, "connexion") + '"'), re.escape('href="' + G.chemin(code, "donnees") + '"')]
     if code != "fr": oblig.append(OBLIG_ETRANGER[code])
