@@ -71,13 +71,14 @@ Dans chaque `textes_<langue>.py`, la section « vitrine v3 » à la fin du fichi
   limitées), demande depuis l'écran d'accueil de l'application.
 - **Page « Vos données, protégées »** et bloc de l'accueil : n'y écrire QUE les six affirmations vérifiées (hébergement à
   Francfort ; chiffres jamais vendus / partagés / utilisés pour d'autres vendeurs ; seul le pays des acheteurs ; connexion
-  sans mot de passe par lien e-mail + double authentification ; assistant IA (bientôt) en filtre, lecture seule, 30 jours
+  sans mot de passe par lien e-mail ; assistant IA (bientôt) en filtre, lecture seule, 30 jours
   au plus, coupable à tout moment ; prestataires et durées dans la Politique de confidentialité v1.6).
   Vérifier qu'aucune traduction n'ajoute une promesse absolue (« personne ne peut… »), un chiffrement ou une certification :
   la vérification automatique les refuse dans les 5 langues.
 - **Encadré et question « autres places de marché »** : noms choisis par langue (validé le 14/12) — FR Cdiscount, Fnac,
   ManoMano ; EN eBay, Cdiscount, Kaufland ; ES PcComponentes, El Corte Inglés, Carrefour ; DE Kaufland, Otto, eBay ;
   IT eBay, ManoMano, ePRICE. La vérification automatique exige ces noms sur la page tarifs de chaque langue.
-- **⚠ BLOQUANT avant mise en ligne — double authentification** : attendre la confirmation du responsable pour écrire
-  « double authentification » ou « double authentification disponible » (page « Vos données », bloc de l'accueil, FAQ,
-  dans les 5 langues).
+- **Double authentification** (décision du 14/12 : les clients n'en ont pas aujourd'hui) : retirée de la carte
+  « Connexion sans mot de passe » et de la description de la page « Vos données », dans les 5 langues. Texte : « Vous vous
+  connectez par un lien reçu par e-mail, sans mot de passe à retenir. » La carte « Assistant IA » (Bientôt) garde le code de
+  double authentification, exigé à l'ouverture.

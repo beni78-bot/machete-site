@@ -404,13 +404,13 @@ T["fonctions"]["connexion"] = dict(
 )
 T["donnees"] = dict(
     titre="Sus datos, protegidos | Machete",
-    description="Datos alojados en Europa (Fráncfort), cifras de ventas nunca vendidas ni compartidas, de los compradores solo se conserva el país, acceso sin contraseña y autenticación en dos pasos.",
+    description="Datos alojados en Europa (Fráncfort), cifras de ventas nunca vendidas ni compartidas, de los compradores solo se conserva el país, acceso sin contraseña mediante un enlace por correo electrónico.",
     pastille="Privacidad", h1="Sus datos, protegidos",
     intro="Sus cifras de ventas son secretos comerciales. Así es como Machete las trata, en concreto.",
     points=[("europe", "Alojados en Europa", "Sus datos están alojados en Europa, en Fráncfort (Alemania).", None),
             ("cadenas", "Nunca vendidas, nunca compartidas", "Sus cifras de ventas son secretos comerciales: nunca se venden, nunca se comparten y nunca se usan para otros vendedores.", None),
             ("acheteur", "El país del comprador, nada más", "De los compradores solo se conserva el país: ni nombre ni dirección.", None),
-            ("email", "Acceso sin contraseña", "Inicia sesión con un enlace recibido por correo electrónico, con la autenticación en dos pasos.", None),
+            ("email", "Acceso sin contraseña", "Usted inicia sesión con un enlace recibido por correo electrónico, sin contraseña que recordar.", None),
             ("ia", "Asistente de IA: Machete hace de filtro", "El asistente nunca recibirá sus informes en bruto ni los datos de sus compradores, solo las cifras útiles, en modo de solo lectura. La conexión se hará con su código de autenticación en dos pasos, durará 30 días como máximo y podrá cortarse en cualquier momento.", "bientot"),
             ("grille", "Todo está detallado", "Los proveedores técnicos y los plazos de conservación se detallan en nuestra " + POLITIQUE + ".", None)],
     faq=[("¿Dónde están alojados mis datos?", "En Europa, en Fráncfort (Alemania)."),

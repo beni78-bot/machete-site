@@ -20,7 +20,9 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      r"chiffrement|chiffré", r"encrypt", r"cifrad|encriptad", r"verschlüssel", r"crittograf|cifratur",
                      r"certifi|zertifi|ISO ?27001|SOC ?2|HDS", r"100 ?% ?(sécuris|secure|segur|sicher|sicur)",
                      r"inviolable|unhackable|infalible|unknackbar|inattaccabil", r"passerelle sécurisée|secure gateway|pasarela segura|sichere Schnittstelle|collegamento sicuro",
-                     r"risque zéro|zero risk|riesgo cero|null Risiko|rischio zero"]
+                     r"risque zéro|zero risk|riesgo cero|null Risiko|rischio zero",
+                     # Les clients n'ont pas de double authentification (décision du 14/12) : pas de 2FA associée à la connexion.
+                     r"(mot de passe|password|contraseña|Passwort|e-mail|email|correo electrónico|E-Mail)[^<]{0,40}(double authentification|two-factor|dos pasos|Zwei-Faktor|due fattori)"]
 OBLIG_DONNEES = [r"Francfort|Frankfurt|Fráncfort|Francoforte", r"30", r"https://app\.lmm-solutions\.com/confidentialite",
                  r"v1\.6"]
 OBLIG_AUTRES_PLACES = {"fr": [r"Cdiscount", r"Fnac", r"ManoMano"], "en": [r"eBay", r"Cdiscount", r"Kaufland"],

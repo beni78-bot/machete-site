@@ -403,13 +403,13 @@ T["fonctions"]["connexion"] = dict(
 )
 T["donnees"] = dict(
     titre="Vos données, protégées | Machete",
-    description="Données hébergées en Europe (Francfort), chiffres de vente jamais vendus ni partagés, seul le pays des acheteurs conservé, connexion sans mot de passe et double authentification.",
+    description="Données hébergées en Europe (Francfort), chiffres de vente jamais vendus ni partagés, seul le pays des acheteurs conservé, connexion sans mot de passe par lien e-mail.",
     pastille="Confidentialité", h1="Vos données, protégées",
     intro="Vos chiffres de vente sont des secrets commerciaux. Voici, concrètement, comment Machete les traite.",
     points=[("europe", "Hébergées en Europe", "Vos données sont hébergées en Europe, à Francfort (Allemagne).", None),
             ("cadenas", "Jamais vendus, jamais partagés", "Vos chiffres de vente sont des secrets commerciaux : ils ne sont jamais vendus, jamais partagés et jamais utilisés pour d’autres vendeurs.", None),
             ("acheteur", "Le pays de l’acheteur, rien de plus", "Des acheteurs, seul le pays est conservé : ni nom, ni adresse.", None),
-            ("email", "Connexion sans mot de passe", "Vous vous connectez par un lien reçu par e-mail, avec la double authentification.", None),
+            ("email", "Connexion sans mot de passe", "Vous vous connectez par un lien reçu par e-mail, sans mot de passe à retenir.", None),
             ("ia", "Assistant IA : Machete sert de filtre", "L’assistant ne recevra jamais vos rapports bruts ni les données de vos acheteurs, seulement les chiffres utiles, en lecture seule. La connexion se fera avec votre code de double authentification, durera 30 jours au plus et pourra être coupée à tout moment.", "bientot"),
             ("grille", "Tout est détaillé", "Les prestataires techniques et les durées de conservation sont détaillés dans notre " + POLITIQUE + ".", None)],
     faq=[("Où sont hébergées mes données&nbsp;?", "En Europe, à Francfort (Allemagne)."),

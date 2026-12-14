@@ -405,13 +405,13 @@ T["fonctions"]["connexion"] = dict(
 )
 T["donnees"] = dict(
     titre="Ihre Daten, geschützt | Machete",
-    description="Daten in Europa gehostet (Frankfurt), Verkaufszahlen nie verkauft oder weitergegeben, von Käufern nur das Land gespeichert, Anmeldung ohne Passwort und Zwei-Faktor-Authentifizierung.",
+    description="Daten in Europa gehostet (Frankfurt), Verkaufszahlen nie verkauft oder weitergegeben, von Käufern nur das Land gespeichert, Anmeldung ohne Passwort per E-Mail-Link.",
     pastille="Datenschutz", h1="Ihre Daten, geschützt",
     intro="Ihre Verkaufszahlen sind Geschäftsgeheimnisse. So geht Machete konkret damit um.",
     points=[("europe", "In Europa gehostet", "Ihre Daten werden in Europa gehostet, in Frankfurt (Deutschland).", None),
             ("cadenas", "Nie verkauft, nie weitergegeben", "Ihre Verkaufszahlen sind Geschäftsgeheimnisse: Machete verkauft sie nie, gibt sie nie weiter und verwendet sie nie für andere Verkäufer.", None),
             ("acheteur", "Das Land des Käufers, mehr nicht", "Von den Käufern wird nur das Land gespeichert: weder Name noch Adresse.", None),
-            ("email", "Anmeldung ohne Passwort", "Sie melden sich über einen Link an, den Sie per E-Mail erhalten, mit Zwei-Faktor-Authentifizierung.", None),
+            ("email", "Anmeldung ohne Passwort", "Sie melden sich über einen Link an, den Sie per E-Mail erhalten, ohne sich ein Passwort merken zu müssen.", None),
             ("ia", "KI-Assistent: Machete dient als Filter", "Der Assistent wird nie Ihre Rohberichte oder die Daten Ihrer Käufer erhalten, sondern nur die nützlichen Zahlen, mit reinem Lesezugriff. Die Verbindung erfolgt mit Ihrem Zwei-Faktor-Code, gilt höchstens 30 Tage und kann jederzeit getrennt werden.", "bientot"),
             ("grille", "Alles ist beschrieben", "Technische Dienstleister und Speicherfristen sind in unserer " + POLITIQUE + " beschrieben.", None)],
     faq=[("Wo werden meine Daten gehostet?", "In Europa, in Frankfurt (Deutschland)."),

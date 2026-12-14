@@ -404,13 +404,13 @@ T["fonctions"]["connexion"] = dict(
 )
 T["donnees"] = dict(
     titre="Your data, protected | Machete",
-    description="Data hosted in Europe (Frankfurt), sales figures never sold or shared, only the buyer’s country kept, passwordless sign-in and two-factor authentication.",
+    description="Data hosted in Europe (Frankfurt), sales figures never sold or shared, only the buyer’s country kept, passwordless sign-in by email link.",
     pastille="Privacy", h1="Your data, protected",
     intro="Your sales figures are trade secrets. Here is, in practice, how Machete handles them.",
     points=[("europe", "Hosted in Europe", "Your data is hosted in Europe, in Frankfurt (Germany).", None),
             ("cadenas", "Never sold, never shared", "Your sales figures are trade secrets: they are never sold, never shared and never used for other sellers.", None),
             ("acheteur", "The buyer’s country, nothing more", "For buyers, only the country is kept: no name, no address.", None),
-            ("email", "Passwordless sign-in", "You sign in with a link sent by email, with two-factor authentication.", None),
+            ("email", "Passwordless sign-in", "You sign in with a link sent by email, with no password to remember.", None),
             ("ia", "AI assistant: Machete acts as a filter", "The assistant will never receive your raw reports or your buyers’ data, only the figures it needs, read-only. The connection will use your two-factor authentication code, last 30 days at most and can be cut off at any time.", "bientot"),
             ("grille", "Everything is documented", "Technical service providers and retention periods are detailed in our " + POLITIQUE + ".", None)],
     faq=[("Where is my data hosted?", "In Europe, in Frankfurt (Germany)."),

@@ -405,13 +405,13 @@ T["fonctions"]["connexion"] = dict(
 )
 T["donnees"] = dict(
     titre="I tuoi dati, protetti | Machete",
-    description="Dati ospitati in Europa (Francoforte), numeri di vendita mai venduti né condivisi, degli acquirenti si conserva solo il paese, accesso senza password e autenticazione a due fattori.",
+    description="Dati ospitati in Europa (Francoforte), numeri di vendita mai venduti né condivisi, degli acquirenti si conserva solo il paese, accesso senza password tramite link via e-mail.",
     pastille="Privacy", h1="I tuoi dati, protetti",
     intro="I tuoi numeri di vendita sono segreti commerciali. Ecco, in concreto, come li tratta Machete.",
     points=[("europe", "Ospitati in Europa", "I tuoi dati sono ospitati in Europa, a Francoforte (Germania).", None),
             ("cadenas", "Mai venduti, mai condivisi", "I tuoi numeri di vendita sono segreti commerciali: non vengono mai venduti, mai condivisi e mai usati per altri venditori.", None),
             ("acheteur", "Il paese dell’acquirente, niente di più", "Degli acquirenti si conserva solo il paese: né nome, né indirizzo.", None),
-            ("email", "Accesso senza password", "Accedi con un link ricevuto via e-mail, con l’autenticazione a due fattori.", None),
+            ("email", "Accesso senza password", "Accedi con un link ricevuto via e-mail, senza password da ricordare.", None),
             ("ia", "Assistente IA: Machete fa da filtro", "L’assistente non riceverà mai i tuoi report grezzi né i dati dei tuoi acquirenti, solo i numeri utili, in sola lettura. La connessione avverrà con il tuo codice di autenticazione a due fattori, durerà al massimo 30 giorni e potrà essere interrotta in qualsiasi momento.", "bientot"),
             ("grille", "Tutto è descritto", "I fornitori tecnici e i tempi di conservazione sono descritti nella nostra " + POLITIQUE + ".", None)],
     faq=[("Dove sono ospitati i miei dati?", "In Europa, a Francoforte (Germania)."),
