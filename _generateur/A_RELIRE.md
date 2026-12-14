@@ -82,3 +82,11 @@ Dans chaque `textes_<langue>.py`, la section « vitrine v3 » à la fin du fichi
   « Connexion sans mot de passe » et de la description de la page « Vos données », dans les 5 langues. Texte : « Vous vous
   connectez par un lien reçu par e-mail, sans mot de passe à retenir. » La carte « Assistant IA » (Bientôt) garde le code de
   double authentification, exigé à l'ouverture.
+
+## Application téléphone « Bientôt » (décision du 14/12)
+
+La double authentification n'est pas encore proposée aux clients : l'application téléphone est signalée « Bientôt »
+(menu Fonctionnalités, ligne de l'accueil, liste « Inclus dans les deux formules » des tarifs). En haut de sa page, un badge
+« Accès avec la double authentification, bientôt disponible dans votre compte ». FAQ « Qui peut l'utiliser ? » et
+« Comment l'installer ? » réécrites sans date promise (« Mon compte » cité en français entre parenthèses hors FR).
+À relire : formulation du badge et des deux réponses dans chaque langue.

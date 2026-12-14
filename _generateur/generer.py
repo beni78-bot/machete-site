@@ -147,11 +147,15 @@ def tete(code, cle, titre, description, og_titre=None, ld=None):
 COURANT, ACTIF = ' aria-current="page"', ' aria-current="true"'
 
 
+# Application téléphone : accès avec la double authentification, pas encore proposée aux clients (décision du 14/12).
+def BIENTOT_MENU(u):
+    return f' <span class="badge badge-bientot">{u["badges"]["bientot"]}</span>'
+
 def entete(code, cle):
     t, u = T[code], T[code]["ui"]
     accueil = chemin(code, "accueil")
     sous = "\n".join(f'          <a href="{chemin(code, f)}"{COURANT if f == cle else ""}>'
-                     f'{t["fonctions"][f]["menu"]}</a>' for f in FONCTIONS)
+                     f'{t["fonctions"][f]["menu"]}{BIENTOT_MENU(u) if f == "application" else ""}</a>' for f in FONCTIONS)
     langues = "".join(
         f'<a{ACTIF if c == code else ""} href="{chemin(c, cle)}" hreflang="{c}" lang="{c}" '
         f'title="{T[c]["nom"]}">{c.upper()}</a>' for c in LANGUES)
@@ -631,7 +635,7 @@ def page_fonction(code, f):
 def page_tarifs(code):
     t, u, p = T[code], T[code]["ui"], T[code]["tarifs"]
     h = tete(code, "tarifs", p["titre"], p["description"]) + entete(code, "tarifs")
-    inclus = "\n".join(f'        <li><a href="{chemin(code, k)}">{x}</a></li>' if k else f"        <li>{x}</li>"
+    inclus = "\n".join(f'        <li><a href="{chemin(code, k)}">{x}</a>{BIENTOT_MENU(u) if k == "application" else ""}</li>' if k else f"        <li>{x}</li>"
                        for k, x in p["inclus"])
     h += f"""
 <main id="contenu">
