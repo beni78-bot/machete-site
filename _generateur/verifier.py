@@ -21,12 +21,14 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      r"certifi|zertifi|ISO ?27001|SOC ?2|HDS", r"100 ?% ?(sécuris|secure|segur|sicher|sicur)",
                      r"inviolable|unhackable|infalible|unknackbar|inattaccabil", r"passerelle sécurisée|secure gateway|pasarela segura|sichere Schnittstelle|collegamento sicuro",
                      r"risque zéro|zero risk|riesgo cero|null Risiko|rischio zero",
-                     # Les clients n'ont pas de double authentification (décision du 14/12) : pas de 2FA associée à la connexion.
-                     r"(mot de passe|password|contraseña|Passwort|e-mail|email|correo electrónico|E-Mail)[^<]{0,40}(double authentification|two-factor|dos pasos|Zwei-Faktor|due fattori)",
-                     # Application téléphone : la double authentification n'est pas encore proposée aux clients (14/12).
-                     r"ont activé la double|have turned on two-factor|han activado la autenticación|aktivierter Zwei-Faktor|hanno attivato l.autenticazione"]
+                     # Copilote IA : seul Claude a été testé ; aucune promesse pour ChatGPT ou un autre assistant (v4, 14/12).
+                     r"ChatGPT|OpenAI|\bGPT\b|Gemini|Mistral|Le Chat",
+                     # Confidentialité : version 1.7 depuis le 14/12 (les CGV/CGU restent en 1.6).
+                     r"confidentialite\"[^\n]{0,200}v1\.6",
+                     # Copilote IA, double authentification et application téléphone sont disponibles (14/12) : plus au futur.
+                     r"ne recevra jamais|will never receive|nunca recibirá|wird nie Ihre|non riceverà mai|pas encore disponible|not available yet|todavía no está disponible|noch nicht verfügbar|non è ancora disponibile"]
 OBLIG_DONNEES = [r"Francfort|Frankfurt|Fráncfort|Francoforte", r"30", r"https://app\.lmm-solutions\.com/confidentialite",
-                 r"v1\.6"]
+                 r"v1\.7"]
 OBLIG_AUTRES_PLACES = {"fr": [r"Cdiscount", r"Fnac", r"ManoMano"], "en": [r"eBay", r"Cdiscount", r"Kaufland"],
                        "es": [r"PcComponentes", r"El Corte Inglés", r"Carrefour"], "de": [r"Kaufland", r"Otto", r"eBay"],
                        "it": [r"eBay", r"ManoMano", r"ePRICE"]}
@@ -99,12 +101,16 @@ for url, (code, cle, c, brut) in pages.items():
     oblig += OBLIG_DONNEES if cle in ("accueil", "donnees") else []
     oblig += [re.escape('href="' + G.chemin(code, "connexion") + '"'), re.escape('href="' + G.chemin(code, "donnees") + '"')]
     if code != "fr": oblig.append(OBLIG_ETRANGER[code])
-    # Application téléphone signalée « Bientôt » partout où elle est présentée comme une fonction.
+    # v4 (14/12) : application téléphone, Copilote IA et double authentification « Disponible » ; pilote automatique « Bientôt ».
     app = re.escape(G.chemin(code, "application"))
-    oblig.append(rf'href="{app}"[^>]*>[^<]*<span class="badge badge-bientot">|href="{app}"[^>]*>[^<]*</a> <span class="badge badge-bientot">')
-    if cle == "tarifs": oblig.append(rf'href="{app}">[^<]*</a> <span class="badge badge-bientot">')
-    if cle == "application": oblig.append(r'<div class="statuts"><span class="badge badge-bientot">')
-    if cle == "accueil": oblig.append(rf'id="{G.ANCRES["application"]}">\s*<div class="rangee-texte">\s*<div class="rangee-tete">[^\n]*badge-bientot')
+    if re.search(rf'href="{app}"[^>]*>[^<]*<span class="badge badge-bientot">|href="{app}"[^>]*>[^<]*</a> <span class="badge badge-bientot">', tout):
+        erreurs.append(f"{url} : application téléphone encore marquée « Bientôt »")
+    if cle == "application": oblig.append(r'<div class="statuts"><span class="badge badge-dispo">')
+    if cle == "accueil":
+        oblig.append(rf'id="{G.ANCRES["application"]}">\s*<div class="rangee-texte">\s*<div class="rangee-tete">[^\n]*badge-dispo')
+        oblig += [r"Claude", r'<span class="surtitre">[^<]*<span class="badge badge-dispo"']
+    if cle in ("accueil", "donnees"): oblig.append(r'<h3>[^<]*<span class="badge badge-dispo">')
+    if cle == "pricing": oblig.append(r'<div class="statuts">[^\n]*badge-bientot')
     for m in oblig:
         if not re.search(m, tout): erreurs.append(f"{url} : mention obligatoire absente : {m}")
     if code != "fr":

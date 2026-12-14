@@ -361,3 +361,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .securite .carte h3 .badge{margin-left:6px;vertical-align:middle}
 .lien-donnees{margin:28px 0 0}
 .section-sombre .lien-donnees .lien-fleche{color:#6EE7B7}
+
+/* Vitrine v4 : 7 cartes « Vos données » — la dernière occupe toute la ligne quand elle est seule */
+.securite > .carte:last-child:nth-child(3n+1){grid-column:1/-1}
+@media (max-width:960px){.securite > .carte:last-child:nth-child(3n+1){grid-column:auto}.securite > .carte:last-child:nth-child(2n+1){grid-column:1/-1}}
+@media (max-width:640px){.securite > .carte:last-child:nth-child(2n+1){grid-column:auto}}

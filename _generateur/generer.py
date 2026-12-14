@@ -147,15 +147,11 @@ def tete(code, cle, titre, description, og_titre=None, ld=None):
 COURANT, ACTIF = ' aria-current="page"', ' aria-current="true"'
 
 
-# Application téléphone : accès avec la double authentification, pas encore proposée aux clients (décision du 14/12).
-def BIENTOT_MENU(u):
-    return f' <span class="badge badge-bientot">{u["badges"]["bientot"]}</span>'
-
 def entete(code, cle):
     t, u = T[code], T[code]["ui"]
     accueil = chemin(code, "accueil")
     sous = "\n".join(f'          <a href="{chemin(code, f)}"{COURANT if f == cle else ""}>'
-                     f'{t["fonctions"][f]["menu"]}{BIENTOT_MENU(u) if f == "application" else ""}</a>' for f in FONCTIONS)
+                     f'{t["fonctions"][f]["menu"]}</a>' for f in FONCTIONS)
     langues = "".join(
         f'<a{ACTIF if c == code else ""} href="{chemin(c, cle)}" hreflang="{c}" lang="{c}" '
         f'title="{T[c]["nom"]}">{c.upper()}</a>' for c in LANGUES)
@@ -359,8 +355,8 @@ def page_accueil(code):
       </div>
       {visuel}
     </article>""")
-    bientot = "\n".join(f"""      <article class="carte bientot">
-        <div class="tete"><span class="ico ambre">{ico(i)}</span><span class="badge badge-bientot">{u['badges']['bientot']}</span></div>
+    bientot = "\n".join(f"""      <article class="carte{'' if b.get('statut') == 'dispo' else ' bientot'}">
+        <div class="tete"><span class="ico{'' if b.get('statut') == 'dispo' else ' ambre'}">{ico(i)}</span>{badges(code, [(b.get('statut', 'bientot'), u['badges'][b.get('statut', 'bientot')])])}</div>
         <h3>{b['nom']}</h3>
         <p class="accroche">{b['accroche']}</p>
         <p>{b['texte']}</p>
@@ -455,7 +451,7 @@ def page_accueil(code):
 <section class="section section-sombre" id="assistant-ia" aria-labelledby="titre-ia">
   <div class="conteneur ia">
     <div>
-      <span class="surtitre">{a['ia_surtitre']} <span class="badge badge-bientot" style="margin-left:6px">{u['badges']['bientot']}</span></span>
+      <span class="surtitre">{a['ia_surtitre']} <span class="badge badge-dispo" style="margin-left:6px">{u['badges']['dispo']}</span></span>
       <h2 id="titre-ia">{a['ia_titre']}</h2>
       <p class="intro" style="margin-bottom:24px">{a['ia_intro']}</p>
       <ul class="liste-coches">
@@ -635,7 +631,7 @@ def page_fonction(code, f):
 def page_tarifs(code):
     t, u, p = T[code], T[code]["ui"], T[code]["tarifs"]
     h = tete(code, "tarifs", p["titre"], p["description"]) + entete(code, "tarifs")
-    inclus = "\n".join(f'        <li><a href="{chemin(code, k)}">{x}</a>{BIENTOT_MENU(u) if k == "application" else ""}</li>' if k else f"        <li>{x}</li>"
+    inclus = "\n".join(f'        <li><a href="{chemin(code, k)}">{x}</a></li>' if k else f"        <li>{x}</li>"
                        for k, x in p["inclus"])
     h += f"""
 <main id="contenu">
@@ -699,7 +695,7 @@ def cartes_donnees(code):
     u = T[code]["ui"]
     return "\n".join(f"""      <article class="carte">
         <span class="ico">{ico(i)}</span>
-        <h3>{b}{' <span class="badge badge-bientot">' + u['badges']['bientot'] + '</span>' if statut == 'bientot' else ''}</h3>
+        <h3>{b}{' ' + badges(code, [(statut, u['badges'][statut])]) if statut else ''}</h3>
         <p>{s}</p>
       </article>""" for i, b, s, statut in T[code]["donnees"]["points"])
 

@@ -90,3 +90,21 @@ La double authentification n'est pas encore proposée aux clients : l'applicatio
 « Accès avec la double authentification, bientôt disponible dans votre compte ». FAQ « Qui peut l'utiliser ? » et
 « Comment l'installer ? » réécrites sans date promise (« Mon compte » cité en français entre parenthèses hors FR).
 À relire : formulation du badge et des deux réponses dans chaque langue.
+
+## Vitrine v4 (14/12/2026) : double authentification, Copilote IA et application téléphone disponibles
+
+- **Double authentification** : en option pour tous les comptes dans « Mon compte » (QR code, codes de secours). Nouvelle
+  carte « Double authentification disponible » et nouvelle question dans la FAQ de la page « Vos données ».
+- **Copilote IA (Claude)** : badge « Disponible » sur l'accueil (carte et section Assistant IA), carte de la page « Vos
+  données » au présent. Conditions écrites partout : double authentification + connexion directe à Amazon (ouverture
+  progressive, places limitées) ; lecture seule ; jamais les rapports bruts ni les données des acheteurs ; 30 jours au plus,
+  coupable à tout moment. « Les autres assistants IA n'ont pas été testés » : aucun autre assistant n'est nommé
+  (la vérification refuse ChatGPT, OpenAI, GPT, Gemini, Mistral, Le Chat).
+- **Application téléphone** : « Disponible avec la double authentification » ; l'onglet Aujourd'hui reste « Bientôt ».
+  FAQ « Qui peut l'utiliser ? » et « Comment l'installer ? » au présent.
+- **Smart Pricing** : toujours « recommandations » ; badge « Bientôt : pilote automatique » sur sa page et dans la liste
+  « Bientôt » des tarifs (avec Parrainage et l'onglet Aujourd'hui).
+- **Politique de confidentialité** : v1.7 (pied de page, page « Vos données », section IA). Les CGV/CGU restent en v1.6.
+- À relire dans chaque langue : « Disponible / Available / Disponible / Verfügbar / Disponibile », « pilote automatique »
+  (EN autopilot, ES piloto automático, DE Autopilot, IT pilota automatico), « codes de secours » (backup codes, códigos de
+  respaldo, Backup-Codes, codici di backup), « application d'authentification ».
