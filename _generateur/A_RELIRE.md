@@ -108,3 +108,12 @@ La double authentification n'est pas encore proposée aux clients : l'applicatio
 - À relire dans chaque langue : « Disponible / Available / Disponible / Verfügbar / Disponibile », « pilote automatique »
   (EN autopilot, ES piloto automático, DE Autopilot, IT pilota automatico), « codes de secours » (backup codes, códigos de
   respaldo, Backup-Codes, codici di backup), « application d'authentification ».
+
+## TVA sur les tarifs (v4, 14/12/2026)
+
+« TVA française de 20 % en sus » est remplacé partout par : « Prix hors taxes. TVA applicable selon le pays
+d'établissement et le statut fiscal du client ; autoliquidation pour les professionnels européens éligibles. »
+Le prix TTC reste en petit, « pour un client établi en France » (17,88 € et 35,88 €). L'encadré « Entreprise établie
+hors de France ? Écrivez-nous avant de vous abonner » reste en place jusqu'à nouvel ordre.
+À relire (termes fiscaux) : EN reverse charge ; ES inversión del sujeto pasivo ; DE Reverse-Charge-Verfahren ;
+IT inversione contabile (reverse charge) ; « pays d'établissement » et « statut fiscal » dans chaque langue.

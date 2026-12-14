@@ -26,6 +26,8 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      # Confidentialité : version 1.7 depuis le 14/12 (les CGV/CGU restent en 1.6).
                      r"confidentialite\"[^\n]{0,200}v1\.6",
                      # Copilote IA, double authentification et application téléphone sont disponibles (14/12) : plus au futur.
+                     # TVA (14/12) : plus de « TVA française de 20 % en sus » pour tous ; TVA selon le pays et le statut du client.
+                     r"TVA française de 20|20\s?% French VAT|IVA francés del 20|20\s?% französische|IVA francese del 20",
                      r"ne recevra jamais|will never receive|nunca recibirá|wird nie Ihre|non riceverà mai|pas encore disponible|not available yet|todavía no está disponible|noch nicht verfügbar|non è ancora disponibile"]
 OBLIG_DONNEES = [r"Francfort|Frankfurt|Fráncfort|Francoforte", r"30", r"https://app\.lmm-solutions\.com/confidentialite",
                  r"v1\.7"]
@@ -49,6 +51,8 @@ OBLIG_PRIX = [r"14,90|€14\.90", r"29,90|€29\.90", r"17,88|€17\.88", r"35,8
               r"50 premiers|first 50|50 primeros|ersten 50|primi 50",
               r"sans carte bancaire|no credit card|sin tarjeta|ohne Kreditkarte|senza carta",
               r"[Ss]ans engagement|[Nn]o commitment|[Ss]in compromiso|[Oo]hne Vertragsbindung|[Ss]enza vincoli"]
+OBLIG_TVA = [r"autoliquidation|reverse charge|inversión del sujeto pasivo|Reverse-Charge",
+             r"établi en France|established in France|establecido en Francia|in Frankreich ansässigen|stabilito in Francia"]
 OBLIG_TARIFS = [r"mailto:contact@lmm-solutions\.com",
                 r"hors de France|outside France|fuera de Francia|außerhalb Frankreichs|fuori dalla Francia"]
 OBLIG_ETRANGER = {"en": r"currently available in French", "es": r"disponible por ahora en francés",
@@ -99,6 +103,7 @@ for url, (code, cle, c, brut) in pages.items():
         if re.search(r"demo", l, re.I): erreurs.append(f"{url} : lien vers une démo {l}")
     oblig = OBLIG_TOUTES + (OBLIG_PRIX if cle in ("accueil", "tarifs") else []) + (OBLIG_TARIFS + OBLIG_AUTRES_PLACES[code] if cle == "tarifs" else [])
     oblig += OBLIG_DONNEES if cle in ("accueil", "donnees") else []
+    oblig += OBLIG_TVA if cle in ("accueil", "tarifs") else []
     oblig += [re.escape('href="' + G.chemin(code, "connexion") + '"'), re.escape('href="' + G.chemin(code, "donnees") + '"')]
     if code != "fr": oblig.append(OBLIG_ETRANGER[code])
     # v4 (14/12) : application téléphone, Copilote IA et double authentification « Disponible » ; pilote automatique « Bientôt ».
