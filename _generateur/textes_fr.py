@@ -32,7 +32,7 @@ T = dict(
             legal="Légal", langues="Langues",
             cgv="CGV / CGU <span class=\"petit\">(v1.6)</span>", confid="Confidentialité <span class=\"petit\">(v1.7)</span>",
             mentions="Mentions légales",
-            copyright="© 2026 LMM SOLUTIONS. Machete n’est pas affilié à Amazon.",
+            copyright="© 2026 LMM SOLUTIONS. Machete est un service indépendant, non affilié à Amazon.",
             avert="Les estimations fournies par Machete sont indicatives et ne constituent pas un conseil comptable, fiscal ou juridique."),
     ),
     alt=dict(

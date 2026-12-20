@@ -366,3 +366,17 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .securite > .carte:last-child:nth-child(3n+1){grid-column:1/-1}
 @media (max-width:960px){.securite > .carte:last-child:nth-child(3n+1){grid-column:auto}.securite > .carte:last-child:nth-child(2n+1){grid-column:1/-1}}
 @media (max-width:640px){.securite > .carte:last-child:nth-child(2n+1){grid-column:auto}}
+
+/* 2026-12-20 : sélecteur de 5 langues trop large sur téléphone (la page débordait de ~60 px sur le côté) */
+@media (max-width:480px){
+  .entete .conteneur{gap:10px}
+  .logo img{height:24px}
+  .bouton-menu{margin-left:auto;padding:6px 8px;font-size:14px}
+  .langue{margin-left:0;padding:2px}
+  .langue a{font-size:12px;padding:5px 6px;letter-spacing:0}
+}
+@media (max-width:359px){
+  .entete .conteneur{gap:6px}
+  .logo img{height:20px}
+  .langue a{padding:4px 4px}
+}

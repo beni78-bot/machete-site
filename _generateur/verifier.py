@@ -106,6 +106,15 @@ for url, (code, cle, c, brut) in pages.items():
     oblig += OBLIG_TVA if cle in ("accueil", "tarifs") else []
     oblig += [re.escape('href="' + G.chemin(code, "connexion") + '"'), re.escape('href="' + G.chemin(code, "donnees") + '"')]
     if code != "fr": oblig.append(OBLIG_ETRANGER[code])
+    # Fiche Amazon (20/12) : mention de non-affiliation, exacte, dans le pied de page de chaque page.
+    MENTION_AMAZON = {"fr": "Machete est un service indépendant, non affilié à Amazon.",
+                      "en": "Machete is an independent service, not affiliated with Amazon.",
+                      "es": "Machete es un servicio independiente, no afiliado a Amazon.",
+                      "de": "Machete ist ein unabhängiger Dienst und nicht mit Amazon verbunden.",
+                      "it": "Machete è un servizio indipendente, non affiliato ad Amazon."}
+    pied = brut[brut.rfind("<footer"):] if "<footer" in brut else ""
+    if MENTION_AMAZON[code] not in html.unescape(pied):
+        erreurs.append(f"{url} : mention « {MENTION_AMAZON[code]} » absente du pied de page")
     # v4 (14/12) : application téléphone, Copilote IA et double authentification « Disponible » ; pilote automatique « Bientôt ».
     app = re.escape(G.chemin(code, "application"))
     if re.search(rf'href="{app}"[^>]*>[^<]*<span class="badge badge-bientot">|href="{app}"[^>]*>[^<]*</a> <span class="badge badge-bientot">', tout):

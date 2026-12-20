@@ -32,7 +32,7 @@ T = dict(
             cgv="Terms of sale and use <span class=\"petit\">(in French, v1.6)</span>",
             confid="Privacy policy <span class=\"petit\">(in French, v1.7)</span>",
             mentions="Legal notice <span class=\"petit\">(in French)</span>",
-            copyright="© 2026 LMM SOLUTIONS. Machete is not affiliated with Amazon.",
+            copyright="© 2026 LMM SOLUTIONS. Machete is an independent service, not affiliated with Amazon.",
             avert="Machete’s estimates are indicative and do not constitute accounting, tax or legal advice."),
     ),
     alt=dict(
