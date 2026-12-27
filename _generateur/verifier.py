@@ -48,9 +48,8 @@ INTERDITS = {
            r"2 mesi gratis"],
 }
 OBLIG_TOUTES = [r"login#inscription"]
-OBLIG_PRIX = [r"14,90|€14\.90", r"29,90|€29\.90", r"17,88|€17\.88", r"35,88|€35\.88", r"LANCEMENT",
-              r"50 premiers|first 50|50 primeros|ersten 50|primi 50",
-              r"sans carte bancaire|no credit card|sin tarjeta|ohne Kreditkarte|senza carta",
+OBLIG_PRIX = [r"14,90|€14\.90", r"29,90|€29\.90", r"17,88|€17\.88", r"35,88|€35\.88", 
+                            r"sans carte bancaire|no credit card|sin tarjeta|ohne Kreditkarte|senza carta",
               r"[Ss]ans engagement|[Nn]o commitment|[Ss]in compromiso|[Oo]hne Vertragsbindung|[Ss]enza vincoli"]
 OBLIG_TVA = [r"autoliquidation|reverse charge|inversión del sujeto pasivo|Reverse-Charge",
              r"établi en France|established in France|establecido en Francia|in Frankreich ansässigen|stabilito in Francia"]
@@ -127,16 +126,18 @@ for url, (code, cle, c, brut) in pages.items():
     if cle in ("accueil", "donnees"): oblig.append(r'<h3>[^<]*<span class="badge badge-dispo">')
     if cle == "pricing": oblig.append(r'<div class="statuts">[^\n]*badge-bientot')
     if "tmee" in G.T[code]:
-        # Refonte Tmee (27/12) : plus de code LANCEMENT ; l'accueil montre les 3 cartes de l'appli (Gratuit, STARTER, ILLIMITÉ)
-        retirer = {r"LANCEMENT", r"50 premiers|first 50|50 primeros|ersten 50|primi 50",
-                   rf'id="{G.ANCRES["application"]}">\s*<div class="rangee-texte">\s*<div class="rangee-tete">[^\n]*badge-dispo',
+        # Refonte Tmee (27/12) : l'accueil montre les 3 cartes de l'appli (Gratuit, STARTER, ILLIMITÉ), essai de 15 jours
+        retirer = {rf'id="{G.ANCRES["application"]}">\s*<div class="rangee-texte">\s*<div class="rangee-tete">[^\n]*badge-dispo',
                    r'<span class="surtitre">[^<]*<span class="badge badge-dispo"'}
         if cle == "accueil":
             retirer |= {OBLIG_TVA[1], r'<h3>[^<]*<span class="badge badge-dispo">'}
-            oblig += [r"\b0[\s\u00a0]€", r"15 jours", r"lecture seule", r"Toutes les marketplaces européennes"]
+            oblig += [r"\b0[\s\u00a0]€", r"\b15\b", re.escape(G.T[code]["tmee"]["gratuit"]["liste"][5])]
         oblig = [m for m in oblig if m not in retirer]
-        for interdit in (r"LANCEMENT", r"2 mois", r"14 jours"):
-            if re.search(interdit, tout): erreurs.append(f"{url} : expression retirée par la refonte : {interdit}")
+        if re.search(r"14 jours|14 days|14-day|14 días|14 Tage|14 giorni", tout):
+            erreurs.append(f"{url} : essai de 14 jours (l'essai dure 15 jours depuis la refonte)")
+    # 27/12/2026 : le code LANCEMENT ne fonctionne plus dans l'appli : plus aucune mention, dans aucune langue
+    for interdit in (r"LANCEMENT", r"2 mois|2 months|2-month|2 meses|2 Monate|2 mesi"):
+        if re.search(interdit, tout): erreurs.append(f"{url} : mention retirée : {interdit}")
     for m in oblig:
         if not re.search(m, tout): erreurs.append(f"{url} : mention obligatoire absente : {m}")
     if code != "fr":
