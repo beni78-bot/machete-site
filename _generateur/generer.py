@@ -265,7 +265,8 @@ def legende_captures(code):
 
 
 def lancement(code, classe="lancement"):
-    return f'<p class="{classe}">{T[code]["ui"]["lancement"]}</p>'
+    texte = T[code]["ui"].get("lancement")
+    return f'<p class="{classe}">{texte}</p>' if texte else ""
 
 
 def faq_html(questions):
