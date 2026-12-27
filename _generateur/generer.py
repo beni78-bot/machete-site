@@ -127,7 +127,7 @@ def tete(code, cle, titre, description, og_titre=None, ld=None):
 <link rel="canonical" href="{DOMAINE}{chemin(code, cle)}">
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{DOMAINE}{chemin('fr', cle)}">
-<meta name="theme-color" content="#071D2D">
+<meta name="theme-color" content="#0A1E37">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t['og']}">
 <meta property="og:site_name" content="Machete">
@@ -136,7 +136,11 @@ def tete(code, cle, titre, description, og_titre=None, ld=None):
 <meta property="og:url" content="{DOMAINE}{chemin(code, cle)}">
 <meta property="og:image" content="{DOMAINE}/assets/partage.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071D2D'/%3E%3Cpath d='M14 44V20h8l10 13 10-13h8v24h-9V33l-9 11-9-11v11z' fill='%2334D399'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marque/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/marque/icone-180.png">
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/vitrine.css">{ld_html}
 </head>
 <body>
@@ -159,7 +163,7 @@ def entete(code, cle):
     return f"""
 <header class="entete" id="entete">
   <div class="conteneur">
-    <a class="logo" href="{accueil}" aria-label="{u['accueil_label']}"><img src="/assets/logo.svg" alt="Machete" width="134" height="30"></a>
+    <a class="logo" href="{accueil}" aria-label="{u['accueil_label']}"><img src="/assets/marque/logo-machete-wordmark.webp" alt="Machete" width="129" height="30"></a>
     <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation" data-ouvrir="{u['menu']}" data-fermer="{u['fermer']}">{u['menu']}</button>
     <nav class="nav" id="navigation" aria-label="{u['nav_label']}">
       <div class="menu">
@@ -203,7 +207,7 @@ def pied(code):
   <div class="conteneur">
     <div class="colonnes colonnes-5">
       <div>
-        <img class="logo-pied" src="/assets/logo.svg" alt="Machete" width="125" height="28">
+        <img class="logo-pied" src="/assets/marque/logo-machete-wordmark-clair.webp" alt="Machete" width="122" height="28">
         <p style="margin:0 0 10px">{p['slogan']}</p>
         <a href="mailto:contact@lmm-solutions.com">contact@lmm-solutions.com</a>
       </div>
@@ -265,7 +269,8 @@ def legende_captures(code):
 
 
 def lancement(code, classe="lancement"):
-    return f'<p class="{classe}">{T[code]["ui"]["lancement"]}</p>'
+    texte = T[code]["ui"].get("lancement")
+    return f'<p class="{classe}">{texte}</p>' if texte else ""
 
 
 def faq_html(questions):
@@ -324,6 +329,8 @@ def offres(code, detaillees=False):
 
 # ------------------------------------------------------------------------------------------------ accueil
 def page_accueil(code):
+    if "tmee" in T[code]:
+        return page_accueil_tmee(code)
     t, u, a = T[code], T[code]["ui"], T[code]["accueil"]
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Machete",
           "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": DOMAINE + chemin(code, "accueil"),
@@ -523,6 +530,241 @@ def page_accueil(code):
     return h + pied(code)
 
 
+# ------------------------------------------------------------------------------------------------ refonte Tmee
+# Accueil « offre gratuite » guidé par Tmee (27/12/2026). Poses découpées de la planche de référence
+# (_generateur/tmee/decouper.py) : calme (original officiel), joyeux, rassure, vigilant. Aucune pose inventée.
+TMEE = {"calme": (159, 161), "joyeux": (159, 160), "rassure": (160, 161), "vigilant": (159, 160), "critique": (223, 229)}
+
+
+def tmee(code, pose, taille=120, bulle=None, classe="", charge="lazy"):
+    l, h = TMEE[pose]
+    img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}.webp" width="{taille}" '
+           f'height="{round(taille * h / l)}" alt="" loading="{charge}" decoding="async">')
+    b = f'<p class="tmee-bulle">{bulle}</p>' if bulle else ""
+    return f'<div class="tmee {classe}">{b}{img}</div>'
+
+
+def capture_tmee(nom, alt, charge="lazy", sizes="(max-width: 960px) 92vw, 880px"):
+    base = f"/assets/captures/tmee/{nom}"
+    prio = ' fetchpriority="high"' if charge == "eager" else ""
+    # Téléphone : la même page capturée sur iPhone (lisible) ; ordinateur : capture 1280 × 720
+    return (f'<picture><source media="(max-width: 640px)" srcset="{base}-tel-780.webp" width="780" height="1040">'
+            f'<img class="capture" src="{base}-1280.webp" srcset="{base}-640.webp 640w, {base}-1280.webp 1280w" '
+            f'sizes="{sizes}" width="1280" height="720" loading="{charge}" decoding="async"{prio} alt="{alt}"></picture>')
+
+
+def offres_tmee(code, detaillees=False):
+    """Les 3 cartes de la page Abonnement de l'appli : Gratuit, STARTER, ILLIMITÉ."""
+    m = T[code]["tmee"]
+    g = m["gratuit"]
+    coche = lambda x: f"          <li>{x}</li>"
+    gratuit = f"""      <article class="offre-t offre-gratuite">
+        <h3>{g['nom']}</h3>
+        <p class="pour">{g['pour']}</p>
+        <div class="prix"><b>{g['prix']}</b><span>{m['par_mois']}</span></div>
+        <p class="ttc">{g['duree']}</p>
+        <p class="pastilles"><span class="pastille-offre">{g['pastille']}</span><span class="engagement">✓ {m['sans_engagement']}</span></p>
+        <a class="btn btn-principal" href="{INSCRIPTION}">{g['bouton']}</a>
+        <ul class="liste-coches">
+{chr(10).join(coche(x) for x in g['liste'])}
+        </ul>
+        <p class="plus">{g['plus']}</p>
+      </article>"""
+    payantes = []
+    for c in m["payantes"]:
+        liste = "\n".join(coche(x) for x in c["liste"])
+        liste = (f'        <ul class="liste-coches">\n{liste}\n        </ul>' if detaillees else
+                 f'        <details class="inclus"><summary>{m["voir_tout"]}</summary>\n        <ul class="liste-coches">\n{liste}\n        </ul></details>')
+        payantes.append(f"""      <article class="offre-t">
+        <h3>{c['nom']}</h3>
+        <p class="pour">{c['pour']}</p>
+        <div class="prix"><b>{c['prix']}</b><span>{m['ht_mois']}</span></div>
+        <p class="ttc">{c['ttc']}</p>
+        <p class="pastilles"><span class="pastille-offre pastille-bleue">{c['pastille']}</span><span class="engagement">✓ {m['sans_engagement']}</span></p>
+        <a class="btn btn-contour" href="{INSCRIPTION}">{m['essai_bouton']}</a>
+        <p class="sous-bouton">{m['essai_sous']}</p>
+{liste}
+      </article>""")
+    return f'    <div class="offres-t">\n{gratuit}\n' + "\n".join(payantes) + "\n    </div>"
+
+
+def page_accueil_tmee(code):
+    t, u, m = T[code], T[code]["ui"], T[code]["tmee"]
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Machete",
+          "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": DOMAINE + chemin(code, "accueil"),
+          "inLanguage": t["lang"], "description": m["description"],
+          "publisher": {"@type": "Organization", "name": "LMM SOLUTIONS", "email": "contact@lmm-solutions.com"},
+          "offers": [{"@type": "Offer", "name": "Gratuit", "price": "0", "priceCurrency": "EUR"},
+                     {"@type": "Offer", "name": "STARTER", "price": "14.90", "priceCurrency": "EUR", "valueAddedTaxIncluded": False},
+                     {"@type": "Offer", "name": "ILLIMITÉ", "price": "29.90", "priceCurrency": "EUR", "valueAddedTaxIncluded": False}]}
+    h = tete(code, "accueil", m["titre"], m["description"], m["og_titre"], ld) + entete(code, "accueil")
+    icones_pb = ["pricing", "tva", "stocks"]   # frais, TVA, ruptures
+    cartes_pb = "\n".join(f"""      <article class="carte-t">
+        <span class="ico ambre">{ico(i)}</span>
+        <h3>{titre}</h3>
+        <p>{texte}</p>
+      </article>""" for i, (titre, texte) in zip(icones_pb, m["pb_cartes"]))
+    points_tdb = "\n".join(f"        <li>{x}</li>" for x in m["tdb_points"])
+    etapes = "\n".join(f"""      <li class="etape">
+        <span class="numero" aria-hidden="true">{n}</span>
+        <h3>{titre}</h3>
+        <p>{texte}</p>
+      </li>""" for n, (titre, texte) in enumerate(m["etapes"], 1))
+    modules = "\n".join(f"""      <article class="module{' inverse' if n % 2 else ''}">
+        <div class="module-texte">
+          <h3>{nom}</h3>
+          <p>{phrase}</p>
+        </div>
+        <figure class="cadre">{capture_tmee(cle, alt)}</figure>
+      </article>""" for n, (cle, nom, phrase, alt) in enumerate(m["modules"]))
+    confiance = "\n".join(f"""      <article class="carte-t"{' id="histoire"' if n == len(m["conf_points"]) - 1 else ''}>
+        <span class="ico">{ico(i)}</span>
+        <h3>{titre}</h3>
+        <p>{texte}</p>
+      </article>""" for n, (i, titre, texte) in enumerate(m["conf_points"]))
+    reassurance = "\n".join(f"        <li>{x}</li>" for x in m["reassurance"])
+    h += f"""
+<main id="contenu" class="accueil-tmee">
+
+<section class="heros-t" aria-labelledby="titre-principal">
+  <div class="conteneur">
+    <div class="heros-texte">
+      <h1 id="titre-principal">{m['h1']}</h1>
+      <p class="chapo">{m['chapo']}</p>
+      <a class="btn btn-principal btn-grand" href="{INSCRIPTION}">{m['bouton']}</a>
+      <ul class="reassurance-t">
+{reassurance}
+      </ul>
+    </div>
+    <figure class="heros-tmee">
+      {tmee(code, 'calme', 220, m['bulle_heros'], 'tmee-heros', 'eager')}
+      <figcaption class="masque-visuel">{m['tmee_nom']}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-blanche" id="probleme" aria-labelledby="titre-probleme">
+  <div class="conteneur">
+    <div class="tete-section">
+      <div>
+        <span class="surtitre">{m['pb_surtitre']}</span>
+        <h2 id="titre-probleme">{m['pb_titre']}</h2>
+      </div>
+      {tmee(code, 'vigilant', 96, m['pb_bulle'])}
+    </div>
+    <div class="cartes-3">
+{cartes_pb}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tableau-de-bord" aria-labelledby="titre-tdb">
+  <div class="conteneur tdb">
+    <div class="tdb-texte">
+      <span class="surtitre">{m['tdb_surtitre']}</span>
+      <h2 id="titre-tdb">{m['tdb_titre']}</h2>
+      <p class="intro">{m['tdb_texte']}</p>
+      <ul class="liste-coches">
+{points_tdb}
+      </ul>
+      {tmee(code, 'joyeux', 96, m['tdb_bulle'], 'tmee-gauche')}
+    </div>
+    <figure class="cadre cadre-grand">{capture_tmee('tableau_de_bord_gratuit', m['tdb_alt'], sizes='(max-width: 960px) 92vw, 700px')}</figure>
+  </div>
+</section>
+
+<section class="section section-blanche" id="comment" aria-labelledby="titre-etapes">
+  <div class="conteneur">
+    <div class="tete-section">
+      <div>
+        <span class="surtitre">{m['etapes_surtitre']}</span>
+        <h2 id="titre-etapes">{m['etapes_titre']}</h2>
+      </div>
+      {tmee(code, 'rassure', 96, m['etapes_bulle'])}
+    </div>
+    <ol class="etapes">
+{etapes}
+    </ol>
+    <p class="centre"><a class="btn btn-principal" href="{INSCRIPTION}">{m['bouton']}</a></p>
+  </div>
+</section>
+
+<section class="section" id="fonctionnalites" aria-labelledby="titre-plus">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{m['plus_surtitre']}</span>
+      <h2 id="titre-plus">{m['plus_titre']}</h2>
+      <p class="intro">{m['plus_intro']}</p>
+    </div>
+    <div class="modules">
+{modules}
+    </div>
+    <article class="assistant" id="assistant-ia">
+      {tmee(code, 'calme', 110)}
+      <div>
+        <h3>{m['assistant_titre']}</h3>
+        <p>{m['assistant_texte']}</p>
+      </div>
+    </article>
+    <p class="legende-captures">{m['captures']}</p>
+  </div>
+</section>
+
+<section class="section section-blanche" id="securite" aria-labelledby="titre-confiance">
+  <div class="conteneur">
+    <div class="tete-section">
+      <div>
+        <span class="surtitre">{m['conf_surtitre']}</span>
+        <h2 id="titre-confiance">{m['conf_titre']}</h2>
+      </div>
+      {tmee(code, 'rassure', 96, m['conf_bulle'])}
+    </div>
+    <div class="cartes-4">
+{confiance}
+    </div>
+    <p class="centre lien-donnees"><a class="lien-fleche" href="{chemin(code, 'donnees')}">{u['donnees_lien']}</a></p>
+  </div>
+</section>
+
+<section class="section" id="tarifs" aria-labelledby="titre-tarifs">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{m['tarifs_surtitre']}</span>
+      <h2 id="titre-tarifs">{m['tarifs_titre']}</h2>
+      <p class="intro">{m['tarifs_intro']}</p>
+    </div>
+{offres_tmee(code)}
+    <p class="mentions-prix">{m['tarifs_mention']}</p>
+  </div>
+</section>
+
+<section class="section section-blanche" id="faq" aria-labelledby="titre-faq">
+  <div class="conteneur">
+    <div class="centre">
+      <span class="surtitre">{u['faq']}</span>
+      <h2 id="titre-faq">{m['faq_titre']}</h2>
+    </div>
+    <div class="faq">
+{faq_html(m['faq'])}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-final">
+  <div class="conteneur">
+    <div class="final-t">
+      {tmee(code, 'joyeux', 110, m['final_bulle'])}
+      <h2 id="titre-final">{m['final_titre']}</h2>
+      <p>{m['final_texte']}</p>
+      <a class="btn btn-principal btn-grand" href="{INSCRIPTION}">{m['bouton']}</a>
+    </div>
+  </div>
+</section>
+</main>
+"""
+    return h + pied(code)
+
+
 # ------------------------------------------------------------------------------------------------ fonction
 def page_fonction(code, f):
     t, u, F, pf = T[code], T[code]["ui"], T[code]["fonctions"][f], T[code]["ui"]["page_fonction"]
@@ -649,7 +891,7 @@ def page_tarifs(code):
 <section class="section" aria-labelledby="titre-formules">
   <div class="conteneur">
     <h2 id="titre-formules" class="masque-visuel">{p['formules']}</h2>
-{offres(code, True)}
+{offres_tmee(code, True) if "tmee" in t else offres(code, True)}
 
     <p class="hors-france">{ico('langue', 18)}<span>{p['hors_france']}</span></p>
     <p class="hors-france">{ico('grille', 18)}<span>{p['autres_places']}</span></p>

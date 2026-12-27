@@ -21,8 +21,9 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      r"certifi|zertifi|ISO ?27001|SOC ?2|HDS", r"100 ?% ?(sécuris|secure|segur|sicher|sicur)",
                      r"inviolable|unhackable|infalible|unknackbar|inattaccabil", r"passerelle sécurisée|secure gateway|pasarela segura|sichere Schnittstelle|collegamento sicuro",
                      r"risque zéro|zero risk|riesgo cero|null Risiko|rischio zero",
-                     # Copilote IA : seul Claude a été testé ; aucune promesse pour ChatGPT ou un autre assistant (v4, 14/12).
-                     r"ChatGPT|OpenAI|\bGPT\b|Gemini|Mistral|Le Chat",
+                     # Copilote IA : Claude (14/12), puis ChatGPT, comme la liste de la page Abonnement de l'appli en
+                     # production (27/12, « Assistant IA (Claude ou ChatGPT) ») ; aucun autre assistant.
+                     r"Gemini|Mistral|Le Chat",
                      # Confidentialité : version 1.7 depuis le 14/12 (les CGV/CGU restent en 1.6).
                      r"confidentialite\"[^\n]{0,200}v1\.6",
                      # Copilote IA, double authentification et application téléphone sont disponibles (14/12) : plus au futur.
@@ -125,6 +126,17 @@ for url, (code, cle, c, brut) in pages.items():
         oblig += [r"Claude", r'<span class="surtitre">[^<]*<span class="badge badge-dispo"']
     if cle in ("accueil", "donnees"): oblig.append(r'<h3>[^<]*<span class="badge badge-dispo">')
     if cle == "pricing": oblig.append(r'<div class="statuts">[^\n]*badge-bientot')
+    if "tmee" in G.T[code]:
+        # Refonte Tmee (27/12) : plus de code LANCEMENT ; l'accueil montre les 3 cartes de l'appli (Gratuit, STARTER, ILLIMITÉ)
+        retirer = {r"LANCEMENT", r"50 premiers|first 50|50 primeros|ersten 50|primi 50",
+                   rf'id="{G.ANCRES["application"]}">\s*<div class="rangee-texte">\s*<div class="rangee-tete">[^\n]*badge-dispo',
+                   r'<span class="surtitre">[^<]*<span class="badge badge-dispo"'}
+        if cle == "accueil":
+            retirer |= {OBLIG_TVA[1], r'<h3>[^<]*<span class="badge badge-dispo">'}
+            oblig += [r"\b0[\s\u00a0]€", r"15 jours", r"lecture seule", r"Toutes les marketplaces européennes"]
+        oblig = [m for m in oblig if m not in retirer]
+        for interdit in (r"LANCEMENT", r"2 mois", r"14 jours"):
+            if re.search(interdit, tout): erreurs.append(f"{url} : expression retirée par la refonte : {interdit}")
     for m in oblig:
         if not re.search(m, tout): erreurs.append(f"{url} : mention obligatoire absente : {m}")
     if code != "fr":
@@ -147,14 +159,15 @@ for url, (code, cle, c, brut) in pages.items():
         if f'href="{G.chemin(l, cle)}" hreflang="{l}"' not in brut: erreurs.append(f"{url} : sélecteur de langue sans {l}")
     # images
     for i in c.imgs:
-        if not i.get("alt"): erreurs.append(f"{url} : image sans texte alternatif {i.get('src')}")
+        decoratif = "/assets/tmee/" in i.get("src", "") and i.get("alt") == ""   # Tmee : son texte est dans la bulle
+        if not i.get("alt") and not decoratif: erreurs.append(f"{url} : image sans texte alternatif {i.get('src')}")
         if "/captures/" in i.get("src", ""):
             if i.get("loading") not in ("lazy", "eager"): erreurs.append(f"{url} : image sans loading {i.get('src')}")
             if not i.get("width") or not i.get("height"): erreurs.append(f"{url} : image sans dimensions {i.get('src')}")
             dossier = i["src"].split("/")[3]
-            if dossier != G.CAPTURES[code]: erreurs.append(f"{url} : capture d'une autre langue {i['src']}")
+            if dossier != G.CAPTURES[code] and not (dossier == "tmee" and G.CAPTURES[code] == "fr"): erreurs.append(f"{url} : capture d'une autre langue {i['src']}")
     differees = sum(i.get("loading") == "lazy" for i in c.imgs)
-    if cle == "accueil" and differees < 10: erreurs.append(f"{url} : trop peu d'images en chargement différé ({differees})")
+    if cle == "accueil" and differees < (8 if "tmee" in G.T[code] else 10): erreurs.append(f"{url} : trop peu d'images en chargement différé ({differees})")
 
 # liens internes et ancres
 externes = set()

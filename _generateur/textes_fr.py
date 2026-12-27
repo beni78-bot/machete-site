@@ -69,7 +69,7 @@ T = dict(
                   "Des analyses par mois, par produit et par pays : comparaison de périodes, focus sur un SKU, marge par pays.",
                   "Le suivi des ventes d’aujourd’hui, d’hier, des 7 derniers jours et du mois en cours : chiffre d’affaires heure par heure, commandes, retours et ventes par pays (avec la connexion directe à Amazon).",
                   "Des actions prioritaires repérées dans vos chiffres, comme une marge faible ou un taux de retour élevé."],
-            gain=["Vous savez quels produits vous font gagner de l’argent, et lesquels vous en coûtent.",
+            gain=["Vous savez quels produits vous rapportent de l’argent, et lesquels vous en coûtent.",
                   "Fini les tableurs reconstruits chaque mois à partir des rapports Amazon.",
                   "Vous comparez vos pays et vos mois en un coup d’œil.",
                   "Vous repérez plus tôt une marge qui se dégrade."],
@@ -431,3 +431,148 @@ AUTRES = ("Je vends aussi sur Cdiscount, Fnac, ManoMano ou une autre place de ma
 T["tarifs"]["autres_places"] = "<b>Vous vendez aussi sur Cdiscount, Fnac, ManoMano ou une autre place de marché&nbsp;?</b> Machete est conçu pour Amazon. Écrivez-nous : " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)
+
+
+# ------------------------------------------------------------------ refonte Tmee (27/12/2026)
+# L'offre gratuite d'abord. Tmee (prononcé « Ti-mi ») guide la page. On parle de voir, comprendre, savoir :
+# jamais de promesse de gains. Cartes de tarifs reprises de la page Abonnement de l'appli (utils/offre.js).
+INSCRIPTION_TXT = "Créer mon compte gratuit"
+T["ui"].update(
+    essai_long=INSCRIPTION_TXT, essayer="Créer mon compte", essai_offre="Essayer 15 jours",
+    reassurance=["Gratuit, sans carte bancaire", "Sans engagement"],
+    lancement="",
+)
+T["ui"]["page_fonction"].update(
+    gain="Ce que ça change pour vous",
+    final_titre="Commencez par votre vrai bénéfice",
+    final_texte="Créez votre compte gratuit : votre Tableau de bord, après tous les frais Amazon, sans carte bancaire. "
+                "Cette fonction est incluse dans Starter et Illimité, avec 15 jours d’essai sans carte bancaire.")
+T["donnees"]["final_titre"] = "Voyez vos vrais chiffres, en toute sécurité"
+T["donnees"]["final_texte"] = "Créez votre compte gratuit : sans carte bancaire, connexion Amazon en lecture seule."
+
+CARTE_GRATUIT = dict(
+    nom="Gratuit", pour="Pour découvrir vos vrais chiffres", prix="0&nbsp;€", duree="Sans limite de durée",
+    pastille="Dernier mois terminé",
+    liste=["Tableau de bord du dernier mois terminé", "Vrai bénéfice et marge, après tous les frais Amazon",
+           "Vos chiffres à améliorer", "Connexion Amazon en lecture seule", "Coûts de revient",
+           "Toutes les marketplaces européennes", "Sans carte bancaire"],
+    plus="+ Smart Planning, Smart Pricing, Analyses, Objectifs… avec Starter ou Illimité",
+    bouton=INSCRIPTION_TXT)
+FONCTIONS_APPLI = [  # liste de la page Abonnement de l'appli, à l'identique
+    "Toutes les marketplaces européennes",
+    "Connexion directe Amazon (ouverture progressive : places limitées pendant la validation de l’application par Amazon)",
+    "Rentabilité réelle et bénéfices nets", "Analyse publicité (rapports Amazon Ads importés)",
+    "Analyse des performances produits", "Simulateur de prix et de rentabilité",
+    "Smart Pricing (recommandations de prix, avec la Connexion Amazon)",
+    "Smart Planning (planning des préparations et envois)", "Gestion des stocks et réapprovisionnements",
+    "Suivi de la TVA européenne (accès bêta, sur demande)", "Simulation de rémunération",
+    "Objectifs financiers personnalisés", "Application mobile (avec la Connexion Amazon)",
+    "Assistant IA (Claude ou ChatGPT), en lecture seule, avec double authentification",
+    "Données hébergées en Europe", "Confidentialité des données commerciales", "Coûts et imports illimités",
+    "Mises à jour des fonctions de votre plan incluses"]
+CARTES_PAYANTES = [
+    dict(nom="STARTER", pour="Pour développer votre activité", prix="14,90&nbsp;€", ttc="soit 17,88&nbsp;€ TTC",
+         pastille="Jusqu’à 20 SKU actifs", liste=FONCTIONS_APPLI),
+    dict(nom="ILLIMITÉ", pour="Pour aller encore plus loin", prix="29,90&nbsp;€", ttc="soit 35,88&nbsp;€ TTC",
+         pastille="SKU actifs illimités", liste=FONCTIONS_APPLI),
+]
+FAQ_TMEE = [
+    ("Le plan Gratuit est-il vraiment gratuit&nbsp;?",
+     "Oui. Pas de carte bancaire, pas de durée limite. Vous voyez le Tableau de bord du dernier mois terminé : votre vrai bénéfice et votre marge, après tous les frais Amazon."),
+    ("Quelles boutiques sont couvertes&nbsp;?",
+     "Toutes vos boutiques Amazon européennes, dans le plan Gratuit comme dans les plans payants."),
+    ("Machete peut-il modifier mes prix ou mes annonces&nbsp;?",
+     "Non. La connexion Amazon est en lecture seule : Machete lit vos ventes, vos frais et vos stocks. Il ne modifie ni vos prix ni vos annonces. Vous pouvez retirer l’autorisation à tout moment."),
+    ("Que se passe-t-il après l’essai de 15 jours&nbsp;?",
+     "Sans abonnement, votre compte revient au plan Gratuit. Vos données sont conservées. L’essai se fait une seule fois par compte, sans carte bancaire."),
+    ("Les prix sont-ils HT&nbsp;?",
+     "Oui, car Machete s’adresse aux professionnels. La TVA dépend de votre pays et de votre statut ; pour une entreprise établie en France, la TVA de 20&nbsp;% s’ajoute. Conditions complètes dans nos <a href=\"https://app.lmm-solutions.com/cgv\">CGV/CGU</a>."),
+    ("Machete remplace-t-il mon expert-comptable&nbsp;?",
+     "Non. Machete vous aide à comprendre vos chiffres. Ses montants fiscaux sont indicatifs et doivent être vérifiés par un professionnel."),
+]
+T["tmee"] = dict(
+    titre="Machete | Combien vous gagnez vraiment sur Amazon ? Gratuit, sans carte bancaire",
+    description="Voyez gratuitement votre vrai bénéfice Amazon, après tous les frais, sur toutes vos boutiques européennes. Sans carte bancaire. Service indépendant, non affilié à Amazon.",
+    og_titre="Combien vous gagnez vraiment sur Amazon ?",
+    h1="Combien vous gagnez vraiment sur Amazon&nbsp;?",
+    chapo="Votre vrai bénéfice, après tous les frais Amazon. Gratuit, sans carte bancaire.",
+    bouton=INSCRIPTION_TXT,
+    reassurance=["Toutes vos boutiques européennes", "Connexion Amazon en lecture seule", "Sans engagement"],
+    bulle_heros="Bonjour, moi c’est Tmee&nbsp;! Je vous fais visiter&nbsp;?",
+    tmee_nom="Tmee, la mascotte de Machete (prononcez « Ti-mi »)",
+    # Le problème
+    pb_surtitre="Le problème",
+    pb_titre="Votre chiffre d’affaires ne dit pas tout",
+    pb_bulle="Ce qui reste vraiment, c’est ça qui compte.",
+    pb_cartes=[("Les frais Amazon cachés", "Commissions, frais d’expédition, de stockage, de retour… Ils s’ajoutent vite, et ils ne se voient pas sur vos ventes."),
+               ("La TVA dans chaque pays", "Chaque boutique européenne a ses règles. Difficile de savoir ce qui vous revient vraiment."),
+               ("Les ruptures de stock", "Un produit en rupture, ce sont des ventes perdues. Souvent, on s’en rend compte trop tard.")],
+    # Le tableau de bord gratuit
+    tdb_surtitre="Gratuit",
+    tdb_titre="Votre Tableau de bord, gratuit",
+    tdb_texte="Chaque mois, Machete vous montre ce que votre dernier mois vous a vraiment rapporté.",
+    tdb_points=["Votre vrai bénéfice et votre marge, après tous les frais Amazon",
+                "Vos chiffres à améliorer, chaque mois",
+                "Toutes vos boutiques européennes, au même endroit"],
+    tdb_bulle="Ici, vous voyez enfin ce qui reste dans votre poche.",
+    tdb_alt="Tableau de bord gratuit de Machete : CA du mois, unités vendues, bénéfice net et marge nette du dernier mois terminé (données fictives)",
+    # Comment ça marche
+    etapes_surtitre="Comment ça marche",
+    etapes_titre="Trois étapes, et c’est prêt",
+    etapes=[("Connectez Amazon", "En lecture seule. Machete ne modifie ni vos prix ni vos annonces."),
+            ("Ajoutez vos coûts de revient", "Ce que vous payez à votre fournisseur. Amazon ne le connaît pas."),
+            ("Voyez votre vrai bénéfice", "Après tous les frais Amazon, sur votre dernier mois terminé.")],
+    etapes_bulle="Pas de fichier à télécharger. Je m’occupe du calcul.",
+    # Pour aller plus loin
+    plus_surtitre="Pour aller plus loin",
+    plus_titre="Quand vous voulez aller plus loin",
+    plus_intro="Avec Starter ou Illimité, toutes les fonctions sont incluses. Essai de 15 jours, sans carte bancaire.",
+    modules=[("smart_planning", "Smart Planning", "Chaque jour, vous savez quoi préparer et quoi envoyer chez Amazon, avant la rupture.",
+              "Smart Planning : tâches du jour, prochain envoi et prochaines ruptures (données fictives)"),
+             ("smart_pricing", "Smart Pricing", "Machete vous propose un prix pour chaque produit. Vous décidez, rien n’est changé sans vous.",
+              "Smart Pricing : produits suivis, prix à optimiser et prix recommandé (données fictives)"),
+             ("analyses", "Analyses", "Vous comprenez pourquoi votre résultat monte ou baisse, mois après mois.",
+              "Analyses : unités vendues, chiffre d’affaires, résultat et marge du mois (données fictives)"),
+             ("objectifs", "Objectifs", "Vous fixez un objectif et vous voyez où vous en êtes, chaque jour du mois.",
+              "Objectifs : bénéfice net, ventes, CA et marge du mois par rapport à l’objectif (données fictives)"),
+             ("fiscalite", "Fiscalité", "Vous savez quelle TVA vous avez collectée, déduite, et ce qu’il reste à reverser.",
+              "Fiscalité et TVA : statut fiscal, régime de TVA et montants indicatifs (données fictives)")],
+    assistant_titre="Tmee, votre assistant du quotidien",
+    assistant_texte="Chaque matin, dans Smart Planning, Tmee vous résume votre journée : ce qu’il faut préparer, ce qu’il faut commander, ce qu’il faut surveiller.",
+    # Confiance
+    conf_surtitre="Confiance",
+    conf_titre="Vos données restent les vôtres",
+    conf_bulle="Je lis vos chiffres. Je ne touche à rien.",
+    conf_points=[("europe", "Hébergées en Europe", "Vos données sont hébergées à Francfort, en Allemagne."),
+                 ("cadenas", "Lecture seule", "Machete lit vos chiffres Amazon. Il ne modifie ni vos prix ni vos annonces."),
+                 ("bouclier", "Double authentification", "En option pour tous les comptes, avec des codes de secours."),
+                 ("acheteur", "Créé par un vendeur Amazon", "Pour les vendeurs Amazon. Nous connaissons votre quotidien, c’est aussi le nôtre.")],
+    # Tarifs
+    tarifs_surtitre="Tarifs",
+    tarifs_titre="Commencez gratuitement",
+    tarifs_intro="Le plan Gratuit couvre toutes vos boutiques européennes. Pour aller plus loin, essayez Starter ou Illimité 15 jours, sans carte bancaire.",
+    gratuit=CARTE_GRATUIT, payantes=CARTES_PAYANTES,
+    ht_mois="HT / mois", par_mois="/ mois", sans_engagement="Sans engagement",
+    essai_bouton="Essayer 15 jours", essai_sous="Sans carte bancaire, une seule fois par compte",
+    voir_tout="Voir tout ce qui est inclus", masquer="Masquer",
+    tarifs_mention="Prix hors taxes. TVA selon le pays et le statut du client ; autoliquidation pour les professionnels européens éligibles. Sans engagement. Conditions complètes dans nos <a href=\"https://app.lmm-solutions.com/cgv\">CGV/CGU</a>.",
+    # FAQ et fin
+    faq_titre="Vos questions",
+    faq=FAQ_TMEE,
+    final_titre="Et vous, combien gagnez-vous vraiment&nbsp;?",
+    final_texte="Créez votre compte en deux minutes. Gratuit, sans carte bancaire.",
+    final_bulle="On regarde ensemble&nbsp;?",
+    captures="Captures de l’application Machete, avec des données fictives.",
+)
+# Page Tarifs : mêmes cartes, plus de code LANCEMENT ni d'essai de 14 jours
+T["tarifs"].update(
+    titre="Tarifs Machete | Gratuit, STARTER 14,90 € HT et ILLIMITÉ 29,90 € HT par mois",
+    description="Plan Gratuit sans carte bancaire : votre vrai bénéfice après tous les frais Amazon, sur toutes vos boutiques européennes. STARTER 14,90 € HT/mois et ILLIMITÉ 29,90 € HT/mois, essai de 15 jours sans carte bancaire.",
+    h1="Commencez gratuitement",
+    intro="Le plan Gratuit couvre toutes vos boutiques européennes. Starter et Illimité donnent accès aux mêmes fonctions : seul le nombre de SKU actifs change.",
+    final_titre="Voyez votre vrai bénéfice, gratuitement",
+    final_texte="Créez votre compte en deux minutes. Sans carte bancaire.",
+)
+T["tarifs"]["faq"] = [q for q in T["tarifs"]["faq"] if "LANCEMENT" not in q[0]]
+T["tarifs"]["faq"][1] = FAQ_TMEE[3]
+T["tarifs"]["faq"].insert(0, FAQ_TMEE[0])
