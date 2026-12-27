@@ -557,7 +557,10 @@ def capture_tmee(code, nom, alt, charge="lazy", sizes="(max-width: 960px) 92vw, 
     base = f"/assets/captures/tmee/{code}/{nom}"
     prio = ' fetchpriority="high"' if charge == "eager" else ""
     # Téléphone : la même page capturée sur iPhone (lisible) ; ordinateur : capture 1280 × 720
-    return (f'<picture><source media="(max-width: 640px)" srcset="{base}-tel-780.webp" width="780" height="1040">'
+    from PIL import Image   # hauteur réelle de la version téléphone (elle varie selon l'écran capturé)
+    with Image.open(SITE / base.lstrip("/") .__add__("-tel-780.webp")) as im:
+        h_tel = im.height
+    return (f'<picture><source media="(max-width: 640px)" srcset="{base}-tel-780.webp" width="780" height="{h_tel}">'
             f'<img class="capture" src="{base}-1280.webp" srcset="{base}-640.webp 640w, {base}-1280.webp 1280w" '
             f'sizes="{sizes}" width="1280" height="720" loading="{charge}" decoding="async"{prio} alt="{alt}"></picture>')
 

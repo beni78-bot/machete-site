@@ -17,14 +17,16 @@ D95 = {"smart_planning": "d95_planning_aujourdhui", "smart_pricing": "d95_pricin
 
 
 def tableau_gratuit_fr():
-    """Capture FR du Tableau de bord gratuit préparée par MACHETE ; à défaut, écran provisoire 3a de l'inscription."""
+    """Capture FR du Tableau de bord gratuit faite par MACHETE le 27/12 (compte fictif « Camille Martin »), choisie
+    par le propriétaire : plan_gratuit_tableau_constats (sans le pied de page, qui montre d'anciennes versions des CGV)."""
     d = C / "tableau_de_bord_gratuit"
-    ordi = sorted(d.glob("*_chromium.png"), key=lambda f: f.stat().st_mtime) if d.is_dir() else []
-    tel = sorted(d.glob("*_webkit-iphone.png"), key=lambda f: f.stat().st_mtime) if d.is_dir() else []
-    if ordi and tel:
-        return ordi[-1], tel[-1]
-    v = BUREAU / "captures_validation_2612"
-    return v / "3a_tableau_de_bord_chromium.png", v / "3a_tableau_de_bord_webkit-iphone.png"
+    return d / "plan_gratuit_tableau_constats_chromium.png", d / "plan_gratuit_tableau_constats_webkit-iphone.png"
+
+
+# Recadrages iPhone particuliers : (haut, hauteur gardée en pixels source). Par défaut : (0, 1560).
+# FR, Tableau de bord gratuit : 40 px retirés en haut (carré blanc parasite de la capture), hauteur entière gardée
+# pour montrer « Vos chiffres à améliorer » ; la capture s'arrête avant le pied de page.
+RECADRAGE_TEL = {("fr", "tableau_de_bord_gratuit"): (40, 1952)}
 
 
 def sources(code):
@@ -71,8 +73,9 @@ def main():
                 tel_im = im.resize((780, round(780 * 9 / 16)), Image.LANCZOS)
             else:
                 t = Image.open(tel).convert("RGB")
-                t = t.resize((780, round(t.height * 780 / t.width)), Image.LANCZOS)
-                tel_im = t.crop((0, 0, 780, min(1040, t.height)))
+                haut, hauteur = RECADRAGE_TEL.get((code, nom), (0, 1560))
+                t = t.crop((0, haut, t.width, min(haut + hauteur, t.height)))
+                tel_im = t.resize((780, round(t.height * 780 / t.width)), Image.LANCZOS)
             tel_im.save(out / f"{nom}-tel-780.webp", "WEBP", quality=78, method=6)
             print(code, nom, Path(ordi).parent.name + "/" + Path(ordi).name, tel_im.size)
 

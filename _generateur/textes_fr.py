@@ -513,7 +513,7 @@ T["tmee"] = dict(
                 "Vos chiffres à améliorer, chaque mois",
                 "Toutes vos boutiques européennes, au même endroit"],
     tdb_bulle="Ici, vous voyez enfin ce qui reste dans votre poche.",
-    tdb_alt="Tableau de bord gratuit de Machete : CA du mois, unités vendues, bénéfice net et marge nette du dernier mois terminé (données fictives)",
+    tdb_alt="Tableau de bord gratuit de Machete : CA du mois, unités vendues, bénéfice net, marge nette et vos chiffres à améliorer (données fictives)",
     # Comment ça marche
     etapes_surtitre="Comment ça marche",
     etapes_titre="Trois étapes, et c’est prêt",
