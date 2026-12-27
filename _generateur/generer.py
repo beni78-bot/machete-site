@@ -531,23 +531,24 @@ def page_accueil(code):
 
 
 # ------------------------------------------------------------------------------------------------ refonte Tmee
-# Accueil « offre gratuite » guidé par Tmee (27/12/2026), validé le 27/12 : l'original HD (pose Calme, réduit sans
-# retouche par _generateur/tmee/hd.py) pour Tmee en grand ; les poses Joyeux, Vigilant et Rassuré de la planche
-# (_generateur/tmee/decouper.py) dans les petites bulles. Critique n'est pas utilisé.
-POSES = {"joyeux": (159, 160), "vigilant": (159, 160), "rassure": (160, 161), "calme": (159, 161)}
+# Accueil « offre gratuite » guidé par Tmee (27/12/2026). Images de Tmee validées le 27/12, reprises telles quelles
+# de Desktop/tmee_poses/validees (les mêmes que dans l'appli, fond retiré, rien de redessiné) : l'original HD
+# (pose Calme, 128/256/512 px) pour Tmee en grand ; les poses Joyeux, Vigilant et Rassuré de la planche (128 px,
+# jamais agrandies) dans les petites bulles. Critique n'est pas utilisé.
+POSES = ("calme", "joyeux", "vigilant", "rassure")
 
 
 def tmee(code, taille=120, bulle=None, classe="", charge="lazy", pose=None):
-    """Tmee à `taille` px CSS. Sans pose : original HD, fichier 240 px (≤ 120 px CSS en 2×) ou 520 px (accueil).
-    Avec une pose de la planche (environ 160 px de large) : affichée à 96 px au plus, pour rester nette."""
+    """Tmee à `taille` px CSS. Sans pose : original HD, fichier 256 px (≤ 128 px CSS en 2×) ou 512 px (accueil).
+    Avec une pose de la planche (fichier 128 px) : affichée à 96 px au plus."""
     if pose:
-        l, h = POSES[pose]
-        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}.webp" width="{taille}" '
-               f'height="{round(taille * h / l)}" alt="" loading="{charge}" decoding="async">')
+        assert pose in POSES, pose
+        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}-128.webp" width="{taille}" '
+               f'height="{taille}" alt="" loading="{charge}" decoding="async">')
     else:
-        fichier = 240 if taille <= 120 else 520
-        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{fichier}.webp" '
-               f'srcset="/assets/tmee/tmee-240.webp 240w, /assets/tmee/tmee-520.webp 520w" sizes="{taille}px" '
+        fichier = 256 if taille <= 128 else 512
+        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-hd-{fichier}.webp" '
+               f'srcset="/assets/tmee/tmee-hd-256.webp 256w, /assets/tmee/tmee-hd-512.webp 512w" sizes="{taille}px" '
                f'width="{taille}" height="{taille}" alt="" loading="{charge}" decoding="async">')
     b = f'<p class="tmee-bulle">{bulle}</p>' if bulle else ""
     return f'<div class="tmee {classe}">{b}{img}</div>'
