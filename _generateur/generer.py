@@ -531,19 +531,19 @@ def page_accueil(code):
 
 
 # ------------------------------------------------------------------------------------------------ refonte Tmee
-# Accueil « offre gratuite » guidé par Tmee (27/12/2026). Images de Tmee validées le 27/12, reprises telles quelles
-# de Desktop/tmee_poses/validees (les mêmes que dans l'appli, fond retiré, rien de redessiné) : l'original HD
-# (pose Calme, 128/256/512 px) pour Tmee en grand ; les poses Joyeux, Vigilant et Rassuré de la planche (128 px,
-# jamais agrandies) dans les petites bulles. Critique n'est pas utilisé.
-POSES = ("calme", "joyeux", "vigilant", "rassure")
+# Accueil « offre gratuite » guidé par Tmee (27/12/2026). Images de Tmee reprises telles quelles de Desktop/tmee_poses
+# (version du 27/12 à 22 h 10, poses nommées d'après le guide des couleurs, fond transparent, rien de redessiné) :
+# l'original HD (pose Calme, 256/512 px) pour Tmee en grand ; Joyeux, Attention et Rassuré (fichiers 256 px, nets
+# en 2× jusqu'à 128 px CSS) dans les petites bulles. Critique n'est pas utilisé.
+POSES = ("joyeux", "attention", "rassure")
 
 
 def tmee(code, taille=120, bulle=None, classe="", charge="lazy", pose=None):
     """Tmee à `taille` px CSS. Sans pose : original HD, fichier 256 px (≤ 128 px CSS en 2×) ou 512 px (accueil).
-    Avec une pose de la planche (fichier 128 px) : affichée à 96 px au plus."""
+    Avec une pose (fichier 256 px) : 128 px CSS au plus."""
     if pose:
-        assert pose in POSES, pose
-        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}-128.webp" width="{taille}" '
+        assert pose in POSES and taille <= 128, pose
+        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}-256.webp" width="{taille}" '
                f'height="{taille}" alt="" loading="{charge}" decoding="async">')
     else:
         fichier = 256 if taille <= 128 else 512
@@ -664,7 +664,7 @@ def page_accueil_tmee(code):
         <span class="surtitre">{m['pb_surtitre']}</span>
         <h2 id="titre-probleme">{m['pb_titre']}</h2>
       </div>
-      {tmee(code, 96, m['pb_bulle'], pose='vigilant')}
+      {tmee(code, 96, m['pb_bulle'], pose='attention')}
     </div>
     <div class="cartes-3">
 {cartes_pb}
