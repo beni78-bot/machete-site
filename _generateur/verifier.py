@@ -131,7 +131,7 @@ for url, (code, cle, c, brut) in pages.items():
                    r'<span class="surtitre">[^<]*<span class="badge badge-dispo"'}
         if cle == "accueil":
             retirer |= {OBLIG_TVA[1], r'<h3>[^<]*<span class="badge badge-dispo">'}
-            oblig += [r"\b0[\s\u00a0]€", r"\b15\b", re.escape(G.T[code]["tmee"]["gratuit"]["liste"][5])]
+            oblig += [r"\b0[\s\u00a0]€|€0\b", r"\b15\b", re.escape(G.T[code]["tmee"]["gratuit"]["liste"][5])]
         oblig = [m for m in oblig if m not in retirer]
         if re.search(r"14 jours|14 days|14-day|14 días|14 Tage|14 giorni", tout):
             erreurs.append(f"{url} : essai de 14 jours (l'essai dure 15 jours depuis la refonte)")
@@ -165,8 +165,11 @@ for url, (code, cle, c, brut) in pages.items():
         if "/captures/" in i.get("src", ""):
             if i.get("loading") not in ("lazy", "eager"): erreurs.append(f"{url} : image sans loading {i.get('src')}")
             if not i.get("width") or not i.get("height"): erreurs.append(f"{url} : image sans dimensions {i.get('src')}")
-            dossier = i["src"].split("/")[3]
-            if dossier != G.CAPTURES[code] and not (dossier == "tmee" and G.CAPTURES[code] == "fr"): erreurs.append(f"{url} : capture d'une autre langue {i['src']}")
+            parties = i["src"].split("/")
+            dossier = parties[3]
+            if dossier == "tmee":   # refonte Tmee : une capture par langue, assets/captures/tmee/<code>/
+                if parties[4] != code: erreurs.append(f"{url} : capture d'une autre langue {i['src']}")
+            elif dossier != G.CAPTURES[code]: erreurs.append(f"{url} : capture d'une autre langue {i['src']}")
     differees = sum(i.get("loading") == "lazy" for i in c.imgs)
     if cle == "accueil" and differees < (8 if "tmee" in G.T[code] else 10): erreurs.append(f"{url} : trop peu d'images en chargement différé ({differees})")
 

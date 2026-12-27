@@ -531,21 +531,30 @@ def page_accueil(code):
 
 
 # ------------------------------------------------------------------------------------------------ refonte Tmee
-# Accueil « offre gratuite » guidé par Tmee (27/12/2026). Poses découpées de la planche de référence
-# (_generateur/tmee/decouper.py) : calme (original officiel), joyeux, rassure, vigilant. Aucune pose inventée.
-TMEE = {"calme": (159, 161), "joyeux": (159, 160), "rassure": (160, 161), "vigilant": (159, 160), "critique": (223, 229)}
+# Accueil « offre gratuite » guidé par Tmee (27/12/2026), validé le 27/12 : l'original HD (pose Calme, réduit sans
+# retouche par _generateur/tmee/hd.py) pour Tmee en grand ; les poses Joyeux, Vigilant et Rassuré de la planche
+# (_generateur/tmee/decouper.py) dans les petites bulles. Critique n'est pas utilisé.
+POSES = {"joyeux": (159, 160), "vigilant": (159, 160), "rassure": (160, 161), "calme": (159, 161)}
 
 
-def tmee(code, pose, taille=120, bulle=None, classe="", charge="lazy"):
-    l, h = TMEE[pose]
-    img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}.webp" width="{taille}" '
-           f'height="{round(taille * h / l)}" alt="" loading="{charge}" decoding="async">')
+def tmee(code, taille=120, bulle=None, classe="", charge="lazy", pose=None):
+    """Tmee à `taille` px CSS. Sans pose : original HD, fichier 240 px (≤ 120 px CSS en 2×) ou 520 px (accueil).
+    Avec une pose de la planche (environ 160 px de large) : affichée à 96 px au plus, pour rester nette."""
+    if pose:
+        l, h = POSES[pose]
+        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{pose}.webp" width="{taille}" '
+               f'height="{round(taille * h / l)}" alt="" loading="{charge}" decoding="async">')
+    else:
+        fichier = 240 if taille <= 120 else 520
+        img = (f'<img class="tmee-img" src="/assets/tmee/tmee-{fichier}.webp" '
+               f'srcset="/assets/tmee/tmee-240.webp 240w, /assets/tmee/tmee-520.webp 520w" sizes="{taille}px" '
+               f'width="{taille}" height="{taille}" alt="" loading="{charge}" decoding="async">')
     b = f'<p class="tmee-bulle">{bulle}</p>' if bulle else ""
     return f'<div class="tmee {classe}">{b}{img}</div>'
 
 
-def capture_tmee(nom, alt, charge="lazy", sizes="(max-width: 960px) 92vw, 880px"):
-    base = f"/assets/captures/tmee/{nom}"
+def capture_tmee(code, nom, alt, charge="lazy", sizes="(max-width: 960px) 92vw, 880px"):
+    base = f"/assets/captures/tmee/{code}/{nom}"
     prio = ' fetchpriority="high"' if charge == "eager" else ""
     # Téléphone : la même page capturée sur iPhone (lisible) ; ordinateur : capture 1280 × 720
     return (f'<picture><source media="(max-width: 640px)" srcset="{base}-tel-780.webp" width="780" height="1040">'
@@ -615,7 +624,7 @@ def page_accueil_tmee(code):
           <h3>{nom}</h3>
           <p>{phrase}</p>
         </div>
-        <figure class="cadre">{capture_tmee(cle, alt)}</figure>
+        <figure class="cadre">{capture_tmee(code, cle, alt)}</figure>
       </article>""" for n, (cle, nom, phrase, alt) in enumerate(m["modules"]))
     confiance = "\n".join(f"""      <article class="carte-t"{' id="histoire"' if n == len(m["conf_points"]) - 1 else ''}>
         <span class="ico">{ico(i)}</span>
@@ -635,9 +644,10 @@ def page_accueil_tmee(code):
       <ul class="reassurance-t">
 {reassurance}
       </ul>
+      {note_langue(code, sombre=False)}
     </div>
     <figure class="heros-tmee">
-      {tmee(code, 'calme', 220, m['bulle_heros'], 'tmee-heros', 'eager')}
+      {tmee(code, 260, m['bulle_heros'], 'tmee-heros', 'eager')}
       <figcaption class="masque-visuel">{m['tmee_nom']}</figcaption>
     </figure>
   </div>
@@ -650,7 +660,7 @@ def page_accueil_tmee(code):
         <span class="surtitre">{m['pb_surtitre']}</span>
         <h2 id="titre-probleme">{m['pb_titre']}</h2>
       </div>
-      {tmee(code, 'vigilant', 96, m['pb_bulle'])}
+      {tmee(code, 96, m['pb_bulle'], pose='vigilant')}
     </div>
     <div class="cartes-3">
 {cartes_pb}
@@ -667,9 +677,9 @@ def page_accueil_tmee(code):
       <ul class="liste-coches">
 {points_tdb}
       </ul>
-      {tmee(code, 'joyeux', 96, m['tdb_bulle'], 'tmee-gauche')}
+      {tmee(code, 96, m['tdb_bulle'], 'tmee-gauche', pose='joyeux')}
     </div>
-    <figure class="cadre cadre-grand">{capture_tmee('tableau_de_bord_gratuit', m['tdb_alt'], sizes='(max-width: 960px) 92vw, 700px')}</figure>
+    <figure class="cadre cadre-grand">{capture_tmee(code, 'tableau_de_bord_gratuit', m['tdb_alt'], sizes='(max-width: 960px) 92vw, 700px')}</figure>
   </div>
 </section>
 
@@ -680,7 +690,7 @@ def page_accueil_tmee(code):
         <span class="surtitre">{m['etapes_surtitre']}</span>
         <h2 id="titre-etapes">{m['etapes_titre']}</h2>
       </div>
-      {tmee(code, 'rassure', 96, m['etapes_bulle'])}
+      {tmee(code, 96, m['etapes_bulle'], pose='rassure')}
     </div>
     <ol class="etapes">
 {etapes}
@@ -700,7 +710,7 @@ def page_accueil_tmee(code):
 {modules}
     </div>
     <article class="assistant" id="assistant-ia">
-      {tmee(code, 'calme', 110)}
+      {tmee(code, 120)}
       <div>
         <h3>{m['assistant_titre']}</h3>
         <p>{m['assistant_texte']}</p>
@@ -717,7 +727,7 @@ def page_accueil_tmee(code):
         <span class="surtitre">{m['conf_surtitre']}</span>
         <h2 id="titre-confiance">{m['conf_titre']}</h2>
       </div>
-      {tmee(code, 'rassure', 96, m['conf_bulle'])}
+      {tmee(code, 96, m['conf_bulle'], pose='rassure')}
     </div>
     <div class="cartes-4">
 {confiance}
@@ -753,7 +763,7 @@ def page_accueil_tmee(code):
 <section class="section" aria-labelledby="titre-final">
   <div class="conteneur">
     <div class="final-t">
-      {tmee(code, 'joyeux', 110, m['final_bulle'])}
+      {tmee(code, 96, m['final_bulle'], pose='joyeux')}
       <h2 id="titre-final">{m['final_titre']}</h2>
       <p>{m['final_texte']}</p>
       <a class="btn btn-principal btn-grand" href="{INSCRIPTION}">{m['bouton']}</a>

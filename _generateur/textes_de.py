@@ -431,3 +431,118 @@ AUTRES = ("Ich verkaufe auch auf Kaufland, Otto, eBay oder einem anderen Marktpl
 T["tarifs"]["autres_places"] = "<b>Sie verkaufen auch auf Kaufland, Otto, eBay oder einem anderen Marktplatz?</b> Machete ist für Amazon konzipiert. Schreiben Sie uns: " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)
+
+
+# ------------------------------------------------------------------ refonte Tmee (27/12/2026), deutsche Übersetzung (Sie)
+# Preiskarten: Übersetzung der Seite „Abonnement“ der App (frontend/src/i18n/de.js, Produktion).
+INSCRIPTION_TXT = "Mein kostenloses Konto erstellen"
+T["ui"].update(essai_long=INSCRIPTION_TXT, essayer="Mein Konto erstellen", essai_offre="15 Tage testen",
+               reassurance=["Kostenlos, ohne Kreditkarte", "Ohne Vertragsbindung"], lancement="")
+T["ui"]["page_fonction"].update(
+    gain="Was sich für Sie ändert", final_titre="Beginnen Sie mit Ihrem echten Gewinn",
+    final_texte="Erstellen Sie Ihr kostenloses Konto: Ihr Dashboard, nach allen Amazon-Gebühren, ohne Kreditkarte. "
+                "Diese Funktion ist in Starter und Unbegrenzt enthalten, mit 15 Tagen Test ohne Kreditkarte.")
+T["donnees"]["final_titre"] = "Sehen Sie Ihre echten Zahlen, sicher"
+T["donnees"]["final_texte"] = "Erstellen Sie Ihr kostenloses Konto: ohne Kreditkarte, Amazon-Verbindung mit reinem Lesezugriff."
+FONCTIONS_APPLI = [
+    "Alle europäischen Marktplätze",
+    "Direkte Amazon-Verbindung (schrittweise Freischaltung: begrenzte Plätze, während Amazon die Anwendung prüft)",
+    "Tatsächliche Rentabilität und Nettogewinne", "Werbeanalyse (importierte Amazon Ads-Berichte)",
+    "Analyse der Produkt-Performance", "Preis- und Rentabilitätssimulator",
+    "Smart Pricing (Preisempfehlungen, mit der Amazon-Verbindung)",
+    "Smart Planning (Planung von Vorbereitungen und Sendungen)", "Bestandsverwaltung und Nachschub",
+    "Verfolgung der europäischen USt. (Beta-Zugang, auf Anfrage)", "Vergütungssimulation",
+    "Individuelle Finanzziele", "Mobile App (mit der Amazon-Verbindung)",
+    "KI-Assistent (Claude oder ChatGPT), nur Lesezugriff, mit Zwei-Faktor-Authentifizierung",
+    "Daten in Europa gehostet", "Vertraulichkeit der Geschäftsdaten", "Unbegrenzt Kosten und Importe",
+    "Updates der Funktionen Ihres Plans inklusive"]
+FAQ_TMEE = [
+    ("Ist der Plan „Kostenlos“ wirklich kostenlos?",
+     "Ja. Keine Kreditkarte, keine zeitliche Begrenzung. Sie sehen das Dashboard des letzten abgeschlossenen Monats: Ihren echten Gewinn und Ihre Marge, nach allen Amazon-Gebühren."),
+    ("Welche Shops sind abgedeckt?", "Alle Ihre europäischen Amazon-Shops, im kostenlosen Plan wie in den kostenpflichtigen Plänen."),
+    ("Kann Machete meine Preise oder Angebote ändern?",
+     "Nein. Die Amazon-Verbindung hat nur Lesezugriff: Machete liest Ihre Verkäufe, Gebühren und Bestände. Es ändert weder Ihre Preise noch Ihre Angebote. Sie können die Berechtigung jederzeit widerrufen."),
+    ("Was passiert nach den 15 Testtagen?",
+     "Ohne Abonnement kehrt Ihr Konto zum kostenlosen Plan zurück. Ihre Daten bleiben erhalten. Der Test ist einmal pro Konto möglich, ohne Kreditkarte."),
+    ("Sind die Preise Nettopreise?",
+     "Ja, denn Machete richtet sich an Unternehmen. Die Umsatzsteuer hängt von Ihrem Land und Ihrem Status ab; für ein in Frankreich ansässiges Unternehmen kommen 20&nbsp;% MwSt. hinzu. Vollständige Bedingungen in unseren <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">AGB</a> (auf Französisch)."),
+    ("Ersetzt Machete meinen Steuerberater?",
+     "Nein. Machete hilft Ihnen, Ihre Zahlen zu verstehen. Die steuerlichen Beträge sind Richtwerte und müssen von einer Fachperson geprüft werden."),
+]
+T["tmee"] = dict(
+    titre="Machete | Wie viel verdienen Sie wirklich auf Amazon? Kostenlos, ohne Kreditkarte",
+    description="Sehen Sie kostenlos Ihren echten Amazon-Gewinn, nach allen Gebühren, in all Ihren europäischen Shops. Ohne Kreditkarte. Unabhängiger Dienst, nicht mit Amazon verbunden.",
+    og_titre="Wie viel verdienen Sie wirklich auf Amazon?",
+    h1="Wie viel verdienen Sie wirklich auf Amazon?",
+    chapo="Ihr echter Gewinn, nach allen Amazon-Gebühren. Kostenlos, ohne Kreditkarte.",
+    bouton=INSCRIPTION_TXT,
+    reassurance=["Alle Ihre europäischen Shops", "Amazon-Verbindung nur mit Lesezugriff", "Ohne Vertragsbindung"],
+    bulle_heros="Hallo, ich bin Tmee! Darf ich Sie herumführen?",
+    tmee_nom="Tmee, das Maskottchen von Machete (ausgesprochen „Ti-mi“)",
+    pb_surtitre="Das Problem", pb_titre="Ihr Umsatz sagt nicht alles",
+    pb_bulle="Was wirklich übrig bleibt, zählt.",
+    pb_cartes=[("Versteckte Amazon-Gebühren", "Provisionen, Versand-, Lager- und Rücksendegebühren… Sie summieren sich schnell und sind in Ihren Verkäufen nicht zu sehen."),
+               ("Die Umsatzsteuer in jedem Land", "Jeder europäische Shop hat eigene Regeln. Schwer zu wissen, was Ihnen wirklich bleibt."),
+               ("Lagerengpässe", "Ein ausverkauftes Produkt bedeutet verlorene Verkäufe. Oft merkt man es zu spät.")],
+    tdb_surtitre="Kostenlos", tdb_titre="Ihr Dashboard, kostenlos",
+    tdb_texte="Jeden Monat zeigt Ihnen Machete, was Ihnen Ihr letzter Monat wirklich eingebracht hat.",
+    tdb_points=["Ihr echter Gewinn und Ihre Marge, nach allen Amazon-Gebühren", "Ihre zu verbessernden Zahlen, jeden Monat",
+                "Alle Ihre europäischen Shops an einem Ort"],
+    tdb_bulle="Hier sehen Sie endlich, was Ihnen bleibt.",
+    tdb_alt="Kostenloses Dashboard von Machete: Umsatz, verkaufte Einheiten, Nettogewinn und Nettomarge des Monats sowie Ihre zu verbessernden Zahlen (fiktive Daten)",
+    etapes_surtitre="So funktioniert es", etapes_titre="Drei Schritte, und es ist bereit",
+    etapes=[("Amazon verbinden", "Nur mit Lesezugriff. Machete ändert weder Ihre Preise noch Ihre Angebote."),
+            ("Selbstkosten eintragen", "Was Sie Ihrem Lieferanten zahlen. Amazon kennt diesen Betrag nicht."),
+            ("Echten Gewinn sehen", "Nach allen Amazon-Gebühren, für Ihren letzten abgeschlossenen Monat.")],
+    etapes_bulle="Keine Datei herunterladen. Das Rechnen übernehme ich.",
+    plus_surtitre="Noch mehr", plus_titre="Wenn Sie weitergehen möchten",
+    plus_intro="Mit Starter oder Unbegrenzt sind alle Funktionen enthalten. 15 Tage testen, ohne Kreditkarte.",
+    modules=[("smart_planning", "Smart Planning", "Jeden Tag wissen Sie, was Sie vorbereiten und an Amazon senden müssen, bevor der Bestand ausgeht.",
+              "Smart Planning, Wochenansicht: geplante Aufgaben, geschätzte Zeit, Vorbereitungen und Sendungen pro Tag (fiktive Daten)"),
+             ("smart_pricing", "Smart Pricing", "Machete schlägt Ihnen für jedes Produkt einen Preis vor. Sie entscheiden; ohne Sie ändert sich nichts.",
+              "Smart Pricing: beobachtete Produkte, zu optimierende Preise und empfohlener Preis (fiktive Daten)"),
+             ("analyses", "Analysen", "Sie verstehen, warum Ihr Ergebnis steigt oder sinkt, Monat für Monat.",
+              "Analysen: verkaufte Einheiten, Umsatz, Ergebnis und Marge des Monats (fiktive Daten)"),
+             ("objectifs", "Ziele", "Sie setzen sich ein Ziel und sehen jeden Tag des Monats, wo Sie stehen.",
+              "Ziele: Nettogewinn, Verkäufe und Marge des Monats im Vergleich zum Ziel (fiktive Daten)"),
+             ("fiscalite", "Steuern und USt.", "Sie wissen, welche Umsatzsteuer Sie eingenommen und gezahlt haben und was noch abzuführen ist.",
+              "Steuern und USt.: Steuerstatus, Umsatzsteuerregelung und Richtbeträge (fiktive Daten)")],
+    assistant_titre="Tmee, Ihr Assistent im Alltag",
+    assistant_texte="Jeden Morgen fasst Tmee in Smart Planning Ihren Tag zusammen: was vorzubereiten, was zu bestellen und was im Blick zu behalten ist.",
+    conf_surtitre="Vertrauen", conf_titre="Ihre Daten bleiben Ihre Daten", conf_bulle="Ich lese Ihre Zahlen. Ich ändere nichts.",
+    conf_points=[("europe", "In Europa gehostet", "Ihre Daten werden in Frankfurt (Deutschland) gehostet."),
+                 ("cadenas", "Nur Lesezugriff", "Machete liest Ihre Amazon-Zahlen. Es ändert weder Ihre Preise noch Ihre Angebote."),
+                 ("bouclier", "Zwei-Faktor-Authentifizierung", "Optional für alle Konten, mit Backup-Codes."),
+                 ("acheteur", "Von einem Amazon-Verkäufer entwickelt", "Für Amazon-Verkäufer. Wir kennen Ihren Alltag, denn es ist auch unserer.")],
+    tarifs_surtitre="Preise", tarifs_titre="Kostenlos starten",
+    tarifs_intro="Der kostenlose Plan deckt alle Ihre europäischen Shops ab. Wenn Sie weitergehen möchten, testen Sie Starter oder Unbegrenzt 15 Tage lang, ohne Kreditkarte.",
+    gratuit=dict(nom="Kostenlos", pour="Um Ihre echten Zahlen zu entdecken", prix="0&nbsp;€", duree="Ohne zeitliche Begrenzung",
+                 pastille="Letzter abgeschlossener Monat",
+                 liste=["Dashboard des letzten abgeschlossenen Monats", "Echter Gewinn und Marge, nach allen Amazon-Gebühren",
+                        "Ihre zu verbessernden Zahlen", "Amazon-Verbindung mit reinem Lesezugriff", "Selbstkosten",
+                        "Alle europäischen Marktplätze", "Ohne Kreditkarte"],
+                 plus="+ Smart Planning, Smart Pricing, Analysen, Ziele… mit Starter oder Unbegrenzt", bouton=INSCRIPTION_TXT),
+    payantes=[dict(nom="STARTER", pour="Um Ihr Geschäft auszubauen", prix="14,90&nbsp;€", ttc="also 17,88&nbsp;€ inkl. MwSt.",
+                   pastille="Bis zu 20 aktive SKUs", liste=FONCTIONS_APPLI),
+              dict(nom="ILLIMITÉ <span class=\"trad\">(unbegrenzt)</span>", pour="Um noch weiter zu gehen", prix="29,90&nbsp;€", ttc="also 35,88&nbsp;€ inkl. MwSt.",
+                   pastille="Unbegrenzt viele aktive SKUs", liste=FONCTIONS_APPLI)],
+    ht_mois="netto / Monat", par_mois="/ Monat", sans_engagement="Ohne Verpflichtung",
+    essai_bouton="15 Tage testen", essai_sous="Ohne Kreditkarte, einmal pro Konto",
+    voir_tout="Alles anzeigen, was enthalten ist", masquer="Ausblenden",
+    tarifs_mention="Nettopreise. Umsatzsteuer je nach Land und Status des Kunden; Reverse-Charge für berechtigte europäische Unternehmen. Ohne Vertragsbindung. Vollständige Bedingungen in unseren <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">AGB</a> (auf Französisch).",
+    faq_titre="Ihre Fragen", faq=FAQ_TMEE,
+    final_titre="Und Sie: Wie viel verdienen Sie wirklich?",
+    final_texte="Erstellen Sie Ihr Konto in zwei Minuten. Kostenlos, ohne Kreditkarte.",
+    final_bulle="Schauen wir gemeinsam?",
+    captures="Screenshots der Machete-App, mit fiktiven Daten.",
+)
+T["tarifs"].update(
+    titre="Machete Preise | Kostenlos, STARTER 14,90 € und ILLIMITÉ 29,90 € netto pro Monat",
+    description="Kostenloser Plan ohne Kreditkarte: Ihr echter Gewinn nach allen Amazon-Gebühren, in all Ihren europäischen Shops. STARTER 14,90 € und ILLIMITÉ 29,90 € netto/Monat, 15 Tage Test ohne Kreditkarte.",
+    h1="Kostenlos starten",
+    intro="Der kostenlose Plan deckt alle Ihre europäischen Shops ab. Starter und Unbegrenzt bieten dieselben Funktionen: Nur die Zahl der aktiven SKUs unterscheidet sich.",
+    final_titre="Sehen Sie Ihren echten Gewinn, kostenlos",
+    final_texte="Erstellen Sie Ihr Konto in zwei Minuten. Ohne Kreditkarte.",
+)
+T["tarifs"]["faq"][1] = FAQ_TMEE[3]
+T["tarifs"]["faq"].insert(0, FAQ_TMEE[0])

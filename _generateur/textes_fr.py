@@ -526,7 +526,7 @@ T["tmee"] = dict(
     plus_titre="Quand vous voulez aller plus loin",
     plus_intro="Avec Starter ou Illimité, toutes les fonctions sont incluses. Essai de 15 jours, sans carte bancaire.",
     modules=[("smart_planning", "Smart Planning", "Chaque jour, vous savez quoi préparer et quoi envoyer chez Amazon, avant la rupture.",
-              "Smart Planning : tâches du jour, prochain envoi et prochaines ruptures (données fictives)"),
+              "Smart Planning, vue de la semaine : tâches prévues, temps estimé, préparations et envois de chaque jour (données fictives)"),
              ("smart_pricing", "Smart Pricing", "Machete vous propose un prix pour chaque produit. Vous décidez, rien n’est changé sans vous.",
               "Smart Pricing : produits suivis, prix à optimiser et prix recommandé (données fictives)"),
              ("analyses", "Analyses", "Vous comprenez pourquoi votre résultat monte ou baisse, mois après mois.",

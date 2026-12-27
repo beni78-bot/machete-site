@@ -430,3 +430,118 @@ AUTRES = ("I also sell on eBay, Cdiscount, Kaufland or another marketplace: does
 T["tarifs"]["autres_places"] = "<b>Also selling on eBay, Cdiscount, Kaufland or another marketplace?</b> Machete is designed for Amazon. Write to us: " + CONTACT
 T["tarifs"]["faq"].insert(5, AUTRES)
 T["accueil"]["faq"].insert(7, AUTRES)
+
+
+# ------------------------------------------------------------------ refonte Tmee (27/12/2026), traduction anglaise
+# Cartes de tarifs : traduction de la page Abonnement de l'appli (frontend/src/i18n/en.js, production).
+INSCRIPTION_TXT = "Create my free account"
+T["ui"].update(essai_long=INSCRIPTION_TXT, essayer="Create my account", essai_offre="Try for 15 days",
+               reassurance=["Free, no credit card required", "No commitment"], lancement="")
+T["ui"]["page_fonction"].update(
+    gain="What it changes for you", final_titre="Start with your real profit",
+    final_texte="Create your free account: your Dashboard, after all Amazon fees, with no credit card. "
+                "This feature is included in Starter and Unlimited, with a 15-day trial and no credit card.")
+T["donnees"]["final_titre"] = "See your real figures, safely"
+T["donnees"]["final_texte"] = "Create your free account: no credit card, read-only Amazon connection."
+FONCTIONS_APPLI = [
+    "All European marketplaces",
+    "Direct Amazon connection (gradual opening: limited places while Amazon reviews the application)",
+    "Real profitability and net profit", "Advertising analysis (imported Amazon Ads reports)",
+    "Product performance analysis", "Price and profitability simulator",
+    "Smart Pricing (price recommendations, with the Amazon connection)",
+    "Smart Planning (preparation and shipment planning)", "Stock and replenishment management",
+    "European VAT tracking (beta access, on request)", "Pay simulation", "Personalised financial goals",
+    "Mobile app (with the Amazon connection)",
+    "AI assistant (Claude or ChatGPT), read-only, with two-factor authentication",
+    "Data hosted in Europe", "Confidentiality of business data", "Unlimited costs and imports",
+    "Updates to your plan's features included"]
+FAQ_TMEE = [
+    ("Is the Free plan really free?",
+     "Yes. No credit card, no time limit. You see the Dashboard for the last completed month: your real profit and margin, after all Amazon fees."),
+    ("Which stores are covered?", "All your European Amazon stores, on the Free plan as on the paid plans."),
+    ("Can Machete change my prices or listings?",
+     "No. The Amazon connection is read-only: Machete reads your sales, fees and stock. It changes neither your prices nor your listings. You can withdraw the authorisation at any time."),
+    ("What happens after the 15-day trial?",
+     "Without a subscription, your account goes back to the Free plan. Your data is kept. The trial can be used once per account, with no credit card."),
+    ("Are prices excluding VAT?",
+     "Yes, because Machete is for businesses. VAT depends on your country and status; for a business established in France, 20% VAT is added. Full terms in our <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">Terms</a> (in French)."),
+    ("Does Machete replace my accountant?",
+     "No. Machete helps you understand your figures. Its tax amounts are indicative and must be checked by a professional."),
+]
+T["tmee"] = dict(
+    titre="Machete | How much do you really make on Amazon? Free, no credit card required",
+    description="See your real Amazon profit for free, after all fees, across all your European stores. No credit card required. Independent service, not affiliated with Amazon.",
+    og_titre="How much do you really make on Amazon?",
+    h1="How much do you really make on Amazon?",
+    chapo="Your real profit, after all Amazon fees. Free, no credit card required.",
+    bouton=INSCRIPTION_TXT,
+    reassurance=["All your European stores", "Read-only Amazon connection", "No commitment"],
+    bulle_heros="Hi, I’m Tmee! Shall I show you around?",
+    tmee_nom="Tmee, the Machete mascot (say “Tee-mee”)",
+    pb_surtitre="The problem", pb_titre="Your revenue doesn’t tell the whole story",
+    pb_bulle="What you really keep is what counts.",
+    pb_cartes=[("Hidden Amazon fees", "Commissions, fulfilment, storage and return fees… They add up fast, and you don’t see them in your sales."),
+               ("VAT in every country", "Each European store has its own rules. It’s hard to know what is really yours."),
+               ("Stock-outs", "A product out of stock means lost sales. Often, you notice too late.")],
+    tdb_surtitre="Free", tdb_titre="Your Dashboard, free",
+    tdb_texte="Every month, Machete shows you what your last month really earned you.",
+    tdb_points=["Your real profit and margin, after all Amazon fees", "Your figures to improve, every month",
+                "All your European stores, in one place"],
+    tdb_bulle="Here, you finally see what stays in your pocket.",
+    tdb_alt="Machete free Dashboard: revenue, units sold, net profit and net margin for the month, and your figures to improve (fictional data)",
+    etapes_surtitre="How it works", etapes_titre="Three steps, and you’re set",
+    etapes=[("Connect Amazon", "Read-only. Machete changes neither your prices nor your listings."),
+            ("Add your cost prices", "What you pay your supplier. Amazon doesn’t know it."),
+            ("See your real profit", "After all Amazon fees, for your last completed month.")],
+    etapes_bulle="No file to download. I do the maths.",
+    plus_surtitre="Go further", plus_titre="When you want to go further",
+    plus_intro="With Starter or Unlimited, every feature is included. 15-day trial, no credit card required.",
+    modules=[("smart_planning", "Smart Planning", "Every day, you know what to prepare and what to send to Amazon, before you run out.",
+              "Smart Planning: today’s alert, tasks, next shipment and days of stock (fictional data)"),
+             ("smart_pricing", "Smart Pricing", "Machete suggests a price for each product. You decide; nothing changes without you.",
+              "Smart Pricing: current price, calculated minimum price and decision for each product (fictional data)"),
+             ("analyses", "Analytics", "You understand why your result goes up or down, month after month.",
+              "Analytics: revenue, margin, sales diversification and top 5 by margin (fictional data)"),
+             ("objectifs", "Goals", "You set a goal and see where you stand, every day of the month.",
+              "Goals: financial goal for the month and how it is changing (fictional data)"),
+             ("fiscalite", "Tax and VAT", "You know which VAT you have collected and what is due, country by country.",
+              "VAT and Europe (beta): summary for one country and upcoming deadlines (fictional data)")],
+    assistant_titre="Tmee, your everyday assistant",
+    assistant_texte="Every morning, in Smart Planning, Tmee sums up your day: what to prepare, what to order, what to keep an eye on.",
+    conf_surtitre="Trust", conf_titre="Your data stays yours", conf_bulle="I read your figures. I don’t touch anything.",
+    conf_points=[("europe", "Hosted in Europe", "Your data is hosted in Frankfurt, Germany."),
+                 ("cadenas", "Read-only", "Machete reads your Amazon figures. It changes neither your prices nor your listings."),
+                 ("bouclier", "Two-factor authentication", "Optional for every account, with backup codes."),
+                 ("acheteur", "Built by an Amazon seller", "For Amazon sellers. We know your daily life, because it’s ours too.")],
+    tarifs_surtitre="Pricing", tarifs_titre="Start for free",
+    tarifs_intro="The Free plan covers all your European stores. To go further, try Starter or Unlimited for 15 days, no credit card required.",
+    gratuit=dict(nom="Free", pour="To discover your real figures", prix="€0", duree="No time limit",
+                 pastille="Last completed month",
+                 liste=["Dashboard for the last completed month", "Real profit and margin, after all Amazon fees",
+                        "Your figures to improve", "Read-only Amazon connection", "Cost prices",
+                        "All European marketplaces", "No credit card"],
+                 plus="+ Smart Planning, Smart Pricing, Analytics, Goals… with Starter or Unlimited", bouton=INSCRIPTION_TXT),
+    payantes=[dict(nom="STARTER", pour="To grow your business", prix="€14.90", ttc="i.e. €17.88 incl. VAT",
+                   pastille="Up to 20 active SKUs", liste=FONCTIONS_APPLI),
+              dict(nom="ILLIMITÉ <span class=\"trad\">(Unlimited)</span>", pour="To go even further", prix="€29.90", ttc="i.e. €35.88 incl. VAT",
+                   pastille="Unlimited active SKUs", liste=FONCTIONS_APPLI)],
+    ht_mois="excl. VAT / month", par_mois="/ month", sans_engagement="No commitment",
+    essai_bouton="Try for 15 days", essai_sous="No credit card, once per account",
+    voir_tout="See everything included", masquer="Hide",
+    tarifs_mention="Prices excluding VAT. VAT according to the customer’s country and status; reverse charge for eligible European businesses. No commitment. Full terms in our <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">Terms</a> (in French).",
+    faq_titre="Your questions", faq=FAQ_TMEE,
+    final_titre="And you, how much do you really make?",
+    final_texte="Create your account in two minutes. Free, no credit card required.",
+    final_bulle="Shall we look together?",
+    captures="Screenshots of the Machete app, with fictional data.",
+)
+T["tarifs"].update(
+    titre="Machete pricing | Free, STARTER €14.90 and ILLIMITÉ €29.90 excl. VAT per month",
+    description="Free plan, no credit card: your real profit after all Amazon fees, across all your European stores. STARTER €14.90 and ILLIMITÉ €29.90 excl. VAT/month, 15-day trial with no credit card.",
+    h1="Start for free",
+    intro="The Free plan covers all your European stores. Starter and Unlimited give access to the same features: only the number of active SKUs differs.",
+    final_titre="See your real profit, for free",
+    final_texte="Create your account in two minutes. No credit card required.",
+)
+T["tarifs"]["faq"][1] = FAQ_TMEE[3]
+T["tarifs"]["faq"].insert(0, FAQ_TMEE[0])

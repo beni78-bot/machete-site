@@ -19,6 +19,8 @@ POSES = {
     "rassure":  (620, 1235, 810, 1425),
 }
 
+# Poses validées le 27/12/2026 : calme, joyeux, vigilant, rassure. Critique reste inutilisé : pas de fichier sur le site.
+NON_PUBLIEES = {"critique"}
 # Zones de texte de la planche qui débordent dans une boîte (mot « Critique »)
 EFFACER = {POSES["critique"]: [(135, 1170, 180, 1200)]}
 
@@ -69,6 +71,8 @@ def main():
     SORTIE.mkdir(parents=True, exist_ok=True)
     planche = Image.open(ICI / "planche_reference.png")
     for nom, boite in POSES.items():
+        if nom in NON_PUBLIEES:
+            continue
         img = decouper(planche, boite)
         f = SORTIE / f"tmee-{nom}.webp"
         img.save(f, "WEBP", quality=90, method=6, alpha_quality=100)
