@@ -16,8 +16,8 @@ T = dict(
         connexion_amazon="Conexión con Amazon", places_limitees="Plazas limitadas",
         reassurance=["14 días de prueba gratuita, sin tarjeta bancaria", "Sin compromiso de permanencia"],
         lancement="",   # code LANCEMENT retiré le 27/12/2026 (ne fonctionne plus dans l’appli)
-        note_langue="La aplicación Machete está disponible por ahora en francés. Las versiones en inglés y en español llegarán pronto.",
-        legende_captures="Capturas de la versión en español de la aplicación Machete (próximamente), con datos ficticios.",
+        note_langue="La aplicación Machete está disponible en francés, inglés, español e italiano. El alemán llegará pronto.",
+        legende_captures="Capturas de la versión en español de la aplicación Machete, con datos ficticios.",
         alt_tel=", en el móvil", alt_fictif=" (datos ficticios)",
         badges=dict(bientot="Próximamente", dispo="Disponible"),
         page_fonction=dict(
@@ -311,7 +311,7 @@ T = dict(
         tarifs_mention="Precios sin IVA. IVA aplicable según el país de establecimiento y la situación fiscal del cliente; inversión del sujeto pasivo para los profesionales europeos que cumplan los requisitos. <a href=\"/es/precios/\">Ver el detalle de los planes y las preguntas sobre facturación</a>",
         faq_titre="Lo que debe saber antes de empezar",
         faq=[("¿Qué es Machete?", "Machete es una aplicación web para vendedores de Amazon. Calcula su beneficio real por producto y por país, le propone una planificación de preparaciones y reposiciones, le hace recomendaciones de precio y sigue sus umbrales de IVA. La publica LMM SOLUTIONS, una empresa con sede en Francia."),
-             ("¿La aplicación está disponible en español?", "Todavía no. La aplicación Machete está disponible por ahora en francés; las versiones en inglés y en español llegarán pronto. Las capturas de este sitio muestran la próxima versión en español."),
+             ("¿La aplicación está disponible en español?", "Sí. La aplicación Machete está disponible en francés, inglés, español e italiano. El alemán llegará pronto. Las capturas de este sitio muestran la versión en español."),
              ("¿Son reales las capturas de este sitio?", "Sí: son capturas de la aplicación, hechas con datos ficticios (productos, ventas e importes inventados para el ejemplo)."),
              ("¿Cómo funciona la prueba gratuita?", "Cada cuenta nueva tiene 14 días de prueba gratuita, sin tarjeta bancaria y sin compromiso de permanencia. Si no paga al final de la prueba, el acceso se suspende; sus datos se conservan. Las condiciones completas están en nuestras <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">condiciones de venta y de uso</a> (en francés)."),
              ("¿Machete cambia mis precios en Amazon?", "No. Smart Pricing le hace recomendaciones de precio. No se cambia nada en su cuenta de Amazon: la decisión siempre es suya."),

@@ -1002,8 +1002,23 @@ def ecrire(chemin_url, contenu):
     f.write_text(contenu, encoding="utf-8", newline="\n")
 
 
+# Anciennes adresses publiées, redirigées vers la nouvelle (GitHub Pages n'a pas de redirection serveur).
+# 28/12 : le site italien passe au « Lei » ; /it/i-tuoi-dati/ devient /it/i-suoi-dati/.
+REDIRECTIONS = {"/it/i-tuoi-dati/": "/it/i-suoi-dati/"}
+
+
+def page_redirection(cible):
+    u = DOMAINE + cible
+    return (f'<!DOCTYPE html>\n<html lang="it"><head><meta charset="utf-8"><title>Machete</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{u}">'
+            f'<meta http-equiv="refresh" content="0; url={cible}"></head>'
+            f'<body><p><a href="{cible}">{u}</a></p></body></html>\n')
+
+
 def main():
     urls = []
+    for ancienne, cible in REDIRECTIONS.items():
+        ecrire(ancienne, page_redirection(cible))
     for code in LANGUES:
         ecrire(chemin(code, "accueil"), page_accueil(code))
         ecrire(chemin(code, "tarifs"), page_tarifs(code))

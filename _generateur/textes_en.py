@@ -16,8 +16,8 @@ T = dict(
         connexion_amazon="Amazon connection", places_limitees="Limited places",
         reassurance=["14-day free trial, no credit card required", "No commitment"],
         lancement="",   # code LANCEMENT retiré le 27/12/2026 (ne fonctionne plus dans l’appli)
-        note_langue="The Machete app is currently available in French. English and Spanish versions are coming soon.",
-        legende_captures="Screenshots of the English version of the Machete app (coming soon), with fictional data.",
+        note_langue="The Machete app is available in French, English, Spanish and Italian. German is coming soon.",
+        legende_captures="Screenshots of the English version of the Machete app, with fictional data.",
         alt_tel=", on a phone", alt_fictif=" (fictional data)",
         badges=dict(bientot="Coming soon", dispo="Available"),
         page_fonction=dict(
@@ -311,7 +311,7 @@ T = dict(
         tarifs_mention="Prices exclude VAT. VAT applies according to the customer’s country of establishment and tax status; reverse charge for eligible EU businesses. <a href=\"/en/pricing/\">See plan details and billing FAQ</a>",
         faq_titre="What to know before you start",
         faq=[("What is Machete?", "Machete is a web application for Amazon sellers. It calculates your real profit per product and per country, suggests a plan for preparation and restocking, makes price recommendations and tracks your VAT thresholds. It is published by LMM SOLUTIONS, a company based in France."),
-             ("Is the app available in English?", "Not yet. The Machete app is currently available in French; English and Spanish versions are coming soon. The screenshots on this site show the upcoming English version."),
+             ("Is the app available in English?", "Yes. The Machete app is available in French, English, Spanish and Italian. German is coming soon. The screenshots on this site show the English version."),
              ("Are the screenshots on this site real?", "Yes: they are screenshots of the app, taken with fictional data (products, sales and amounts made up for the example)."),
              ("How does the free trial work?", "Every new account gets a 14-day free trial, with no credit card required and no commitment. Without payment at the end of the trial, access is suspended; your data is kept. Full terms are in our <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">terms of sale and use</a> (in French)."),
              ("Does Machete change my prices on Amazon?", "No. Smart Pricing makes price recommendations. Nothing is changed on your Amazon account: the decision is always yours."),

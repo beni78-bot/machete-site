@@ -9,7 +9,7 @@ Abonnement de l'appli (`frontend/src/i18n/<langue>.js`, production) : une correc
 - L'accroche traduit « gagner » (make, gana, verdienen, guadagna). Ici c'est une question, pas une promesse : à confirmer.
 - « ILLIMITÉ » reste en français, suivi de sa traduction entre parenthèses, comme sur le site actuel. Dans l'appli, la ligne « + Smart Planning… » dit « Unlimited », « Ilimitado », « Unbegrenzt », « Illimitato ».
 - La prononciation de Tmee (« Tee-mee » en anglais, « Ti-mi » ailleurs).
-- La note « l'appli est disponible en français, les versions anglaise et espagnole arrivent bientôt » reste sur toutes les pages hors FR, car le vérificateur l'exige. Elle semble dépassée : l'appli existe en DE, EN, ES et IT. À confirmer avant publication.
+- Mention de langue (28/12, sur les 5 langues) : « l'appli est disponible en français, anglais, espagnol et italien ; l'allemand arrive bientôt ». La FAQ « L'appli existe-t-elle dans ma langue ? » et la légende des captures ont été alignées (plus de « bientôt » pour EN, ES, IT). En DE et IT, les pages de fonctions montrent encore les captures anglaises : c'est dit dans la FAQ.
 - Les bulles de Tmee : ton chaleureux et familier, mais toujours au vouvoiement.
 
 ## Anglais (britannique, comme l'appli : « Personalised »)
@@ -33,8 +33,10 @@ Abonnement de l'appli (`frontend/src/i18n/<langue>.js`, production) : une correc
 - « Darf ich Sie herumführen? », « Das Rechnen übernehme ich. » (corrigé : « Ich übernehme die Rechnung » pouvait se comprendre « je paie l'addition »).
 - Le nom du plan entre guillemets : « Plan „Kostenlos“ ».
 
-## Italien (Lei, comme l'appli)
-- Incohérence : le site actuel tutoie (« I tuoi dati, protetti »), alors que la refonte et l'appli vouvoient (Lei). À harmoniser.
+## Italien (Lei sur tout le site depuis le 28/12)
+- Tout le site italien est passé au « Lei », avec la majuscule de politesse (Suo, Le, La). À relire en entier : pages de fonctions, tarifs, « I Suoi dati, protetti ».
+- Boutons, sans aucun tutoiement : « Crei il Suo account gratuito », « Provi Machete », « Provi 15 giorni », « Scopra i prezzi », « Veda tutto ciò che è incluso », « Accesso » (connexion), « Chiudere », « Passare al contenuto ». L'appli, elle, garde l'impératif familier sur ses boutons (« Accedi », « Vedi i piani », « Prova la demo ») : à harmoniser côté appli si vous voulez la même règle.
+- L'adresse /it/i-tuoi-dati/ devient /it/i-suoi-dati/ ; l'ancienne adresse redirige vers la nouvelle.
 - L'appli écrit « Per scoprire i suoi numeri reali » (minuscule) ; la refonte écrit « Suoi ».
 - « costi d'acquisto », « rotture di stock », « inserzioni », « commercialista ».
 - « IVA incassata / detratta / da versare ».

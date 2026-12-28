@@ -55,8 +55,12 @@ OBLIG_TVA = [r"autoliquidation|reverse charge|inversión del sujeto pasivo|Rever
              r"établi en France|established in France|establecido en Francia|in Frankreich ansässigen|stabilito in Francia"]
 OBLIG_TARIFS = [r"mailto:contact@lmm-solutions\.com",
                 r"hors de France|outside France|fuera de Francia|außerhalb Frankreichs|fuori dalla Francia"]
-OBLIG_ETRANGER = {"en": r"currently available in French", "es": r"disponible por ahora en francés",
-                  "de": r"derzeit auf Französisch verfügbar", "it": r"attualmente disponibile in francese"}
+# Mention de langue de l'appli (28/12) : FR, EN, ES, IT disponibles, l'allemand arrive bientôt ; sur les 5 langues.
+OBLIG_ETRANGER = {"fr": r"disponible en français, anglais, espagnol et italien",
+                  "en": r"available in French, English, Spanish and Italian",
+                  "es": r"disponible en francés, inglés, español e italiano",
+                  "de": r"auf Französisch, Englisch, Spanisch und Italienisch verfügbar",
+                  "it": r"disponibile in francese, inglese, spagnolo e italiano"}
 EN_FRANCAIS = {"en": "(in French", "es": "(en francés", "de": "(auf Französisch", "it": "(in francese"}
 
 class Collecte(HTMLParser):
@@ -105,7 +109,7 @@ for url, (code, cle, c, brut) in pages.items():
     oblig += OBLIG_DONNEES if cle in ("accueil", "donnees") else []
     oblig += OBLIG_TVA if cle in ("accueil", "tarifs") else []
     oblig += [re.escape('href="' + G.chemin(code, "connexion") + '"'), re.escape('href="' + G.chemin(code, "donnees") + '"')]
-    if code != "fr": oblig.append(OBLIG_ETRANGER[code])
+    oblig.append(OBLIG_ETRANGER[code])
     # Fiche Amazon (20/12) : mention de non-affiliation, exacte, dans le pied de page de chaque page.
     MENTION_AMAZON = {"fr": "Machete est un service indépendant, non affilié à Amazon.",
                       "en": "Machete is an independent service, not affiliated with Amazon.",

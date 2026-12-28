@@ -17,7 +17,7 @@ T = dict(
         connexion_amazon="Connexion Amazon", places_limitees="Places limitées",
         reassurance=["14 jours d’essai gratuit, sans carte bancaire", "Sans engagement"],
         lancement="",   # code LANCEMENT retiré le 27/12/2026 (ne fonctionne plus dans l’appli)
-        note_langue=None,
+        note_langue="L’appli Machete est disponible en français, anglais, espagnol et italien. L’allemand arrive bientôt.",
         legende_captures="Captures de l’application Machete, avec des données fictives.",
         alt_tel=", sur téléphone", alt_fictif=" (données fictives)",
         badges=dict(bientot="Bientôt", dispo="Disponible"),
