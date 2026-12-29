@@ -30,7 +30,7 @@ T = dict(
         pied=dict(
             slogan="Il copilota dei venditori Amazon, pubblicato da LMM SOLUTIONS.", produit="Prodotto", ia="Assistente IA",
             legal="Note legali (in francese)", langues="Lingue",
-            cgv="Condizioni di vendita e d’uso <span class=\"petit\">(in francese, v1.6)</span>",
+            cgv="Condizioni di vendita e d’uso <span class=\"petit\">(in francese, v1.7)</span>",
             confid="Informativa sulla privacy <span class=\"petit\">(in francese, v1.7)</span>",
             mentions="Note legali <span class=\"petit\">(in francese)</span>",
             copyright="© 2026 LMM SOLUTIONS. Machete è un servizio indipendente, non affiliato ad Amazon.",
@@ -353,7 +353,7 @@ T = dict(
         connexion_badge="Apertura graduale",
         connexion_texte="Connessione diretta ad Amazon: da richiedere dalla schermata di benvenuto dell’app, posti limitati. È necessaria per le vendite di oggi, Smart Pricing, l’app mobile e il Copilota IA. IVA ed Europa: beta, su richiesta.",
         bientot=["Programma di segnalazione", "Scheda Oggi dell’app mobile", "Pilota automatico di Smart Pricing"],
-        mentions="Prezzi IVA esclusa. IVA applicabile in base al paese di stabilimento e alla posizione fiscale del cliente; inversione contabile (reverse charge) per i professionisti europei che ne hanno diritto. Abbonamento mensile senza vincoli. Gli abbonamenti ad assistenti IA esterni non sono inclusi. Condizioni complete nelle nostre <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">condizioni di vendita e d’uso</a> (in francese, versione 1.6).",
+        mentions="Prezzi IVA esclusa. IVA applicabile in base al paese di stabilimento e alla posizione fiscale del cliente; inversione contabile (reverse charge) per i professionisti europei che ne hanno diritto. Abbonamento mensile senza vincoli. Gli abbonamenti ad assistenti IA esterni non sono inclusi. Condizioni complete nelle nostre <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">condizioni di vendita e d’uso</a> (in francese, versione 1.7).",
         faq_surtitre="Fatturazione", faq_titre="Domande sui prezzi",
         faq=[("Che differenza c’è tra STARTER e ILLIMITÉ?", "I due piani danno accesso esattamente alle stesse funzionalità. Cambia solo il numero di SKU attivi: fino a 20 con STARTER, illimitati con ILLIMITÉ. I prodotti inattivi o in bozza non contano per questo limite."),
              ("Come funziona la prova gratuita?", "Ogni nuovo account ha 14 giorni di prova gratuita, senza carta di credito e senza vincoli. Senza pagamento alla fine della prova, l’accesso viene sospeso; i Suoi dati vengono conservati."),

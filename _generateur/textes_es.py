@@ -29,7 +29,7 @@ T = dict(
         pied=dict(
             slogan="El copiloto de los vendedores de Amazon, publicado por LMM SOLUTIONS.", produit="Producto", ia="Asistente de IA",
             legal="Legal (en francés)", langues="Idiomas",
-            cgv="Condiciones de venta y de uso <span class=\"petit\">(en francés, v1.6)</span>",
+            cgv="Condiciones de venta y de uso <span class=\"petit\">(en francés, v1.7)</span>",
             confid="Política de privacidad <span class=\"petit\">(en francés, v1.7)</span>",
             mentions="Aviso legal <span class=\"petit\">(en francés)</span>",
             copyright="© 2026 LMM SOLUTIONS. Machete es un servicio independiente, no afiliado a Amazon.",
@@ -352,7 +352,7 @@ T = dict(
         connexion_badge="Apertura progresiva",
         connexion_texte="Conexión directa con Amazon: se solicita desde la pantalla de bienvenida de la aplicación, plazas limitadas. Es necesaria para el seguimiento de las ventas del día, Smart Pricing, la aplicación móvil y el Copiloto de IA. IVA y Europa: beta, bajo petición.",
         bientot=["Programa de recomendación", "Pestaña Hoy de la aplicación móvil", "Piloto automático de Smart Pricing"],
-        mentions="Precios sin IVA. IVA aplicable según el país de establecimiento y la situación fiscal del cliente; inversión del sujeto pasivo para los profesionales europeos que cumplan los requisitos. Suscripción mensual sin compromiso de permanencia. Las suscripciones a asistentes de IA externos no están incluidas. Condiciones completas en nuestras <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">condiciones de venta y de uso</a> (en francés, versión 1.6).",
+        mentions="Precios sin IVA. IVA aplicable según el país de establecimiento y la situación fiscal del cliente; inversión del sujeto pasivo para los profesionales europeos que cumplan los requisitos. Suscripción mensual sin compromiso de permanencia. Las suscripciones a asistentes de IA externos no están incluidas. Condiciones completas en nuestras <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">condiciones de venta y de uso</a> (en francés, versión 1.7).",
         faq_surtitre="Facturación", faq_titre="Preguntas sobre los precios",
         faq=[("¿Qué diferencia hay entre STARTER e ILLIMITÉ?", "Los dos planes dan acceso exactamente a las mismas funciones. Solo cambia el número de SKU activos: hasta 20 con STARTER, ilimitados con ILLIMITÉ. Los productos inactivos o en borrador no cuentan para este límite."),
              ("¿Cómo funciona la prueba gratuita?", "Cada cuenta nueva tiene 14 días de prueba gratuita, sin tarjeta bancaria y sin compromiso de permanencia. Si no paga al final de la prueba, el acceso se suspende; sus datos se conservan."),

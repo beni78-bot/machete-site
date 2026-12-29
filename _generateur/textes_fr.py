@@ -30,7 +30,7 @@ T = dict(
         pied=dict(
             slogan="Le copilote des vendeurs Amazon, édité par LMM SOLUTIONS.", produit="Produit", ia="Assistant IA",
             legal="Légal", langues="Langues",
-            cgv="CGV / CGU <span class=\"petit\">(v1.6)</span>", confid="Confidentialité <span class=\"petit\">(v1.7)</span>",
+            cgv="CGV / CGU <span class=\"petit\">(v1.7)</span>", confid="Confidentialité <span class=\"petit\">(v1.7)</span>",
             mentions="Mentions légales",
             copyright="© 2026 LMM SOLUTIONS. Machete est un service indépendant, non affilié à Amazon.",
             avert="Les estimations fournies par Machete sont indicatives et ne constituent pas un conseil comptable, fiscal ou juridique."),
@@ -351,7 +351,7 @@ T = dict(
         connexion_badge="Ouverture progressive",
         connexion_texte="Connexion directe à Amazon : à demander depuis l’accueil de l’application, places limitées. Elle est nécessaire pour le suivi des ventes du jour, Smart Pricing, l’application téléphone et le Copilote IA. TVA et Europe : bêta, sur demande.",
         bientot=["Parrainage", "Onglet Aujourd’hui de l’application téléphone", "Pilote automatique de Smart Pricing"],
-        mentions="Prix hors taxes. TVA applicable selon le pays d’établissement et le statut fiscal du client ; autoliquidation pour les professionnels européens éligibles. Abonnement mensuel sans engagement. Les abonnements à des assistants IA externes ne sont pas inclus. Conditions complètes dans nos <a href=\"https://app.lmm-solutions.com/cgv\">CGV/CGU</a> (version 1.6).",
+        mentions="Prix hors taxes. TVA applicable selon le pays d’établissement et le statut fiscal du client ; autoliquidation pour les professionnels européens éligibles. Abonnement mensuel sans engagement. Les abonnements à des assistants IA externes ne sont pas inclus. Conditions complètes dans nos <a href=\"https://app.lmm-solutions.com/cgv\">CGV/CGU</a> (version 1.7).",
         faq_surtitre="Facturation", faq_titre="Questions sur les tarifs",
         faq=[("Quelle est la différence entre STARTER et ILLIMITÉ&nbsp;?", "Les deux formules donnent accès exactement aux mêmes fonctionnalités. Seul le nombre de SKU actifs diffère : jusqu’à 20 avec STARTER, illimité avec ILLIMITÉ. Les produits inactifs ou en brouillon ne comptent pas dans cette limite."),
              ("Comment fonctionne l’essai gratuit&nbsp;?", "Chaque nouveau compte bénéficie de 14 jours d’essai gratuit, sans carte bancaire et sans engagement. Sans paiement à la fin de l’essai, l’accès est suspendu ; vos données sont conservées."),

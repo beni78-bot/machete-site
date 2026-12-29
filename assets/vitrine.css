@@ -209,6 +209,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .pied a{color:#CBD5E1;text-decoration:none}
 .pied a:hover{color:#fff;text-decoration:underline}
 .pied .logo-pied{height:28px;width:auto;margin-bottom:12px}
+.pied .note-langue-pied{margin:32px 0 0;font-size:13px;color:#94A3B8}
+.pied .note-langue-pied + .bas{margin-top:14px}
 .pied .bas{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:#94A3B8}
 
 /* Emplacements dont le texte attend une validation : jamais affichés. */
@@ -255,7 +257,6 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .langue a{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--gris);text-decoration:none;padding:5px 9px;border-radius:7px;line-height:1}
 .langue a:hover{color:var(--texte);background:#F1F5F9}
 .langue a[aria-current=true]{background:var(--nuit);color:#fff}
-.note-langue{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#BFDBFE;background:rgba(37,99,235,.14);border:1px solid rgba(96,165,250,.35);padding:7px 12px;border-radius:10px;margin-top:18px}
 @media (max-width:860px){
   .langue{margin-left:auto}
   .bouton-menu{margin-left:8px}
@@ -331,7 +332,6 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .hors-france svg{flex-shrink:0;color:var(--bleu)}
 
 /* Mention de langue : version claire et pied de page à 5 colonnes */
-.final .note-langue{margin-top:22px}
 .pied .colonnes-5{grid-template-columns:1.3fr 1.1fr .9fr .9fr .8fr}
 
 @media (max-width:960px){
@@ -443,8 +443,6 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .offre-gratuite{border:2px solid var(--emeraude);box-shadow:0 20px 40px -24px rgba(5,150,105,.5)}
 .offre-t h3{margin:0;font-size:20px;letter-spacing:.02em}
 .offre-t h3 .trad{font-weight:500;letter-spacing:0;font-size:15px;color:var(--gris)}
-.note-langue-claire{color:#1E3A8A;background:#EFF6FF;border-color:#BFDBFE}
-.heros-t .note-langue{margin-top:18px}
 .offre-t .pour{margin:4px 0 14px;color:var(--gris);font-size:15px}
 .offre-t .prix{display:flex;align-items:baseline;gap:8px}
 .offre-t .prix b{font-size:40px;letter-spacing:-.02em}

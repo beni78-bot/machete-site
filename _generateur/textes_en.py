@@ -29,7 +29,7 @@ T = dict(
         pied=dict(
             slogan="The co-pilot for Amazon sellers, published by LMM SOLUTIONS.", produit="Product", ia="AI assistant",
             legal="Legal (in French)", langues="Languages",
-            cgv="Terms of sale and use <span class=\"petit\">(in French, v1.6)</span>",
+            cgv="Terms of sale and use <span class=\"petit\">(in French, v1.7)</span>",
             confid="Privacy policy <span class=\"petit\">(in French, v1.7)</span>",
             mentions="Legal notice <span class=\"petit\">(in French)</span>",
             copyright="© 2026 LMM SOLUTIONS. Machete is an independent service, not affiliated with Amazon.",
@@ -352,7 +352,7 @@ T = dict(
         connexion_badge="Gradual opening",
         connexion_texte="Direct connection to Amazon: request it from the app’s welcome screen, limited places. It is required for today’s sales tracking, Smart Pricing, the mobile app and the AI co-pilot. VAT and Europe: beta, on request.",
         bientot=["Referral programme", "Today tab of the mobile app", "Smart Pricing autopilot"],
-        mentions="Prices exclude VAT. VAT applies according to the customer’s country of establishment and tax status; reverse charge for eligible EU businesses. Monthly subscription with no commitment. Subscriptions to external AI assistants are not included. Full terms in our <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">terms of sale and use</a> (in French, version 1.6).",
+        mentions="Prices exclude VAT. VAT applies according to the customer’s country of establishment and tax status; reverse charge for eligible EU businesses. Monthly subscription with no commitment. Subscriptions to external AI assistants are not included. Full terms in our <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">terms of sale and use</a> (in French, version 1.7).",
         faq_surtitre="Billing", faq_titre="Questions about pricing",
         faq=[("What is the difference between STARTER and ILLIMITÉ?", "Both plans give access to exactly the same features. Only the number of active SKUs differs: up to 20 with STARTER, unlimited with ILLIMITÉ. Inactive or draft products do not count towards this limit."),
              ("How does the free trial work?", "Every new account gets a 14-day free trial, with no credit card required and no commitment. Without payment at the end of the trial, access is suspended; your data is kept."),

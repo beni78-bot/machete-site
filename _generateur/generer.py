@@ -99,6 +99,9 @@ def image(code, nom, appareil, classe="", charge="lazy", sizes=None):
     t = T[code]
     dossier = CAPTURES[code]
     (petite, grande), (l, h) = DIMS[appareil]
+    from PIL import Image   # hauteur réelle (29/12 : la capture Publicité est recadrée au-dessus des textes internes)
+    with Image.open(SITE / f"assets/captures/{dossier}/{nom}_{appareil}-{grande}.webp") as im:
+        l, h = im.size
     alt = t["alt"][nom] + (t["ui"]["alt_tel"] if appareil == "telephone" else "") + t["ui"]["alt_fictif"]
     base = f"/assets/captures/{dossier}/{nom}_{appareil}"
     sizes = sizes or ("(max-width: 960px) 92vw, 720px" if appareil == "ordinateur" else "(max-width: 640px) 46vw, 240px")
@@ -244,6 +247,7 @@ def pied(code):
         </ul>
       </nav>
     </div>
+    {note_langue(code)}
     <div class="bas">
       <span>{p['copyright']}</span>
       <span>{p['avert']}</span>
@@ -257,11 +261,10 @@ def pied(code):
 """
 
 
-def note_langue(code, sombre=True):
+def note_langue(code):
+    # 29/12 : une seule fois par page, en petit, dans le pied de page (plus en haut des pages ni sous le bloc final).
     n = T[code]["ui"].get("note_langue")
-    if not n:
-        return ""
-    return f'<p class="note-langue{"" if sombre else " note-langue-claire"}">{ico("langue", 16)}<span>{n}</span></p>'
+    return f'<p class="note-langue-pied">{n}</p>' if n else ""
 
 
 def legende_captures(code):
@@ -291,7 +294,6 @@ def final(code, titre, texte, secondaire=None):
         <a class="btn btn-principal" href="{INSCRIPTION}">{u['essai_long']}</a>
         <a class="btn btn-secondaire" href="{sec[0]}">{sec[1]}</a>
       </div>
-      {note_langue(code)}
     </div>
   </div>
 </section>
@@ -392,7 +394,6 @@ def page_accueil(code):
         <li>{u['reassurance'][1]}</li>
       </ul>
       {lancement(code)}
-      {note_langue(code)}
     </div>
     <figure class="heros-visuel">
       <div class="duo duo-heros">{image(code, 'tableau_de_bord', 'ordinateur', 'ecran-ordi', 'eager', '(max-width: 960px) 92vw, 620px')}{image(code, 'tableau_de_bord', 'telephone', 'ecran-tel', 'eager', '(max-width: 640px) 30vw, 150px')}</div>
@@ -648,7 +649,6 @@ def page_accueil_tmee(code):
       <ul class="reassurance-t">
 {reassurance}
       </ul>
-      {note_langue(code, sombre=False)}
     </div>
     <figure class="heros-tmee">
       {tmee(code, 260, m['bulle_heros'], 'tmee-heros', 'eager')}
@@ -829,7 +829,6 @@ def page_fonction(code, f):
       <a class="btn btn-principal" href="{INSCRIPTION}">{u['essai_long']}</a>
       <a class="btn btn-secondaire" href="{chemin(code, 'tarifs')}">{u['voir_tarifs']}</a>
     </div>
-    {note_langue(code)}
   </div>
 </section>
 
@@ -898,7 +897,6 @@ def page_tarifs(code):
     <h1 id="titre-principal">{p['h1']}</h1>
     <p>{p['intro']}</p>
     {lancement(code)}
-    {note_langue(code)}
   </div>
 </section>
 
@@ -967,7 +965,6 @@ def page_donnees(code):
     <span class="pastille"><i></i>{d['pastille']}</span>
     <h1 id="titre-principal">{d['h1']}</h1>
     <p>{d['intro']}</p>
-    {note_langue(code)}
   </div>
 </section>
 

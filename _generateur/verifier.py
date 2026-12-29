@@ -24,8 +24,9 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      # Copilote IA : Claude (14/12), puis ChatGPT, comme la liste de la page Abonnement de l'appli en
                      # production (27/12, « Assistant IA (Claude ou ChatGPT) ») ; aucun autre assistant.
                      r"Gemini|Mistral|Le Chat",
-                     # Confidentialité : version 1.7 depuis le 14/12 (les CGV/CGU restent en 1.6).
-                     r"confidentialite\"[^\n]{0,200}v1\.6",
+                     # Confidentialité : version 1.7 depuis le 14/12 ; CGV/CGU : version 1.7 depuis le 26/12
+                     # (api.lmm-solutions.com/api/legal/current-versions, 29/12).
+                     r"confidentialite\"[^\n]{0,200}v1\.6", r"(v|version |versión |Version |versione )1\.[0-6]\b",
                      # Copilote IA, double authentification et application téléphone sont disponibles (14/12) : plus au futur.
                      # TVA (14/12) : plus de « TVA française de 20 % en sus » pour tous ; TVA selon le pays et le statut du client.
                      r"TVA française de 20|20\s?% French VAT|IVA francés del 20|20\s?% französische|IVA francese del 20",

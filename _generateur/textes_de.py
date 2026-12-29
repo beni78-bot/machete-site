@@ -30,7 +30,7 @@ T = dict(
         pied=dict(
             slogan="Der Copilot für Amazon-Verkäufer, herausgegeben von LMM SOLUTIONS.", produit="Produkt", ia="KI-Assistent",
             legal="Rechtliches (auf Französisch)", langues="Sprachen",
-            cgv="AGB und Nutzungsbedingungen <span class=\"petit\">(auf Französisch, v1.6)</span>",
+            cgv="AGB und Nutzungsbedingungen <span class=\"petit\">(auf Französisch, v1.7)</span>",
             confid="Datenschutzerklärung <span class=\"petit\">(auf Französisch, v1.7)</span>",
             mentions="Impressum <span class=\"petit\">(auf Französisch)</span>",
             copyright="© 2026 LMM SOLUTIONS. Machete ist ein unabhängiger Dienst und nicht mit Amazon verbunden.",
@@ -353,7 +353,7 @@ T = dict(
         connexion_badge="Schrittweise Öffnung",
         connexion_texte="Direkte Verbindung zu Amazon: über den Begrüßungsbildschirm der App anfragen, begrenzte Plätze. Sie ist nötig für die Verkäufe des Tages, Smart Pricing, die mobile App und den KI-Copilot. Umsatzsteuer und Europa: Beta, auf Anfrage.",
         bientot=["Empfehlungsprogramm", "Reiter Heute der mobilen App", "Autopilot für Smart Pricing"],
-        mentions="Preise ohne Mehrwertsteuer. Die Mehrwertsteuer richtet sich nach dem Land der Niederlassung und dem steuerlichen Status des Kunden; Reverse-Charge-Verfahren für berechtigte Unternehmen in der EU. Monatliches Abonnement ohne Vertragsbindung. Abonnements externer KI-Assistenten sind nicht enthalten. Vollständige Bedingungen in unseren <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">AGB</a> (auf Französisch, Version 1.6).",
+        mentions="Preise ohne Mehrwertsteuer. Die Mehrwertsteuer richtet sich nach dem Land der Niederlassung und dem steuerlichen Status des Kunden; Reverse-Charge-Verfahren für berechtigte Unternehmen in der EU. Monatliches Abonnement ohne Vertragsbindung. Abonnements externer KI-Assistenten sind nicht enthalten. Vollständige Bedingungen in unseren <a href=\"https://app.lmm-solutions.com/cgv\" hreflang=\"fr\">AGB</a> (auf Französisch, Version 1.7).",
         faq_surtitre="Abrechnung", faq_titre="Fragen zu den Preisen",
         faq=[("Was ist der Unterschied zwischen STARTER und ILLIMITÉ?", "Beide Tarife bieten genau dieselben Funktionen. Nur die Zahl der aktiven SKUs unterscheidet sich: bis zu 20 mit STARTER, unbegrenzt mit ILLIMITÉ. Inaktive Produkte oder Entwürfe zählen nicht zu diesem Limit."),
              ("Wie funktioniert der kostenlose Test?", "Jedes neue Konto kann 14 Tage kostenlos testen, ohne Kreditkarte und ohne Vertragsbindung. Ohne Zahlung am Ende des Tests wird der Zugang gesperrt; Ihre Daten bleiben erhalten."),
