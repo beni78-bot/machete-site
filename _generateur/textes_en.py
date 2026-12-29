@@ -452,7 +452,7 @@ FONCTIONS_APPLI = [
     "Smart Planning (preparation and shipment planning)", "Stock and replenishment management",
     "European VAT tracking (beta access, on request)", "Pay simulation", "Personalised financial goals",
     "Mobile app (with the Amazon connection)",
-    "AI assistant (Claude or ChatGPT), read-only, with two-factor authentication",
+    "AI assistant (Claude; ChatGPT coming soon), read-only, with two-factor authentication",
     "Data hosted in Europe", "Confidentiality of business data", "Unlimited costs and imports",
     "Updates to your plan's features included"]
 FAQ_TMEE = [

@@ -453,7 +453,7 @@ FONCTIONS_APPLI = [
     "Smart Planning (pianificazione di preparazioni e spedizioni)", "Gestione dell'inventario e dei rifornimenti",
     "Monitoraggio dell'IVA europea (accesso beta, su richiesta)", "Simulazione della remunerazione",
     "Obiettivi finanziari personalizzati", "App mobile (con la Connessione Amazon)",
-    "Assistente IA (Claude o ChatGPT), in sola lettura, con autenticazione a due fattori",
+    "Assistente IA (Claude; ChatGPT a breve), in sola lettura, con autenticazione a due fattori",
     "Dati ospitati in Europa", "Riservatezza dei dati commerciali", "Costi e importazioni illimitati",
     "Aggiornamenti delle funzioni del Suo piano inclusi"]
 FAQ_TMEE = [

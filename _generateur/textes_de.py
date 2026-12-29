@@ -453,7 +453,7 @@ FONCTIONS_APPLI = [
     "Smart Planning (Planung von Vorbereitungen und Sendungen)", "Bestandsverwaltung und Nachschub",
     "Verfolgung der europäischen USt. (Beta-Zugang, auf Anfrage)", "Vergütungssimulation",
     "Individuelle Finanzziele", "Mobile App (mit der Amazon-Verbindung)",
-    "KI-Assistent (Claude oder ChatGPT), nur Lesezugriff, mit Zwei-Faktor-Authentifizierung",
+    "KI-Assistent (Claude; ChatGPT in Kürze), nur Lesezugriff, mit Zwei-Faktor-Authentifizierung",
     "Daten in Europa gehostet", "Vertraulichkeit der Geschäftsdaten", "Unbegrenzt Kosten und Importe",
     "Updates der Funktionen Ihres Plans inklusive"]
 FAQ_TMEE = [

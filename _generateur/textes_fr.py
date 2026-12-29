@@ -465,7 +465,7 @@ FONCTIONS_APPLI = [  # liste de la page Abonnement de l'appli, à l'identique
     "Smart Planning (planning des préparations et envois)", "Gestion des stocks et réapprovisionnements",
     "Suivi de la TVA européenne (accès bêta, sur demande)", "Simulation de rémunération",
     "Objectifs financiers personnalisés", "Application mobile (avec la Connexion Amazon)",
-    "Assistant IA (Claude ou ChatGPT), en lecture seule, avec double authentification",
+    "Assistant IA (Claude&nbsp;; ChatGPT bientôt), en lecture seule, avec double authentification",
     "Données hébergées en Europe", "Confidentialité des données commerciales", "Coûts et imports illimités",
     "Mises à jour des fonctions de votre plan incluses"]
 CARTES_PAYANTES = [

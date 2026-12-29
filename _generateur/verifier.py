@@ -24,6 +24,8 @@ INTERDITS_DONNEES = [r"personne ne peut", r"nobody can|no one can", r"nadie pued
                      # Copilote IA : Claude (14/12), puis ChatGPT, comme la liste de la page Abonnement de l'appli en
                      # production (27/12, « Assistant IA (Claude ou ChatGPT) ») ; aucun autre assistant.
                      r"Gemini|Mistral|Le Chat",
+                     # 29/12 : le plugin ChatGPT n'est pas encore validé par OpenAI : « Claude ; ChatGPT bientôt ».
+                     r"Claude (ou|or|o|oder) ChatGPT",
                      # Confidentialité : version 1.7 depuis le 14/12 ; CGV/CGU : version 1.7 depuis le 26/12
                      # (api.lmm-solutions.com/api/legal/current-versions, 29/12).
                      r"confidentialite\"[^\n]{0,200}v1\.6", r"(v|version |versión |Version |versione )1\.[0-6]\b",
