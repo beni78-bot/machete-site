@@ -310,6 +310,7 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .tete-page+.section-ecrans{margin-top:-80px}
 .ecrans{display:grid;grid-template-columns:1fr 250px;gap:28px;align-items:end}
 .ecrans figure{margin:0}
+.ecrans-court{align-items:center}
 .ecrans figcaption,.galerie figcaption{font-size:14px;color:var(--gris);margin-top:10px;text-align:center}
 .ecrans-tel{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:40px}
 .deux-colonnes{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}

@@ -785,7 +785,10 @@ def page_fonction(code, f):
     ordi, tel, extras = ECRANS[f]
     h = tete(code, f, F["titre"], F["description"]) + entete(code, f)
     if ordi:
-        ecrans = f"""    <div class="ecrans">
+        from PIL import Image   # capture ordinateur recadrée en bandeau (Publicité, 29/12) : centrée face au téléphone
+        with Image.open(SITE / f"assets/captures/{CAPTURES[code]}/{ordi}_ordinateur-{DIMS['ordinateur'][0][1]}.webp") as im:
+            court = " ecrans-court" if im.height / im.width < 0.45 else ""
+        ecrans = f"""    <div class="ecrans{court}">
       <figure class="ecran-grand">{image(code, ordi, 'ordinateur', 'ecran-ordi', 'eager', '(max-width: 960px) 92vw, 840px')}<figcaption>{pf['ordi']}</figcaption></figure>
       <figure class="ecran-tel-grand">{image(code, tel, 'telephone', 'ecran-tel', 'eager', '(max-width: 960px) 60vw, 280px')}<figcaption>{pf['tel']}</figcaption></figure>
     </div>"""
