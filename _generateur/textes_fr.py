@@ -606,7 +606,7 @@ T["tmee"].update(
     don_bulle="Vos chiffres ne regardent que vous.",
     ia_surtitre="Tmee dans votre assistant IA",
     ia_titre="Votre IA, sans lui confier vos données",
-    ia_texte="Posez vos questions à votre assistant IA (Claude&nbsp;; ChatGPT bientôt) : « Combien ai-je vendu hier&nbsp;? », « Quels produits vont manquer&nbsp;? ».",
+    ia_texte="Posez vos questions à votre assistant IA (Claude&nbsp;; ChatGPT bientôt) : «&nbsp;Combien ai-je vendu hier&nbsp;?&nbsp;», «&nbsp;Quels produits vont manquer&nbsp;?&nbsp;».",
     ia_points=["Il ne reçoit que les chiffres utiles, en lecture seule : jamais vos rapports bruts, jamais les données de vos acheteurs",
                "Il ne peut rien modifier dans Machete et ne peut rien envoyer à Amazon",
                "C’est vous qui ouvrez l’accès, et vous le coupez quand vous voulez, dans les Paramètres",
