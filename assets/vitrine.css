@@ -495,3 +495,26 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margi
   .heros-t .btn-grand{width:100%}
   .final-t .btn-grand{width:100%}
 }
+/* 30/12 : accueil, application téléphone, protection des données, Tmee dans l'assistant IA */
+.poche,.ia{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.poche h2,.ia h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:6px 0 12px}
+.poche .liste-coches,.ia .liste-coches{margin-bottom:18px}
+.note-section{font-size:14.5px;color:var(--gris);margin:0 0 18px}
+.poche-visuel{margin:0;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.poche-visuel .ecran-tel{width:min(280px,62%);height:auto}
+.tmee-poche{flex-direction:column;align-items:flex-start}
+.section-donnees .tete-section .intro{margin:10px 0 0}
+.section-donnees .carte-t{background:var(--nuit-2);border-color:rgba(255,255,255,.1)}
+.section-donnees .carte-t h3{color:#fff}
+.section-donnees .carte-t p{color:#CBD5E1}
+.section-donnees .vendeur{margin:32px 0 6px;font-size:18px;font-weight:600;color:#fff}
+.section-donnees .lien-donnees .lien-fleche{color:#6EE7B7}
+.ia-visuel{margin:0;display:flex;justify-content:center}
+@media (max-width:960px){
+  .poche,.ia{grid-template-columns:1fr;gap:28px}
+  .section-donnees .cartes-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .section-donnees .cartes-3{grid-template-columns:1fr}
+  .poche-visuel .ecran-tel{width:62%}
+}

@@ -574,3 +574,43 @@ T["tarifs"].update(
 T["tarifs"]["faq"] = [q for q in T["tarifs"]["faq"] if "LANCEMENT" not in q[0]]
 T["tarifs"]["faq"][1] = FAQ_TMEE[3]
 T["tarifs"]["faq"].insert(0, FAQ_TMEE[0])
+
+# 30/12 : trois sections après le Tableau de bord gratuit (application téléphone, protection des données en grand,
+# Tmee dans l'assistant IA). Vérifié dans SpecialDay-SaaS (origin/master du 30/12) : appli téléphone réservée aux plans
+# payants avec connexion Amazon et double authentification (sessions_application.acces_autorise) ; QR de connexion
+# (qr_telephone, migration 33a appliquée le 30/12) ; manifeste d'installation en ligne ; Politique de confidentialité 1.7
+# (§ 2 : ni vendues, ni partagées avec d'autres clients ; seul le pays de livraison des acheteurs ; § 12 : chiffres
+# transmis à l'assistant) ; passerelle IA en ligne, ouverte aux plans payants (passerelle/tmee.motif), coupure dans
+# Paramètres > Assistant IA.
+T["tmee"].update(
+    poche_surtitre="Application téléphone",
+    poche_titre="Machete dans votre poche",
+    poche_texte="Vos ventes, votre marge et vos stocks, sur votre téléphone.",
+    poche_points=["Vos ventes du jour, votre marge estimée et les produits à réapprovisionner, d’un coup d’œil",
+                  "Connexion en scannant un QR code sur votre ordinateur : aucun mot de passe à taper",
+                  "À ajouter à l’écran d’accueil, comme une application"],
+    poche_note="Inclus dans Starter et Illimité, avec la connexion Amazon et la double authentification.",
+    poche_lien="Découvrir l’application téléphone",
+    poche_bulle="Vos chiffres vous suivent partout.",
+    poche_alt="Application téléphone Machete, onglet Ventes : marge estimée, objectif du mois, chiffre d’affaires et produits vendus (données fictives)",
+    don_surtitre="Protection des données",
+    don_titre="Vos données restent les vôtres",
+    don_texte="Vos chiffres sont à vous. Voici comment nous les protégeons.",
+    don_points=[("europe", "Hébergées en Europe", "Vos données sont hébergées à Francfort, en Allemagne."),
+                ("grille", "Chaque compte est isolé", "Vos chiffres sont rattachés à votre compte. Aucun autre vendeur ne les voit."),
+                ("bouclier", "Jamais vendues", "Ni vendues, ni partagées avec d’autres clients, ni utilisées pour d’autres vendeurs."),
+                ("acheteur", "Vos acheteurs, seulement le pays", "Machete garde le pays de livraison. Ni nom, ni adresse, ni e-mail, ni téléphone."),
+                ("cadenas", "Double authentification", "Un code en plus de votre mot de passe, avec des codes de secours."),
+                ("connexion", "Connexion Amazon en lecture seule", "Machete lit vos chiffres Amazon. Il ne modifie ni vos prix ni vos annonces.")],
+    don_vendeur="Créé par un vendeur Amazon, pour les vendeurs Amazon.",
+    don_bulle="Vos chiffres ne regardent que vous.",
+    ia_surtitre="Tmee dans votre assistant IA",
+    ia_titre="Votre IA, sans lui confier vos données",
+    ia_texte="Posez vos questions à votre assistant IA (Claude&nbsp;; ChatGPT bientôt) : « Combien ai-je vendu hier&nbsp;? », « Quels produits vont manquer&nbsp;? ».",
+    ia_points=["Il ne reçoit que les chiffres utiles, en lecture seule : jamais vos rapports bruts, jamais les données de vos acheteurs",
+               "Il ne peut rien modifier dans Machete et ne peut rien envoyer à Amazon",
+               "C’est vous qui ouvrez l’accès, et vous le coupez quand vous voulez, dans les Paramètres",
+               "Idéal si la confidentialité compte pour vous"],
+    ia_note="Avec Starter ou Illimité, la connexion Amazon et la double authentification. L’abonnement à votre assistant IA reste indépendant de Machete.",
+    ia_bulle="Demandez-moi vos chiffres, directement dans votre assistant.",
+)

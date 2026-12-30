@@ -545,3 +545,37 @@ T["tarifs"].update(
 )
 T["tarifs"]["faq"][1] = FAQ_TMEE[3]
 T["tarifs"]["faq"].insert(0, FAQ_TMEE[0])
+
+# 30/12: three sections after the free Dashboard (see textes_fr.py for what was checked in the app).
+T["tmee"].update(
+    poche_surtitre="Mobile app",
+    poche_titre="Machete in your pocket",
+    poche_texte="Your sales, your margin and your stock, on your phone.",
+    poche_points=["Today’s sales, your estimated margin and the products to restock, at a glance",
+                  "Sign in by scanning a QR code on your computer: no password to type",
+                  "Add it to your home screen, like an app"],
+    poche_note="Included in Starter and Unlimited, with the Amazon connection and two-factor authentication.",
+    poche_lien="Discover the mobile app",
+    poche_bulle="Your figures follow you everywhere.",
+    poche_alt="Machete mobile app, Sales tab: estimated margin, monthly goal, revenue and products sold (fictional data)",
+    don_surtitre="Data protection",
+    don_titre="Your data stays yours",
+    don_texte="Your figures belong to you. Here is how we protect them.",
+    don_points=[("europe", "Hosted in Europe", "Your data is hosted in Frankfurt, Germany."),
+                ("grille", "Each account is isolated", "Your figures are tied to your account. No other seller sees them."),
+                ("bouclier", "Never sold", "Not sold, not shared with other customers, not used for other sellers."),
+                ("acheteur", "Your buyers: only the country", "Machete keeps the delivery country. No name, address, email or phone number."),
+                ("cadenas", "Two-factor authentication", "A code on top of your password, with backup codes."),
+                ("connexion", "Read-only Amazon connection", "Machete reads your Amazon figures. It does not change your prices or your listings.")],
+    don_vendeur="Built by an Amazon seller, for Amazon sellers.",
+    don_bulle="Your figures are nobody’s business but yours.",
+    ia_surtitre="Tmee in your AI assistant",
+    ia_titre="Your AI, without handing over your data",
+    ia_texte="Ask your AI assistant (Claude; ChatGPT coming soon) your questions: “How much did I sell yesterday?”, “Which products will run out?”.",
+    ia_points=["It only receives the figures it needs, read-only: never your raw reports, never your buyers’ data",
+               "It cannot change anything in Machete and cannot send anything to Amazon",
+               "You open the access, and you cut it whenever you like, in Settings",
+               "Ideal if confidentiality matters to you"],
+    ia_note="With Starter or Unlimited, the Amazon connection and two-factor authentication. Your AI assistant subscription is separate from Machete.",
+    ia_bulle="Ask me for your figures, right in your assistant.",
+)

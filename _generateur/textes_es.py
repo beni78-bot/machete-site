@@ -545,3 +545,37 @@ T["tarifs"].update(
 )
 T["tarifs"]["faq"][1] = FAQ_TMEE[3]
 T["tarifs"]["faq"].insert(0, FAQ_TMEE[0])
+
+# 30/12: tres secciones tras el panel gratuito (ver textes_fr.py para lo verificado en la aplicación).
+T["tmee"].update(
+    poche_surtitre="Aplicación móvil",
+    poche_titre="Machete en su bolsillo",
+    poche_texte="Sus ventas, su margen y su inventario, en su teléfono.",
+    poche_points=["Las ventas del día, su margen estimado y los productos que reponer, de un vistazo",
+                  "Acceso escaneando un código QR en su ordenador: sin contraseña que escribir",
+                  "Para añadir a la pantalla de inicio, como una aplicación"],
+    poche_note="Incluida en Starter e Ilimitado, con la conexión con Amazon y la verificación en dos pasos.",
+    poche_lien="Descubra la aplicación móvil",
+    poche_bulle="Sus cifras le acompañan a todas partes.",
+    poche_alt="Aplicación móvil de Machete, pestaña Ventas: margen estimado, objetivo del mes, facturación y productos vendidos (datos ficticios)",
+    don_surtitre="Protección de datos",
+    don_titre="Sus datos siguen siendo suyos",
+    don_texte="Sus cifras son suyas. Así es como las protegemos.",
+    don_points=[("europe", "Alojados en Europa", "Sus datos están alojados en Fráncfort, Alemania."),
+                ("grille", "Cada cuenta está aislada", "Sus cifras están vinculadas a su cuenta. Ningún otro vendedor las ve."),
+                ("bouclier", "Nunca vendidos", "Ni vendidos, ni compartidos con otros clientes, ni utilizados para otros vendedores."),
+                ("acheteur", "De sus compradores, solo el país", "Machete guarda el país de entrega. Ni nombre, ni dirección, ni correo, ni teléfono."),
+                ("cadenas", "Verificación en dos pasos", "Un código además de su contraseña, con códigos de respaldo."),
+                ("connexion", "Conexión con Amazon de solo lectura", "Machete lee sus cifras de Amazon. No modifica ni sus precios ni sus anuncios.")],
+    don_vendeur="Creado por un vendedor de Amazon, para los vendedores de Amazon.",
+    don_bulle="Sus cifras solo le conciernen a usted.",
+    ia_surtitre="Tmee en su asistente IA",
+    ia_titre="Su IA, sin confiarle sus datos",
+    ia_texte="Haga sus preguntas a su asistente IA (Claude; ChatGPT próximamente): «¿Cuánto vendí ayer?», «¿Qué productos se van a agotar?».",
+    ia_points=["Solo recibe las cifras útiles, en solo lectura: nunca sus informes en bruto, nunca los datos de sus compradores",
+               "No puede modificar nada en Machete ni enviar nada a Amazon",
+               "Usted abre el acceso y lo corta cuando quiera, en la Configuración",
+               "Ideal si la confidencialidad le importa"],
+    ia_note="Con Starter o Ilimitado, la conexión con Amazon y la verificación en dos pasos. La suscripción a su asistente IA es independiente de Machete.",
+    ia_bulle="Pregúnteme sus cifras, directamente en su asistente.",
+)

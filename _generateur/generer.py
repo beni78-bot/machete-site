@@ -95,14 +95,14 @@ def chemin(code, cle):
     return T[code]["chemins"][cle]
 
 
-def image(code, nom, appareil, classe="", charge="lazy", sizes=None):
+def image(code, nom, appareil, classe="", charge="lazy", sizes=None, alt=None):
     t = T[code]
     dossier = CAPTURES[code]
     (petite, grande), (l, h) = DIMS[appareil]
     from PIL import Image   # hauteur réelle (29/12 : la capture Publicité est recadrée au-dessus des textes internes)
     with Image.open(SITE / f"assets/captures/{dossier}/{nom}_{appareil}-{grande}.webp") as im:
         l, h = im.size
-    alt = t["alt"][nom] + (t["ui"]["alt_tel"] if appareil == "telephone" else "") + t["ui"]["alt_fictif"]
+    alt = alt or (t["alt"][nom] + (t["ui"]["alt_tel"] if appareil == "telephone" else "") + t["ui"]["alt_fictif"])
     base = f"/assets/captures/{dossier}/{nom}_{appareil}"
     sizes = sizes or ("(max-width: 960px) 92vw, 720px" if appareil == "ordinateur" else "(max-width: 640px) 46vw, 240px")
     prio = ' fetchpriority="high"' if charge == "eager" else ""
@@ -501,7 +501,7 @@ def page_accueil(code):
   </div>
 </section>
 
-<section class="section" id="tarifs" aria-labelledby="titre-tarifs">
+<section class="section section-blanche" id="tarifs" aria-labelledby="titre-tarifs">
   <div class="conteneur">
     <div class="centre">
       <span class="surtitre">{u['nav_tarifs']}</span>
@@ -514,7 +514,7 @@ def page_accueil(code):
   </div>
 </section>
 
-<section class="section section-blanche" id="faq" aria-labelledby="titre-faq">
+<section class="section" id="faq" aria-labelledby="titre-faq">
   <div class="conteneur">
     <div class="centre">
       <span class="surtitre">{u['faq']}</span>
@@ -631,11 +631,13 @@ def page_accueil_tmee(code):
         </div>
         <figure class="cadre">{capture_tmee(code, cle, alt)}</figure>
       </article>""" for n, (cle, nom, phrase, alt) in enumerate(m["modules"]))
-    confiance = "\n".join(f"""      <article class="carte-t"{' id="histoire"' if n == len(m["conf_points"]) - 1 else ''}>
+    donnees = "\n".join(f"""      <article class="carte-t">
         <span class="ico">{ico(i)}</span>
         <h3>{titre}</h3>
         <p>{texte}</p>
-      </article>""" for n, (i, titre, texte) in enumerate(m["conf_points"]))
+      </article>""" for i, titre, texte in m["don_points"])
+    points_poche = "\n".join(f"        <li>{x}</li>" for x in m["poche_points"])
+    points_ia = "\n".join(f"        <li>{x}</li>" for x in m["ia_points"])
     reassurance = "\n".join(f"        <li>{x}</li>" for x in m["reassurance"])
     h += f"""
 <main id="contenu" class="accueil-tmee">
@@ -687,6 +689,60 @@ def page_accueil_tmee(code):
   </div>
 </section>
 
+<section class="section section-blanche" id="application" aria-labelledby="titre-poche">
+  <div class="conteneur poche">
+    <div class="poche-texte">
+      <span class="surtitre">{m['poche_surtitre']}</span>
+      <h2 id="titre-poche">{m['poche_titre']}</h2>
+      <p class="intro">{m['poche_texte']}</p>
+      <ul class="liste-coches">
+{points_poche}
+      </ul>
+      <p class="note-section">{m['poche_note']}</p>
+      <p><a class="lien-fleche" href="{chemin(code, 'application')}">{m['poche_lien']}</a></p>
+    </div>
+    <figure class="poche-visuel">
+      {image(code, 'app_ventes', 'telephone', 'ecran-tel', sizes='(max-width: 640px) 60vw, 280px', alt=m['poche_alt'])}
+      {tmee(code, 96, m['poche_bulle'], 'tmee-poche', pose='joyeux')}
+    </figure>
+  </div>
+</section>
+
+<section class="section section-sombre section-donnees" id="securite" aria-labelledby="titre-donnees">
+  <div class="conteneur">
+    <div class="tete-section">
+      <div>
+        <span class="surtitre">{m['don_surtitre']}</span>
+        <h2 id="titre-donnees">{m['don_titre']}</h2>
+        <p class="intro">{m['don_texte']}</p>
+      </div>
+      {tmee(code, 96, m['don_bulle'], pose='rassure')}
+    </div>
+    <div class="cartes-3">
+{donnees}
+    </div>
+    <p class="centre vendeur" id="histoire">{m['don_vendeur']}</p>
+    <p class="centre lien-donnees"><a class="lien-fleche" href="{chemin(code, 'donnees')}">{u['donnees_lien']}</a></p>
+  </div>
+</section>
+
+<section class="section" id="assistant-ia" aria-labelledby="titre-ia">
+  <div class="conteneur ia">
+    <div class="ia-texte">
+      <span class="surtitre">{m['ia_surtitre']}</span>
+      <h2 id="titre-ia">{m['ia_titre']}</h2>
+      <p class="intro">{m['ia_texte']}</p>
+      <ul class="liste-coches">
+{points_ia}
+      </ul>
+      <p class="note-section">{m['ia_note']}</p>
+    </div>
+    <figure class="ia-visuel">
+      {tmee(code, 220, m['ia_bulle'], 'tmee-ia')}
+    </figure>
+  </div>
+</section>
+
 <section class="section section-blanche" id="comment" aria-labelledby="titre-etapes">
   <div class="conteneur">
     <div class="tete-section">
@@ -713,7 +769,7 @@ def page_accueil_tmee(code):
     <div class="modules">
 {modules}
     </div>
-    <article class="assistant" id="assistant-ia">
+    <article class="assistant">
       {tmee(code, 120)}
       <div>
         <h3>{m['assistant_titre']}</h3>
@@ -721,22 +777,6 @@ def page_accueil_tmee(code):
       </div>
     </article>
     <p class="legende-captures">{m['captures']}</p>
-  </div>
-</section>
-
-<section class="section section-blanche" id="securite" aria-labelledby="titre-confiance">
-  <div class="conteneur">
-    <div class="tete-section">
-      <div>
-        <span class="surtitre">{m['conf_surtitre']}</span>
-        <h2 id="titre-confiance">{m['conf_titre']}</h2>
-      </div>
-      {tmee(code, 96, m['conf_bulle'], pose='rassure')}
-    </div>
-    <div class="cartes-4">
-{confiance}
-    </div>
-    <p class="centre lien-donnees"><a class="lien-fleche" href="{chemin(code, 'donnees')}">{u['donnees_lien']}</a></p>
   </div>
 </section>
 
